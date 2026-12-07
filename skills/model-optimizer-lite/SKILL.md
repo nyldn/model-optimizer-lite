@@ -2,7 +2,7 @@
 name: model-optimizer-lite
 description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, or Claude. Use for model-choice, escalation, benchmark-guided routing, or cross-model review decisions. Ordinary coding, research, or review requests do not activate this skill.
 metadata:
-  version: "6.0.1"
+  version: "6.0.2"
   source: "https://github.com/nyldn/model-optimizer-lite"
 ---
 
@@ -23,54 +23,55 @@ useful context, observed blockers, and tools. Codex can run in desktop, terminal
   For children, use the host's live provider/model catalog; API IDs do not prove access.
 - If runtime identity is not visible, report it as unknown. Do not infer it from
   the app, prose, configuration, or requested model. Claude Code `/status` or a
-  status line can show selection. Recheck model and effort after host fallback or client upgrades.
+  status line can show selection. Recheck model and effort after resuming, host fallback, or client upgrades.
 - ChatGPT desktop does not require Codex CLI. No user terminal does not mean no
   execution tools. Ask only when missing information would change the decision.
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-11-15. These starting points do not override explicit choices.
+Catalog checked 2026-12-07.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |
 | Work / Codex | GPT-6 Luna, `gpt-6-luna` | Routine edits, extraction, focused coding |
-| Work / Codex | GPT-6.1 Sol, `gpt-6.1-sol` | Everyday implementation, complex coding, analysis |
+| Work / Codex | GPT-6.2 Sol, `gpt-6.2-sol` | Everyday coding, writing, and work across several sources |
 | Work / Codex app, CLI | GPT-6.1 Terra, `gpt-6.1-terra` | Writing, visual reasoning, precise computer use |
-| Work / Codex | GPT-6 Astra, `gpt-6-astra` | Hard debugging, architecture, demanding tool work |
+| Work / Codex | GPT-6.2 Astra, `gpt-6.2-astra` | Hard debugging, architecture, demanding tool work |
 | Claude | Haiku 5.5, `claude-haiku-5-5` | Classification, extraction, routing, latency-sensitive work |
 | Claude | Sonnet 5.5, `claude-sonnet-5-5` | Everyday coding and analysis, speed priority |
 | Claude | Opus 5.5, `claude-opus-5-5` | Complex coding, review, long-running work |
 | Claude | Fable 5.2, `claude-fable-5-2` | Hard reasoning and long tasks where Opus at higher effort falls short |
 
-Work/Codex guidance does not establish Chat access; use Chat's visible picker.
-GPT-6.1 Sol defaults to 500K context in Work/Codex; check the executing route's limit.
-Claude Code v2.1.323+ assumes 1M for unknown model IDs; verify gateway/server limits.
-Older models require visible access. In CLI sessions, Terra requires 0.159.0+.
-Claude Code minimums: Haiku 5.5 v2.1.293, Sonnet 5.5 v2.1.284, Opus 5.5 v2.1.280, Fable 5.2 v2.1.321. Upgrading does not establish access.
+Chat has its own picker. GPT-6.2 rolls out for Instant and Thinking, with GPT-6 Pro still offered where eligible.
+Codex defaults to 500K context for GPT-6.2 Sol and 272K for GPT-6.2 Astra. Verify the executing route's limit.
+GPT-6.1 Sol defaults to 500K in Work/Codex. GPT-6 Astra remains an option where visible.
+Codex CLI minimums are 0.166.0 for both GPT-6.2 models and 0.159.0 for Terra.
+Claude Code minimums are v2.1.293 for Haiku 5.5, v2.1.284 for Sonnet 5.5, v2.1.280 for Opus 5.5, and v2.1.321 for Fable 5.2.
+Claude Code v2.1.323+ assumes 1M for unknown IDs. Verify gateway/server limits.
+Claude Code v2.1.334+ can auto-compact native 1M models near 400K. Check the session with `/autocompact`.
 Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Use full IDs for explicit versions.
-Browse current sources when availability matters; otherwise disclose dated guidance.
-Use [OpenAI client models](https://learn.chatgpt.com/docs/models), [API models](https://developers.openai.com/api/docs/models),
+Check current catalogs when availability matters and disclose dated guidance when offline. See [Work/Codex](https://learn.chatgpt.com/docs/models), [Chat](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt), [OpenAI API](https://developers.openai.com/api/docs/models),
 [Claude models](https://platform.claude.com/docs/en/models/overview), and [Claude controls](https://code.claude.com/docs/en/model-config).
-GPT-5.4, GPT-5.4-mini, GPT-5.3-Codex-Spark retired from Codex with ChatGPT sign-in.
-GPT-5.5 retired from Codex with ChatGPT sign-in on 2026-10-14; the API and
-API-key Codex are unaffected. Explain unavailable choices; offer conditional replacements.
+GPT-5.4, GPT-5.4-mini, GPT-5.3-Codex-Spark, and GPT-5.5 (2026-10-14) retired from Codex with ChatGPT sign-in. GPT-5.5 remains available on eligible API-key routes.
+Codex hid GPT-5.6 Sol and Terra for most users on 2026-12-02. Affected threads switch on their next message starting 2026-12-23, to GPT-6.2 Sol or GPT-6.1 Terra respectively.
+Check [OpenAI's release notes](https://help.openai.com/en/articles/9624314-model-release-notes) for Chat and Work retirement plans and exceptions. Check API access separately.
+Sonnet 4.5 retired from the Claude API on 2026-11-30. Opus 4.5 retirement is set for 2027-01-22. Verify other routes, including Bedrock.
 
 Preserve explicit effort; otherwise use the client's default. Raise it for planning or verification.
 OpenAI Light maps to `low`, Extra High to `xhigh`. Max is single-task reasoning; Ultra uses subagents
 and needs supported controls, divisible work, and authorized scope. Luna has Max, not Ultra.
-Terra API supports `none`, `low`, `medium` (default), `high`, `xhigh`, `max`; app controls may differ.
+The GPT-6.2 Sol and Astra APIs support `low` through `max`. Terra's API also supports `none` and defaults to `medium`.
 Claude Code Fable 5.2 and Opus/Sonnet/Haiku 5.5 default to `medium`; Haiku 4.5 has no effort control.
-Haiku 5.5 supports `low` through `max`; prompts over 100K have higher API rates.
-No effort sent means API defaults (Sonnet 5.5: `high`); Claude Code `CLAUDE_CODE_EFFORT_LEVEL=auto`/`unset` requests this.
+Haiku 5.5 supports `low` through `max` and has higher API rates for prompts over 100K.
+Claude Code `CLAUDE_CODE_EFFORT_LEVEL=auto`/`unset` requests the API default (Sonnet 5.5: `high`).
 In `/effort status` v2.1.304+, plain `auto` means none sent; `auto (currently <level>)` sends a level.
 API aliases vary; unsupported effort alone does not justify a larger model.
 Claude Ultracode is a workflow toggle in v2.1.284+, not effort or OpenAI Ultra.
 
 ## Use benchmark evidence for the actual task
 
-Use supplied or previously reviewed evidence first; browse a relevant source
-when a consequential new choice needs fresh evidence. Do not fetch every board
-for routine work. Benchmarks inform task fit; they do not establish access.
+Start with supplied or reviewed evidence. Browse a relevant source when a consequential choice needs fresh evidence.
+Benchmark results inform task fit. Check access in the executing client.
 
 | Remaining task | Relevant evidence |
 | --- | --- |
@@ -119,14 +120,13 @@ continue feasible owner work. Never claim a prepared handoff was executed.
 `Switch` when the remaining main task needs a different capability, or repeated
 failures with adequate evidence make a bounded delegation insufficient. Change
 only a supported session control within authorized scope and absent a conflicting
-explicit selection. Otherwise recommend the manual action and prepare a handoff.
-Do not rewrite persistent defaults or claim a switch from a requested model name.
+explicit selection. Explain unavailable choices and offer a conditional replacement.
+When a manual switch is needed, prepare a handoff. Preserve persistent defaults and verify any reported switch.
 
 ## Native controls and result
 
-ChatGPT invokes `@model-optimizer-lite`; use its visible composer controls.
-Codex invokes `$model-optimizer-lite`; use app controls or CLI `/model`.
-Give CLI flags only when the user is in a terminal and asks for a command.
+ChatGPT invokes `@model-optimizer-lite`. In Work, open Advanced if the Power slider hides model and effort.
+Codex invokes `$model-optimizer-lite`. Use app controls or CLI `/model`. Give CLI flags only on request in a terminal.
 Claude Code invokes `/model-optimizer-lite` first; use `/model` and supported `/effort`. Other Claude clients' controls vary.
 Claude Code's header shows selected effort; the current turn may still use the old level.
 After terminal `/effort` confirms a change, the next user message uses it.

@@ -1,5 +1,82 @@
 # Upstream research
 
+## December 7 catalog refresh
+
+The recommended Work/Codex and Claude model lineups match the November 24
+review. On December 2, Codex hid GPT-5.6 Sol and Terra from most users' model
+pickers. Existing affected threads switch on their next message starting
+December 23. Sol moves to GPT-6.2 Sol, and Terra moves to GPT-6.1 Terra. OpenAI
+also targets December 23 for retiring 5.6 Sol in Chat and 5.6 Sol and Terra in
+Work. GPT-5.6 Luna remains in Work and Codex. OpenAI lists exceptions for Sol
+through Daybreak Blue and for Terra in workspaces with UAE inference residency.
+Both models still have OpenAI API model pages. Verify access for the executing
+route. [Codex catalog](https://learn.chatgpt.com/docs/models#gpt-56-sol-and-terra-retirement),
+[OpenAI release notes](https://help.openai.com/en/articles/9624314-model-release-notes),
+[Sol API model](https://developers.openai.com/api/docs/models/gpt-5.6-sol),
+[Terra API model](https://developers.openai.com/api/docs/models/gpt-5.6-terra).
+
+Claude Sonnet 4.5 retired on Anthropic-operated platforms on November 30. It
+remains deprecated on Amazon Bedrock's `bedrock-runtime` route. Claude Code
+v2.1.332 moves the `sonnet` alias to Sonnet 5.5 on Google Cloud's Agent Platform
+and Microsoft Foundry. Amazon Bedrock's `bedrock-runtime` alias still points to
+Sonnet 4.5. Opus 4.5 remains scheduled to retire on January 22, 2027 on the
+Claude API. Claude Code v2.1.336 hides retired models from `/model` except the
+model in use. [Anthropic model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations),
+[Claude Code aliases](https://code.claude.com/docs/en/model-config#model-aliases),
+[Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md).
+
+Claude Code v2.1.334 introduced an `auto` compaction window near 400K for
+current native 1M models. The model's context limit is still 1M where supported.
+The effective compaction window can be longer depending on the session, such
+as for scheduled or self-hosted runs. `/autocompact` displays the active setting.
+[Claude Code compaction guidance](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model).
+
+The reviewed snapshot covers all seven monitored sources. At release cut,
+OpenAI's changelog added historical CLI entries. Claude Code v2.1.339 added
+Haiku 5.5 to the `/model` picker on Bedrock, Vertex, and Foundry. Check account
+access and alias resolution separately. The drift checker now recognizes
+Terra display names even when a retirement notice omits the model ID.
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog),
+[Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md).
+
+## November 24 catalog refresh
+
+OpenAI added GPT-6.2 Sol and GPT-6.2 Astra to ChatGPT Work and Codex on
+November 17. The skill recommends Sol for everyday work and Astra for more
+demanding projects. GPT-6 Luna and GPT-6.1 Terra still cover focused tasks and
+visual work, respectively. GPT-6.1 Sol and GPT-6 Astra remain options where
+visible. Codex CLI requires 0.166.0 or later for GPT-6.2. Version 0.171.0 added
+both models to its catalog and made Sol the default catalog selection. Check
+actual access in the client. [OpenAI client models](https://learn.chatgpt.com/docs/models#recommended-models),
+[Work and Codex availability](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex),
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog).
+
+Codex defaults to 500K context for GPT-6.2 Sol and 272K for GPT-6.2 Astra.
+The API catalog lists 1.05M context and `low` through `max` effort for each.
+ChatGPT Work defaults to GPT-6.2 Sol at Light on supported consumer plans
+and Medium in enabled Enterprise workspaces. Work's Power slider exposes
+specific model and effort choices under Advanced. Chat's separate roll-out
+uses GPT-6.2 for Instant and Thinking where available, while eligible Chat
+users can still choose GPT-6 Pro. [OpenAI client models](https://learn.chatgpt.com/docs/models),
+[OpenAI API models](https://developers.openai.com/api/docs/models),
+[Chat model picker](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt).
+
+Anthropic's model overview matches the November 15 capture. The Claude API
+retires Sonnet 4.5 on November 30, 2026 and Opus 4.5 on January 22, 2027.
+Anthropic recommends Sonnet 5.5 and Opus 5.5 respectively. Other providers
+have their own schedules. Claude Code documents exceptions to retaining a
+saved model on resume, including provider-specific deployment IDs, retirement,
+and workspace model restrictions. The skill now calls for rechecking the
+model and effort on resume. Claude Code v2.1.329 also fixes ignored Agent
+effort on named teammates. [Claude API deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations),
+[Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview),
+[Claude Code controls](https://code.claude.com/docs/en/model-config),
+[Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md).
+
+The reviewed snapshot covers all seven monitored sources. Raw captures stay
+outside the repository. Historical evaluations retain their recorded skill
+snapshots.
+
 ## November 15 catalog refresh
 
 Reviewed all seven monitored sources on November 15, 2026, using the
