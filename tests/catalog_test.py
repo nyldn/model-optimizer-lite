@@ -95,6 +95,12 @@ class CatalogTest(unittest.TestCase):
         mentions = catalog.fingerprint("claude-changelog", text)["model_mentions"]
         self.assertIn("claude-fable-5-2", mentions)
 
+    def test_terra_display_name_is_detected_without_a_model_id(self):
+        text = self.source_path("openai-client").read_text()
+        text += "\n\nCodex removed GPT-5.6 Terra from the model picker.\n"
+        mentions = catalog.fingerprint("openai-client", text)["model_mentions"]
+        self.assertIn("gpt-5.6-terra", mentions)
+
     def test_multiline_markdown_components_do_not_add_models(self):
         text = self.source_path("openai-client").read_text()
         component = '\n\n<ModelDetails\n  name="gpt-9-sol"\n  wallpaperUrl="/images/gpt-9-sol-texture.webp"\n/>\n'

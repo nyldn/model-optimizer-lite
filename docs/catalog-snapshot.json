@@ -1,16 +1,16 @@
 {
-  "captured_on": "2026-11-15",
-  "reviewed_on": "2026-11-15",
+  "captured_on": "2026-12-07",
+  "reviewed_on": "2026-12-07",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
       "categories": {
-        "client-requirements": "e6c424c3da247ca79c09ea507ae9bb473564ef6023802dccc9e4beb996a28b01",
-        "effort": "9685c34aee2f1a6fb89a7d138391887c98100c55be8efd2561f9bc6b817f73e2",
-        "retirements": "91a9b5c5553bff0bc8c45a6b83e4b2552f7ce891d2b16e7c91476304c318be19",
-        "skills-and-controls": "46e652bdbf91eb7afe940ff6a04c5bd2a86c25d09f783e14263b019edd20b764"
+        "client-requirements": "14f51384ffd1835cd02d6b7aa4c263995c36bd3ac67125aae541ff27004eeb28",
+        "effort": "06b361adf7518b375ed12b8ce61a30dfa636c09b32f03702ca8deb57c57ab527",
+        "retirements": "9540d76ffbb03d9c1cac678a1ae8cb5136fb1f3c509c59b43879bdcfeb0173e3",
+        "skills-and-controls": "26d7d1107567d80466606ebbe97f391305cc928821c2ff63f0edca90b33bc113"
       },
-      "content_sha256": "1e893dbecef679bbd54bd11f4f50723349bcb8c5759b55186d0c176d77561fb6",
+      "content_sha256": "a10c3fa1cd2d44ed3fabfaecd3e22c6fa6fb2e18e262d4e93473429dcf71d85e",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -41,12 +41,12 @@
     },
     "claude-config": {
       "categories": {
-        "client-requirements": "406c7986ff5b80d88041ca9071ff122564035bb2d6cecf19cccbce57245aca4c",
-        "effort": "03df27560a7891458997253c194480d5e50f834a6f2c97b79ce6a9a0d2e99197",
-        "retirements": "23e6da6936791995c901e87c2c2908d7a1313579ec3310060e07429a223c6486",
-        "skills-and-controls": "1f1ec0277094379dd9dcc31325383ab60a4ed6208e53fa3a380aa10d0e52a76f"
+        "client-requirements": "27e7f2abdb38d996170f91ba2aad570e46ff403799c4b06dc13f9ec9031546ea",
+        "effort": "95eb89b8806b66388c3d7b9aa92021de0a51ce20a198a28ed15a167976baa0cf",
+        "retirements": "a0ad9c9a6952b84c513add8b4a7fa14ce0c4ab92a71b2f4dbe0383af24c6dd6f",
+        "skills-and-controls": "18a1abc8fe800063352c17c6cfc13137be58e1a62537158e83d5db79db7eecb0"
       },
-      "content_sha256": "30718ce717540c42659c768c1da8ba4cf2dd9214fafc01d3e15a0c39bb59f5cd",
+      "content_sha256": "9aca9b2c71d16b573977f8cb05550abbd5472b69c6425a8cfd35df2ec9915e83",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -75,7 +75,7 @@
         "retirements": "bb00601d06a654344e8be5e1299574d3fdebbe2ffefe739fc852248b0209d2af",
         "skills-and-controls": "356fad79e6bd3bce3cc00e505a76d79a97b4dbc014d8234fc59a66a59eac3524"
       },
-      "content_sha256": "a0449faa46e9124d1bc87b134210445ca0e64f836c2f97c6023001b261faab0a",
+      "content_sha256": "d726a9440a7548e1f14f837935ce068b2ab7961f1718ef613ecbebb8027f590a",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -100,12 +100,12 @@
     },
     "claude-release": {
       "categories": {
-        "client-requirements": "e78b80aa627a44e5e5b7ccd52f6add208e0da26eb31a55770b143ccbb07536f7",
-        "effort": "aa1613963d9374720a98f61d99cf864711fe8ddd3e911c2e5b3d9042693ad45d",
-        "retirements": "e36dd4889a4f7f6bad5edfff51ce873ebcfc3ca8567590a32f88dec13212369d",
-        "skills-and-controls": "9c1a571f7ef7faacbe7d9a7b54c1e149bd2d5f74dac53aaf2e1ba99cb441bf4e"
+        "client-requirements": "a389e632f4b8a4dee99ad1d8e534df78ecd9d404a28b71ffc1f01bcf0d1eb509",
+        "effort": "50acb224ca0bc63d35458e0136790318483b1360c0021b49c7bc28a28ebc6ead",
+        "retirements": "f88bec271965c0931674dab141942192e8881121ec0f99beff0097de154a9f2c",
+        "skills-and-controls": "719c22dd049f369d2eed978fd3f932680156010d5db76f1d647d3768930efaad"
       },
-      "content_sha256": "03c52cdb9e755851db266ece5c7a1864ae813f902c4d3b04026e3e1b1e52dae0",
+      "content_sha256": "6569a46a88908cf65298432b134abf0f7174805bc63233289c919a7b49dbb6ec",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -120,6 +120,7 @@
         "claude-opus-4-1-20250805",
         "claude-opus-4-20250514",
         "claude-opus-4-5",
+        "claude-opus-4-5-20251101",
         "claude-opus-4-6",
         "claude-opus-4-7",
         "claude-opus-4-8",
@@ -141,11 +142,11 @@
     "openai-api": {
       "categories": {
         "client-requirements": "6c00adcd7255b0a28d3aef3c6ba5fc612ff3761f8e5dafdaf9f6606309ee57e7",
-        "effort": "fc637a9ee4f76c8d43bed92ea33998defaaa3bc09a2102308c59043bccf94778",
+        "effort": "dc64f47ef73c1b29d656a4aadd01fcb3b4a78c933aaf18f36c2552ccc748edc3",
         "retirements": "4b823a867db55b96d0433ff49c7489911aff6e511528abf4dda24c5ccc8845c8",
         "skills-and-controls": "1efeab075cac4babf27c8ccc4e5c9c21f072bb1c257cab58ae9a515ae21b913f"
       },
-      "content_sha256": "7988828370b95979a6b06cc2fce1c6ae955bdbd78a8f3ef9c0d858be3410026c",
+      "content_sha256": "0c245d7424720f179889a568fe900ffb83c3ce487d9fa4f7edae9c052fad91a5",
       "model_mentions": [
         "gpt-5.2",
         "gpt-5.2-pro",
@@ -166,18 +167,21 @@
         "gpt-6-sol",
         "gpt-6.1",
         "gpt-6.1-sol",
-        "gpt-6.1-terra"
+        "gpt-6.1-terra",
+        "gpt-6.2",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
       ],
       "url": "https://developers.openai.com/api/docs/models"
     },
     "openai-changelog": {
       "categories": {
-        "client-requirements": "bdb48ae2409f3157d61b9dbd609d07c0107385caf1a733367666a9a521fbba0a",
-        "effort": "7174d86ee5cc3b3ecd0c93830c794c88c2a1cfb5823175e9ae0187c8636a1b16",
-        "retirements": "97311cb42e96f326c83742b9d7d4bd954ec7c9fb0c0b95387df888a15fefb883",
-        "skills-and-controls": "6ebc847ad387ca0c2930d9161d7492a85e83c2c10cd439a87d49a96a71b4813c"
+        "client-requirements": "ba7237d04cf1c2959ff618bf4b3429459fb6b344c89c872942bfdcfb49ec80c0",
+        "effort": "25ba028ccaf6d92ddc16520d8be94eff0651b4ea9292aa385cfb9b53c2369d78",
+        "retirements": "c26adb8c46703c563bb01374e3d5a9cb291ed30f94b3560852fca7e804b95865",
+        "skills-and-controls": "7c06a43ce00d53623b85896801c828fa71685924a76622f1a681e4585865330b"
       },
-      "content_sha256": "db2f0962842485ff43a505c816c74fe255e04ae3e203f87330eb8553eeb64ea5",
+      "content_sha256": "2243b4dc058bf732bead1881be952e4a7bdda1acf991ba60edecc105ba44f104",
       "model_mentions": [
         "gpt-5",
         "gpt-5-codex",
@@ -202,18 +206,22 @@
         "gpt-6-luna",
         "gpt-6-sol",
         "gpt-6.1",
-        "gpt-6.1-sol"
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6.2",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
       ],
       "url": "https://learn.chatgpt.com/docs/changelog"
     },
     "openai-client": {
       "categories": {
-        "client-requirements": "8291f6c7d314565abb6895a40ce0e9c925e99b007d01304f818b72ee7006925c",
-        "effort": "46a0dee5b2b36f2e7c370630bc7fea1aae1fdc080f42ff648da9a9cc06a2daf3",
-        "retirements": "bc0a18d4176e335a228766f3c22d1dfe9ba0ac5ba496145569d2a9beb55a2e12",
-        "skills-and-controls": "b4d14b4f140f581570c483df3bef7bb16a3f6d57e5c51bc10e5c472c31816915"
+        "client-requirements": "de626559cd09d0aa4328e257f44dd4189d19db93696780346d9718956ea2737e",
+        "effort": "eaa4009e0e4bff984811b26c882a3380a7392c0f2a9043a3d596f5a23594e181",
+        "retirements": "b419ea756ce052889164a786f8602026ac0b439084b028ee7025c59dc2bd7770",
+        "skills-and-controls": "313e789406135926cb95fe2f0c54d942214527eddc8b18def17cbe747eeca403"
       },
-      "content_sha256": "70189cc410a55dfdbf1bf22b074c0c055dbca28e4b3c580eb05828b6d2b15189",
+      "content_sha256": "49b32dc43caa6c93aa64fc04c743b8c2d9313ac9b65cc58775859911e7144b2b",
       "model_mentions": [
         "gpt-5.2",
         "gpt-5.3-codex",
@@ -221,12 +229,19 @@
         "gpt-5.4",
         "gpt-5.4-mini",
         "gpt-5.5",
+        "gpt-5.6",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
         "gpt-6",
+        "gpt-6-astra",
         "gpt-6-luna",
         "gpt-6-sol",
         "gpt-6.1",
         "gpt-6.1-sol",
-        "gpt-6.1-terra"
+        "gpt-6.1-terra",
+        "gpt-6.2",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
       ],
       "url": "https://learn.chatgpt.com/docs/models"
     }

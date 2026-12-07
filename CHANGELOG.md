@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.0.2] - 2026-12-07
+
+### Changed
+
+- Reviewed all seven catalog sources through December 7. Recommend GPT-6.2
+  Sol and Astra in Work and Codex, with separate guidance for the Chat picker.
+- Document the December 23 migration for affected GPT-5.6 Sol and Terra
+  threads in Codex and the November 30 retirement of Sonnet 4.5 on the Claude API.
+- Check the active Claude Code auto-compaction setting when planning long tasks
+  on a native 1M model.
+
+### Fixed
+
+- Recognize Terra display names in the catalog drift checker, including when
+  a retirement notice omits the model ID.
+
 ## [6.0.1] - 2026-11-15
 
 ### Changed
@@ -320,7 +336,8 @@ An xhigh review of the v2.0.1 installer found that the hardening pass introduced
 - One-shot installer (`install.sh`) with user and project modes.
 - CI validation of the skill package and public boundary.
 
-[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.1...HEAD
+[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.2...HEAD
+[6.0.2]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.1...v6.0.2
 [6.0.1]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.0...v6.0.1
 [6.0.0]: https://github.com/nyldn/model-optimizer-lite/compare/v5.0.0...v6.0.0
 [5.0.0]: https://github.com/nyldn/model-optimizer-lite/compare/v4.0.0...v5.0.0

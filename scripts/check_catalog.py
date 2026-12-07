@@ -34,7 +34,7 @@ CATEGORIES = {
     "skills-and-controls": r"\bskill|\bcatalog|\bpicker|/model\b|/effort\b|switch.{0,60}context|context.{0,60}switch",
 }
 MODEL_ID = re.compile(r"\b(?:gpt-\d{1,2}(?:\.\d+)?(?:-[a-z][a-z0-9]*|-\d{8})*|claude-(?:opus|sonnet|haiku|fable)-\d+(?:-\d+)*)\b", re.I)
-MODEL_NAME = re.compile(r"\b(?:(GPT)[- ]+|(Claude\s+)?(Opus|Sonnet|Haiku|Fable)\s+)(\d{1,2}(?!\d)(?:\.\d+)?)(?:\s+(Sol|Luna|Astra))?\b(?![\w-]|\.\d)", re.I)
+MODEL_NAME = re.compile(r"\b(?:(GPT)[- ]+|(Claude\s+)?(Opus|Sonnet|Haiku|Fable)\s+)(\d{1,2}(?!\d)(?:\.\d+)?)(?:\s+(Sol|Luna|Astra|Terra))?\b(?![\w-]|\.\d)", re.I)
 
 
 class MainText(HTMLParser):
