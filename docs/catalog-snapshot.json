@@ -1,21 +1,22 @@
 {
-  "captured_on": "2026-12-07",
-  "reviewed_on": "2026-12-07",
+  "captured_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
       "categories": {
-        "client-requirements": "14f51384ffd1835cd02d6b7aa4c263995c36bd3ac67125aae541ff27004eeb28",
-        "effort": "06b361adf7518b375ed12b8ce61a30dfa636c09b32f03702ca8deb57c57ab527",
-        "retirements": "9540d76ffbb03d9c1cac678a1ae8cb5136fb1f3c509c59b43879bdcfeb0173e3",
-        "skills-and-controls": "26d7d1107567d80466606ebbe97f391305cc928821c2ff63f0edca90b33bc113"
+        "client-requirements": "05e539225f7eee7f8ba4ceb48b5e873b0c7e8760a18b54ee7cb1ad9069917600",
+        "effort": "c8c1c5e0c27c0921e3fd9458cc85d0b27ed06ee49b71facedb84d021ea009d17",
+        "retirements": "6199ffc487632a7bf800222843da284dc7703423045a85bc26db79199918763b",
+        "skills-and-controls": "58ce5cfbbc230ed79c052b29335cf63eb55c8b3446409b2140b994c449d6c322"
       },
-      "content_sha256": "a10c3fa1cd2d44ed3fabfaecd3e22c6fa6fb2e18e262d4e93473429dcf71d85e",
+      "content_sha256": "4bd4c931a19b2751a3526462fb37bb70defa0651226b8e619a8df0e7f5a5446b",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
         "claude-fable-5-2",
         "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
         "claude-haiku-5-5",
         "claude-opus-4",
         "claude-opus-4-0",
@@ -41,12 +42,12 @@
     },
     "claude-config": {
       "categories": {
-        "client-requirements": "27e7f2abdb38d996170f91ba2aad570e46ff403799c4b06dc13f9ec9031546ea",
-        "effort": "95eb89b8806b66388c3d7b9aa92021de0a51ce20a198a28ed15a167976baa0cf",
-        "retirements": "a0ad9c9a6952b84c513add8b4a7fa14ce0c4ab92a71b2f4dbe0383af24c6dd6f",
-        "skills-and-controls": "18a1abc8fe800063352c17c6cfc13137be58e1a62537158e83d5db79db7eecb0"
+        "client-requirements": "ee9059cecd1de8049714d6c6db0161de24cc93f47450edd4bba42cfce6c372e9",
+        "effort": "c7fea6cf348b3149cf04ef3f8c46e7f9853539dd5a80a488a16189e4839001c6",
+        "retirements": "c027db0f0b9d2556011683e4a3e21de292aa86825ae0ac024003dcc0e82548a0",
+        "skills-and-controls": "7794d04c3871f111cc90c4bfcd8c75158272c07643d1d0dd1a10d29cbac432f3"
       },
-      "content_sha256": "9aca9b2c71d16b573977f8cb05550abbd5472b69c6425a8cfd35df2ec9915e83",
+      "content_sha256": "6bf919dab8125ed0e03899c31d9a03eaad1d49cbba3c72b0da6e499e2f14b81c",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -71,11 +72,11 @@
     "claude-models": {
       "categories": {
         "client-requirements": "fb46214bdb7777bf2021862b8d6bbaaa07b3041b30f906318ddadd856f7c1be4",
-        "effort": "ab82ce09c2be0e9be4fc5d595edeae8e23173366d8adbfa62c0fc228ec819a18",
+        "effort": "0c8ae39652cc729fa874643e6760cf7968cbf89430b8f56d50ff7d41c1dbd942",
         "retirements": "bb00601d06a654344e8be5e1299574d3fdebbe2ffefe739fc852248b0209d2af",
         "skills-and-controls": "356fad79e6bd3bce3cc00e505a76d79a97b4dbc014d8234fc59a66a59eac3524"
       },
-      "content_sha256": "d726a9440a7548e1f14f837935ce068b2ab7961f1718ef613ecbebb8027f590a",
+      "content_sha256": "534917c9f907e8ef9b30ad89cd79cd3341d8d45f7b197ea4b5e8dc657976d2c7",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -100,12 +101,12 @@
     },
     "claude-release": {
       "categories": {
-        "client-requirements": "a389e632f4b8a4dee99ad1d8e534df78ecd9d404a28b71ffc1f01bcf0d1eb509",
+        "client-requirements": "e3b696fad8b57b947109d3ce6ff8a036dd32be8d4291eea5c0ab6d119636369c",
         "effort": "50acb224ca0bc63d35458e0136790318483b1360c0021b49c7bc28a28ebc6ead",
         "retirements": "f88bec271965c0931674dab141942192e8881121ec0f99beff0097de154a9f2c",
         "skills-and-controls": "719c22dd049f369d2eed978fd3f932680156010d5db76f1d647d3768930efaad"
       },
-      "content_sha256": "6569a46a88908cf65298432b134abf0f7174805bc63233289c919a7b49dbb6ec",
+      "content_sha256": "e1e07762df56f76cf754beb51eb5ad2d53e8dd6c6998d2baa855c7b52ee0b458",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -142,11 +143,11 @@
     "openai-api": {
       "categories": {
         "client-requirements": "6c00adcd7255b0a28d3aef3c6ba5fc612ff3761f8e5dafdaf9f6606309ee57e7",
-        "effort": "dc64f47ef73c1b29d656a4aadd01fcb3b4a78c933aaf18f36c2552ccc748edc3",
+        "effort": "164daf59502d648980a5a8a940750dc0cbfa67474cadf46e4c5dd163d1d592a8",
         "retirements": "4b823a867db55b96d0433ff49c7489911aff6e511528abf4dda24c5ccc8845c8",
         "skills-and-controls": "1efeab075cac4babf27c8ccc4e5c9c21f072bb1c257cab58ae9a515ae21b913f"
       },
-      "content_sha256": "0c245d7424720f179889a568fe900ffb83c3ce487d9fa4f7edae9c052fad91a5",
+      "content_sha256": "122cd515fe6266134183076d386208c1632a1f2e1f5963110066e771527e3908",
       "model_mentions": [
         "gpt-5.2",
         "gpt-5.2-pro",
@@ -170,18 +171,20 @@
         "gpt-6.1-terra",
         "gpt-6.2",
         "gpt-6.2-astra",
-        "gpt-6.2-sol"
+        "gpt-6.2-sol",
+        "gpt-6.3",
+        "gpt-6.3-astra"
       ],
       "url": "https://developers.openai.com/api/docs/models"
     },
     "openai-changelog": {
       "categories": {
-        "client-requirements": "ba7237d04cf1c2959ff618bf4b3429459fb6b344c89c872942bfdcfb49ec80c0",
-        "effort": "25ba028ccaf6d92ddc16520d8be94eff0651b4ea9292aa385cfb9b53c2369d78",
-        "retirements": "c26adb8c46703c563bb01374e3d5a9cb291ed30f94b3560852fca7e804b95865",
-        "skills-and-controls": "7c06a43ce00d53623b85896801c828fa71685924a76622f1a681e4585865330b"
+        "client-requirements": "ba12c301e0ccfdce2558f8ea5ecd1cd71219b536aa18d9d9197da1ca3846416a",
+        "effort": "bc59156c511a954a660cb3b30c30fa7f2ab191c4f5919b2df7c419d8f28d4997",
+        "retirements": "0eacceb066fb44f0f0b2ef749561652373ed1a2c8f1e71010184e8f891bfefd0",
+        "skills-and-controls": "82f4fed82ef0639205c1e55a83a0268144d34ac21762494a4cc0d2c40b4cf3ea"
       },
-      "content_sha256": "2243b4dc058bf732bead1881be952e4a7bdda1acf991ba60edecc105ba44f104",
+      "content_sha256": "44f191c6f9058900ad2870bd51235551b009d76a2d8f2e6c6b8a2e70f196d27e",
       "model_mentions": [
         "gpt-5",
         "gpt-5-codex",
@@ -210,18 +213,20 @@
         "gpt-6.1-terra",
         "gpt-6.2",
         "gpt-6.2-astra",
-        "gpt-6.2-sol"
+        "gpt-6.2-sol",
+        "gpt-6.3",
+        "gpt-6.3-astra"
       ],
       "url": "https://learn.chatgpt.com/docs/changelog"
     },
     "openai-client": {
       "categories": {
-        "client-requirements": "de626559cd09d0aa4328e257f44dd4189d19db93696780346d9718956ea2737e",
-        "effort": "eaa4009e0e4bff984811b26c882a3380a7392c0f2a9043a3d596f5a23594e181",
-        "retirements": "b419ea756ce052889164a786f8602026ac0b439084b028ee7025c59dc2bd7770",
-        "skills-and-controls": "313e789406135926cb95fe2f0c54d942214527eddc8b18def17cbe747eeca403"
+        "client-requirements": "06e73e45adfbcf0c6474158d193c5737cf3f79f13cabf128ea4b0a71f07a866c",
+        "effort": "a30a1bfeca2862d939f94ab4edcd47ebf82496a62dde327ce3cea957b8a65147",
+        "retirements": "0074dc4805f3f927463898b667298f2039b11fd1044d17aa8bb1de7521b591d2",
+        "skills-and-controls": "85fb143b9afbb72a9475fa74f26fca322f18d737e0c17dc7fc5b3e0420a7fb0f"
       },
-      "content_sha256": "49b32dc43caa6c93aa64fc04c743b8c2d9313ac9b65cc58775859911e7144b2b",
+      "content_sha256": "4329c2544efbfddf96b5d14bb23cc3d14f0a340529baab8d4da05596332b4c27",
       "model_mentions": [
         "gpt-5.2",
         "gpt-5.3-codex",
@@ -241,7 +246,9 @@
         "gpt-6.1-terra",
         "gpt-6.2",
         "gpt-6.2-astra",
-        "gpt-6.2-sol"
+        "gpt-6.2-sol",
+        "gpt-6.3",
+        "gpt-6.3-astra"
       ],
       "url": "https://learn.chatgpt.com/docs/models"
     }

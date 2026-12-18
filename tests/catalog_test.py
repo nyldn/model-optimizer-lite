@@ -106,6 +106,22 @@ class CatalogTest(unittest.TestCase):
         component = '\n\n<ModelDetails\n  name="gpt-9-sol"\n  wallpaperUrl="/images/gpt-9-sol-texture.webp"\n/>\n'
         self.assertEqual(catalog.fingerprint("openai-client", text), catalog.fingerprint("openai-client", text + component))
 
+    def test_client_model_card_keeps_slug_when_prose_mention_is_removed(self):
+        path = self.source_path("openai-client")
+        card = """
+<ModelDetails
+  name="Earlier Sol model"
+  slug="gpt-6.1-sol"
+  wallpaperUrl="/images/gpt-9-sol-texture.webp"
+/>
+"""
+        path.write_text(path.read_text().replace("gpt-6.1-sol", "an earlier model") + card)
+        code, output, error = self.run_check("--format", "json")
+        self.assertEqual(code, 1, error)
+        finding = json.loads(output)["sources"][0]
+        self.assertEqual(finding["removed_mentions"], [])
+        self.assertEqual(finding["added_mentions"], [])
+
     def test_adjacent_table_cells_keep_model_ids_separate(self):
         text = self.source_path("claude-models").read_text().replace("</main>", "<table><tr><td>claude-opus-5-5</td><td>claude-sonnet-5-5</td></tr></table></main>")
         mentions = catalog.fingerprint("claude-models", text)["model_mentions"]

@@ -1,161 +1,125 @@
 # Model Optimizer Lite
 
-Model Optimizer Lite helps ChatGPT, Codex, or Claude answer one practical
-question: should you stay with the current model, delegate a bounded task, or switch?
+**Decide when to keep your model, delegate one task, or switch.**
 
-It is a self-contained skill. For an active authorized task, it can automatically
-dispatch one useful bounded subagent through the host's available tools. For a
-model-choice question, it gives advice and prepares a handoff. Session switches
-require a supported control; otherwise it tells you which native action to take.
-It ships no background process, plugin, or provider connection.
+Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claude Code. It weighs the work still ahead, the context already in the conversation, and the models and reasoning controls your client actually offers. You get a recommendation, the reason for it, and a next step you can act on.
 
-Version 6 adds bounded automatic delegation for authorized work. Version 5.0.0
-remains advice only. Ask for recommendations only to retain advisory behavior.
+[![Latest GitHub release](https://img.shields.io/github/v/release/nyldn/model-optimizer-lite?label=release)](https://github.com/nyldn/model-optimizer-lite/releases/latest)
+[![Test workflow](https://github.com/nyldn/model-optimizer-lite/actions/workflows/test.yml/badge.svg)](https://github.com/nyldn/model-optimizer-lite/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## Install in the ChatGPT desktop app or Codex
+[Quickstart](#quickstart) · [Example prompts](#example-prompts) · [How it works](#how-it-works) · [Update or remove](#update-or-remove) · [Maintainer checks](#maintainer-checks)
 
-Open Codex in the ChatGPT desktop app, Codex CLI, or the Codex IDE extension and
-ask the built-in installer:
+## Three decisions
 
-```text
-$skill-installer install the skill from https://github.com/nyldn/model-optimizer-lite/tree/main/skills/model-optimizer-lite
-```
+| Decision | When it fits | What you get |
+| --- | --- | --- |
+| **Stay** | The current model can finish, and it already has useful context. | A reason to keep the model and effort, or a concrete blocker to resolve first. |
+| **Delegate** | A distinct question, such as checking an untested assumption, benefits from a separate pass. | One bounded subagent run when authorized and supported, or a handoff you can use yourself. |
+| **Switch** | The remaining work needs a different capability. | An available model and effort recommendation, plus a session switch if authorized and supported or a handoff with the native picker action. |
 
-Start a new conversation after installation. In ChatGPT, type `@` and choose
-Model Optimizer Lite. In Codex, invoke it with `$model-optimizer-lite`.
+## Quickstart
 
-```text
-@model-optimizer-lite Should I keep this model for a difficult debugging task?
-```
+These steps use **v6.0.3**, which includes the December 18 catalog. [Release notes](https://github.com/nyldn/model-optimizer-lite/releases/tag/v6.0.3)
+
+### ChatGPT desktop and Codex
+
+In a Codex conversation in the ChatGPT desktop app, CLI, or IDE extension, paste this into the composer.
 
 ```text
-$model-optimizer-lite Should I keep this model for a difficult debugging task?
+$skill-installer install the skill from https://github.com/nyldn/model-optimizer-lite/tree/v6.0.3/skills/model-optimizer-lite
 ```
 
-The ChatGPT desktop app can display standalone skills from local projects in its
-Skills sidebar. ChatGPT and Codex may also select the skill automatically when
-you ask which model or reasoning effort to use.
+Start a new conversation. In ChatGPT desktop, type `@` and select **Model Optimizer Lite**. In Codex, type `$model-optimizer-lite`. The desktop app can run this setup through its Codex conversation. For a project-only Codex installation, copy the complete `skills/model-optimizer-lite` directory from the release into the project's `.agents/skills/` directory. [OpenAI skill installation and discovery](https://learn.chatgpt.com/docs/build-skills)
 
-Installation makes the skill available to supported local clients. It does not
-publish the skill to ChatGPT's public plugin directory or make it available in
-web-only and mobile ChatGPT clients.
+### Claude Code
 
-[Read OpenAI's skill instructions](https://learn.chatgpt.com/docs/build-skills).
+Clone the tagged release, or download its source archive from the release page.
 
-## Update or remove an older installation
+```sh
+git clone --depth 1 --branch v6.0.3 https://github.com/nyldn/model-optimizer-lite.git
+```
 
-The built-in installer does not overwrite an existing folder. Update each scope
-where you still want the skill:
+Copy the complete `skills/model-optimizer-lite` folder into one of these locations. Create the parent directory if needed.
 
-- For ChatGPT desktop and Codex user scope, check the actual installed path.
-  Move any existing copy from `~/.codex/skills/model-optimizer-lite` or
-  `~/.agents/skills/model-optimizer-lite` to a backup outside `skills`. Then run
-  the installation prompt above.
-- For a Codex project copy, move `.agents/skills/model-optimizer-lite` to a
-  backup, then copy the complete `skills/model-optimizer-lite` directory from a
-  fresh checkout into the same `.agents/skills` directory.
-- For Claude Code, move the existing user or project copy from its
-  `.claude/skills` directory to a backup, then copy the complete skill directory
-  from a fresh checkout into that same scope.
+| Scope | Installed folder |
+| --- | --- |
+| All your Claude Code projects | `~/.claude/skills/model-optimizer-lite/` |
+| One project | `<project>/.claude/skills/model-optimizer-lite/` |
 
-Start a new conversation in each updated client. Open the installed `SKILL.md`
-and confirm that `metadata.version` is `6.0.2`, then invoke the skill before
-removing the backup. Updating one scope does not update the others.
+Open Claude Code and type `/model-optimizer-lite`. If the skill is missing from the selector, run `/reload-skills`. [Claude Code skill discovery](https://code.claude.com/docs/en/skills)
 
-Codex detects local skill edits automatically; restart it if the update does
-not appear. Claude Code also watches local skill edits. If its top-level
-`.claude/skills` directory was created during the session, run `/reload-skills`.
-Use a new conversation to verify updated guidance without previously loaded
-instructions. See the current [OpenAI](https://learn.chatgpt.com/docs/build-skills)
-and [Claude Code](https://code.claude.com/docs/en/skills) discovery instructions.
+### First run
 
-Version 4 also offered a plugin. If Model Optimizer Lite appears under Plugins,
-uninstall or disable that copy through the app's plugin manager. Keep only the
-standalone skill so the selector does not show duplicates. Do not delete plugin
-caches or unrelated skills by hand.
-
-If v4 was installed with `install.sh claude-md`, it may also have added an
-always-on block to the project's `CLAUDE.md`. Remove only the complete block from
-the line `<!-- model-optimizer-lite:start -->` through the line
-`<!-- model-optimizer-lite:end -->`, including those two marker lines. Preserve
-all surrounding instructions. If either marker is missing, stop and inspect the
-file instead of deleting a guessed range.
-
-To remove the standalone skill, move each installed folder outside its containing
-`skills` directory. Remove the marked `CLAUDE.md` block as described above when
-present. This keeps recoverable copies while removing the skill from discovery.
-
-## Install in Claude Code
-
-Copy the `skills/model-optimizer-lite` directory into a Claude Code user or
-project skills directory. All instructions are in `SKILL.md`.
-`agents/openai.yaml` adds optional display metadata for OpenAI clients and is not
-a runtime dependency.
-
-Invoke the installed skill with `/model-optimizer-lite` in Claude Code. Other
-Claude clients may use their own skill import flow.
-
-## What it does
-
-- Keeps an explicitly selected model or reasoning effort.
-- Favors the current capable model when switching would discard useful context.
-- Suggests a faster model for routine work and a stronger model for hard work.
-- Distinguishes ChatGPT controls from Codex CLI commands.
-- Produces a compact handoff when a switch or independent review is worthwhile.
-- Uses task-relevant Artificial Analysis and BullshitBench evidence when available.
-- Executes a bounded subagent for authorized work when the host supports it,
-  then verifies and integrates the result with one owner.
-
-The recommendation uses the models and controls visible in the current client.
-It does not unlock models, prove account access, or promise cost savings.
-
-For example, a coding patch uses coding-agent evidence; checking a questionable
-assumption uses BullshitBench. A broad leaderboard winner does not automatically
-take over a conversation that already has useful context. Missing or unmatched
-benchmark data stays uncertain.
-
-Native Codex and Claude subagents do not by themselves provide access to each
-other's models. Cross-provider execution needs an already-configured, verified
-tool. If that route is absent, the skill prepares a handoff and reports that it
-was not executed. It does not install a bridge or require CLI setup in desktop use.
-
-Catalog guidance was checked on December 7, 2026 against the official
-[OpenAI client catalog](https://learn.chatgpt.com/docs/models),
-[OpenAI API catalog](https://developers.openai.com/api/docs/models), and
-[Claude catalog](https://platform.claude.com/docs/en/models/overview).
-The Work/Codex recommendations pair GPT-6.2 Sol with everyday work and GPT-6.2 Astra
-with demanding projects. GPT-6 Luna covers routine tasks, and GPT-6.1 Terra covers
-writing and visual work where available. Claude choices are Haiku 5.5, Sonnet 5.5,
-Opus 5.5, and Fable 5.2. Fable 5.2 needs Claude Code v2.1.321+ and defaults to
-Medium effort there, as do Opus, Sonnet, and Haiku 5.5. Claude Code v2.1.323+
-assumes a 1M context window for unknown model IDs; the skill requires checking
-the gateway or server's actual limit. The skill preserves
-explicit choices of older models when available. Haiku 4.5 remains an option
-when available, with its own effort limits. Haiku 5.5 supports effort and needs
-Claude Code v2.1.293+; Agent effort selection needs v2.1.292+ and an exposed control.
-The skill distinguishes Chat from
-Work/Codex availability and client retirement from API retirement. The skill
-checks current sources when needed and available, or discloses that its dated
-guidance may be stale.
-
-## Repository layout
+Invoke the skill using your client's command, then append this question.
 
 ```text
-skills/model-optimizer-lite/
-├── SKILL.md
-└── agents/
-    └── openai.yaml
+The root cause is known and the patch touches one file. Should I keep my
+current model and effort to make the fix and run the focused tests? Advice only.
 ```
 
-The installed skill has no scripts or referenced instruction files. Maintainers
-use a pinned YAML parser for repository validation and run isolated validator
-regression tests. Skill changes also have [behavior review cases](tests/behavior-cases.md).
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks before submitting a change.
-The [upstream notes](docs/UPSTREAM.md) record documentation findings and decisions.
-The [catalog drift check](docs/CATALOG-CHECK.md) flags upstream changes for maintainer review.
-The [native evaluation record](docs/EVALUATION.md) reports tested behavior and limits.
-The [contextual routing notes](docs/CONTEXTUAL-ROUTING.md) explain benchmark use and execution boundaries.
-The [delivery contract](docs/DELIVERY.md) records the supported clients and
-release boundary.
+An example answer would be **Stay**. Keep the current model and effort if it can finish the fix. It already has the diagnosis, and the focused tests provide a direct way to verify the patch.
 
-MIT licensed.
+The project ships a local skill for the clients above. ChatGPT on the web and mobile requires plugin distribution for this type of skill. [Delivery contract](docs/DELIVERY.md)
+
+## Example prompts
+
+| What you need | What to ask after invoking the skill |
+| --- | --- |
+| **Keep a model you chose** | “I selected Sol at High. Is that a good fit for extracting fields from these notes? Advice only.” |
+| **Get a second opinion** | “Review this patch. Delegate one read-only check of the retry logic if a suitable reviewer is available. Verify its findings before including them.” |
+| **Hand off a hard problem** | “The failure crosses three services and two fixes have failed. Recommend a model and effort for the remaining diagnosis. Give me a handoff I can paste into a new session.” |
+| **Check a benchmark claim** | “These two benchmark results disagree. Which is more relevant to answering questions about this repository? Use the scores and setups I provided.” |
+
+## How it works
+
+1. **Check what the client can use.** Chat, Work, Codex, and Claude Code can expose different models and effort controls. The skill preserves explicit selections and reports unknown runtime identity when the host cannot verify it.
+2. **Match the recommendation to the remaining work.** Local results come first when available. The skill can use Artificial Analysis coding-agent or intelligence results for the relevant task, or BullshitBench for challenging a faulty premise. It checks the model version, effort, and test setup before comparing results.
+3. **Act within the current request.** Model-choice questions return advice. During authorized work, the skill can send one bounded task to an available subagent and verify its result before integrating it. Cross-provider delegation requires a working connection the host already exposes. A session switch uses the client's supported controls and preserves saved defaults.
+
+When execution is unavailable or you ask for advice only, a handoff can carry the goal, current state, evidence, constraints, checks already run, and the next question. The response distinguishes requested model and effort from the settings the host confirms. [Routing rationale and execution boundaries](docs/CONTEXTUAL-ROUTING.md)
+
+### Model catalog
+
+The December 18 review adds a T3 Code pairing based on Theo's workflow. Use GPT-6.3 Astra for substantial coding and consider Gemini 4 Neon on a configured Antigravity route for a measured performance pass or independent review. Claude Opus 5.5 fits complex coding and review, and Fable 5.2 is an option when a difficult task stalls. Keep a model and effort you've explicitly chosen whenever they remain available. [Theo's model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) · [T3 Code](https://t3.codes/)
+
+The skill records model IDs, effort controls, context defaults, and retirements. Use the executing client's picker and workspace policy to confirm your options. [Skill instructions](skills/model-optimizer-lite/SKILL.md) · [Upstream research](docs/UPSTREAM.md) · [Reviewed catalog snapshot](docs/catalog-snapshot.json)
+
+## Update or remove
+
+1. Find each copy you want to update. Codex user installs can live under `~/.codex/skills/` or `~/.agents/skills/`. Project copies live under `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. Claude Code user copies live under `~/.claude/skills/`.
+2. Move the old `model-optimizer-lite` folder to a backup outside all skill directories. Then rerun the installer with the desired release tag or copy the new directory into the same scope. Each scope has its own copy.
+3. In a fresh conversation, invoke the skill and confirm that `metadata.version` in the installed `SKILL.md` matches the release you chose. If it does not appear, restart Codex or run `/reload-skills` in Claude Code. Keep the backup until the new copy works.
+
+To remove the skill, move each installed copy outside its skill directory.
+
+<details>
+<summary>Migrate from the v4 plugin or CLAUDE.md policy</summary>
+
+If Model Optimizer Lite appears under Plugins, disable or uninstall that copy through the client's plugin manager. Keep the standalone skill in your chosen scope.
+
+The old `install.sh claude-md` command may also have added an always-on policy to a project's `CLAUDE.md`. Remove only the complete block between `<!-- model-optimizer-lite:start -->` and `<!-- model-optimizer-lite:end -->`, including the markers. Preserve the rest of the file. If a marker is missing, inspect the file before editing.
+
+</details>
+
+## Maintainer checks
+
+The installed package is [`SKILL.md`](skills/model-optimizer-lite/SKILL.md) and optional [OpenAI display metadata](skills/model-optimizer-lite/agents/openai.yaml). Repository validation and catalog monitoring run outside the installed skill.
+
+```sh
+python3 -m pip install -r requirements-dev.txt
+python3 -m unittest discover -s tests -p '*_test.py' -v
+python3 scripts/validate.py
+git diff --check
+```
+
+Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares seven official sources against the reviewed snapshot and reports changes for a maintainer to verify. [Catalog review procedure](docs/CATALOG-CHECK.md)
+
+| Resource | What it covers |
+| --- | --- |
+| [Behavior cases](tests/behavior-cases.md) | Scenarios for advice, explicit choices, and bounded delegation. |
+| [Evaluation record](docs/EVALUATION.md) | Tested clients, recorded skill revisions, and limits of the results. |
+| [Changelog](CHANGELOG.md) | Changes by release. |
+| [Contributing](CONTRIBUTING.md) | Setup and checks for contributors. |
+
+[MIT License](LICENSE)

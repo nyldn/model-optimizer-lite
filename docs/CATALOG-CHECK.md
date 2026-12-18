@@ -19,7 +19,7 @@ unknown. Successful sources still appear in a partial report. JSON includes
 the individual error details.
 
 The reviewed baseline is [catalog-snapshot.json](catalog-snapshot.json), captured
-on December 7, 2026, matching the skill's latest catalog review. Historical native
+on December 18, 2026, matching the skill's latest catalog review. Historical native
 evaluations use their recorded skill snapshots. The baseline contains mentions and hashes,
 without storing provider documentation or account data.
 
@@ -27,8 +27,9 @@ The checker compares normalized document text and four groups of guidance:
 retirements, reasoning effort, client requirements, and skills or controls.
 HTML extraction reads main content and excludes navigation, scripts, and styles.
 Markdown extraction discards images and markup, reflows wrapped paragraphs, and
-keeps model-page slugs. Sorting and deduplication avoid changes caused solely by
-block order or repeated text. Other text changes also trigger source review.
+keeps model slugs from links and OpenAI model cards. Sorting and deduplication
+avoid changes caused solely by block order or repeated text. Other text changes
+also trigger source review.
 
 This is a change detector. A new mention can describe an old or retired model.
 A removed mention does not establish retirement. Client and API sources remain
@@ -36,6 +37,10 @@ separate, and neither proves account availability. Broad API catalogs can
 mention models outside this skill's scope. Review the linked page to establish
 what changed before editing the skill. A clean report does not prove semantic
 correctness or native client discovery.
+
+The seven sources track OpenAI and Anthropic. When updating T3 Code guidance,
+check the live host provider and model options and review provider docs for any
+additional route, such as Antigravity.
 
 ## Reviewing and replacing the baseline
 

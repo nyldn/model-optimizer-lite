@@ -1,5 +1,91 @@
 # Upstream research
 
+## December 18 catalog refresh
+
+Theo's December 16 tier list favors GPT-6.3 Astra for substantive coding and
+Gemini 4 Neon for performance targets that take several attempts and for
+reviewing Astra's work. He still reaches for Fable 5.2 when agents get stuck.
+His experience with GPT-6.2 Sol reviews suggests asking reviewers to supply
+evidence, impact, and confidence before acting on findings. The skill uses
+these observations as task-specific evidence alongside local results, user
+choices, and provider access. Sol remains an option for scoped everyday work.
+[Astra and Sol discussion](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) ·
+[Neon for performance and review](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=1345s) ·
+[Fable for stalled work](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=1732s)
+
+The inspected T3 Code host offered `gpt-6.3-astra` through Codex and
+`gemini-4-neon` through Antigravity. The Codex route listed Medium as Astra's
+default and exposed Persistent. The Antigravity route listed High as Neon's
+default and exposed `low`, `medium`, `high`, and `xhigh` via `thought_level`.
+Google documents Medium as the Antigravity model picker's Neon default. Use
+the executing route's controls and preserve explicit effort. This was a live
+catalog inspection. Runtime inference and applied effort for these routes
+remain unverified. [T3 Code](https://t3.codes/) ·
+[Antigravity models](https://antigravity.google/docs/models/)
+
+The recommended OpenAI and Claude provider lineups match the December 14
+review. OpenAI now suggests Light for a quick Astra pass. In Work's Power
+slider, a model range can let the slider change both the model and effort.
+Select a specific model in the picker when it needs to stay fixed. Claude Code
+v2.1.352 shows models offered by a Claude apps gateway and fixes alias fallback
+when a gateway refuses a newer model. Verify the active model and effort after
+resume or fallback. The release-cut baseline includes Codex CLI 0.179.0 and
+Claude Code 2.1.353. The latter adds Opus 4.1 retirement warnings for Bedrock
+and Vertex. [OpenAI client catalog](https://learn.chatgpt.com/docs/models) ·
+[OpenAI API catalog](https://developers.openai.com/api/docs/models) ·
+[Codex CLI release](https://github.com/openai/codex/releases/tag/rust-v0.179.0) ·
+[Claude model overview](https://platform.claude.com/docs/en/models/overview) ·
+[Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
+
+## December 14 catalog refresh
+
+OpenAI began rolling out GPT-6.3 Astra on December 11. Use
+`gpt-6.3-astra` for demanding work where the Work or Codex picker offers it,
+and GPT-6.2 Sol for everyday work. Codex defaults to 272K context for Astra
+and 500K for Sol. With ChatGPT sign-in, Astra requires Codex CLI 0.177.1 or
+later. CLI 0.177.3 made Astra the bundled catalog default and added it on
+Bedrock and Vertex AI. Persistent reasoning options are hidden on both of
+those provider routes, and Fast mode is hidden on Vertex AI. Actual model
+and effort access depend on the executing route and workspace.
+[Astra announcement](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra),
+[OpenAI client catalog](https://learn.chatgpt.com/docs/models),
+[Codex changelog](https://learn.chatgpt.com/docs/changelog).
+
+Work can update a saved or reopened GPT-6 Astra or GPT-6.2 Astra selection
+to 6.3 during rollout. Recheck the active model and effort when resuming a
+thread with a pinned choice. The catalog still lists GPT-6.2 Astra and
+GPT-6.1 Sol as additional models. Chat has its own picker, including GPT-6 Pro
+for eligible accounts. Free and Go in Chat default to GPT-6 Luna. The
+December 23 transition for GPT-5.6 Sol and Terra remains scheduled with the
+previously documented exceptions.
+[Chat and Work model picker](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt),
+[OpenAI model release notes](https://help.openai.com/en/articles/9624314-model-release-notes).
+
+The Astra API reference lists a 1.05M context window and fixed effort
+`low` through `max`. Its beta persistent reasoning uses the Responses API
+with fixed effort omitted. Where Codex exposes Persistent mode, the mode fixes
+effort while active. The skill uses the executing client's controls and
+preserves an explicit effort selection.
+[Astra API reference](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
+[Codex Persistent mode](https://learn.chatgpt.com/docs/long-running-work).
+
+Anthropic's recommended model lineup and documented retirement dates match
+the December 7 review. Claude Code v2.1.340 added managed effort locking.
+Version 2.1.345 fixed some picker and gateway resume issues, and v2.1.346
+fixed enforcement of low and medium organization caps for auto, unset, and
+numeric effort. Verify the applied model and effort after a resume or
+provider change. The recent Claude Platform release notes cover platform
+features that do not change the recommended Claude Code model lineup.
+[Claude model overview](https://platform.claude.com/docs/en/models/overview),
+[Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations),
+[Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md),
+[Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview).
+
+All seven monitored sources were captured. The checker now keeps the model
+slug from OpenAI catalog cards. The previous extraction reported a lost
+mention for GPT-6.1 Sol and GPT-6.2 Astra even though both cards were present
+in the captured page. A regression test covers a model listed only in a card.
+
 ## December 7 catalog refresh
 
 The recommended Work/Codex and Claude model lineups match the November 24

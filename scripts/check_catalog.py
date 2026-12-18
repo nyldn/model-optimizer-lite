@@ -105,6 +105,12 @@ def normalize(text, kind):
         text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
         # Keep model-page slugs, but discard tracking URLs and image attributes.
         text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", markdown_link, text)
+        # The client catalog can list a model only in its ModelDetails card.
+        text = re.sub(
+            r'<ModelDetails(?=\s)[^<>]*?\s+slug="(gpt-[a-z0-9.-]+)"[^<>]*>',
+            r"\n\1\n",
+            text,
+        )
         # A shell heredoc such as <<EOF must not consume later documentation.
         text = re.sub(r"</?[A-Za-z][\w:-]*(?=[\s/>])[^<>]*>", "", text)
         # Reflow Markdown paragraphs; leave headings, lists, and tables separate.
