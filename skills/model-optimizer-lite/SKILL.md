@@ -1,8 +1,8 @@
 ---
 name: model-optimizer-lite
-description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, or Claude. Use for model-choice, escalation, benchmark-guided routing, or cross-model review decisions. Ordinary coding, research, or review requests do not activate this skill.
+description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, Claude, or T3 Code. Use for model-choice, escalation, benchmark-guided routing, or cross-model review decisions. Ordinary coding, research, or review requests do not activate this skill.
 metadata:
-  version: "6.0.2"
+  version: "6.0.3"
   source: "https://github.com/nyldn/model-optimizer-lite"
 ---
 
@@ -13,8 +13,8 @@ authorized tasks when supported. Model-choice questions authorize advice and han
 
 ## Establish context and eligible models
 
-Identify ChatGPT Chat or Work, Codex, or Claude; remaining work, main constraint,
-useful context, observed blockers, and tools. Codex can run in desktop, terminal, IDE, or cloud.
+Identify the host and execution provider, remaining work, constraints, useful context, blockers, and tools.
+In T3 Code, check the live provider instance, exact model, effort options, and child execution capability.
 
 - Preserve explicit model and effort choices and project constraints. A parent
   model selection stays fixed; an instruction to use only that model also binds
@@ -29,49 +29,49 @@ useful context, observed blockers, and tools. Codex can run in desktop, terminal
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-12-07.
+Catalog checked 2026-12-18.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |
 | Work / Codex | GPT-6 Luna, `gpt-6-luna` | Routine edits, extraction, focused coding |
 | Work / Codex | GPT-6.2 Sol, `gpt-6.2-sol` | Everyday coding, writing, and work across several sources |
 | Work / Codex app, CLI | GPT-6.1 Terra, `gpt-6.1-terra` | Writing, visual reasoning, precise computer use |
-| Work / Codex | GPT-6.2 Astra, `gpt-6.2-astra` | Hard debugging, architecture, demanding tool work |
+| Work / Codex | GPT-6.3 Astra, `gpt-6.3-astra` | Substantial implementation, hard debugging, architecture |
 | Claude | Haiku 5.5, `claude-haiku-5-5` | Classification, extraction, routing, latency-sensitive work |
 | Claude | Sonnet 5.5, `claude-sonnet-5-5` | Everyday coding and analysis, speed priority |
 | Claude | Opus 5.5, `claude-opus-5-5` | Complex coding, review, long-running work |
 | Claude | Fable 5.2, `claude-fable-5-2` | Hard reasoning and long tasks where Opus at higher effort falls short |
+| T3 Code / Antigravity | Gemini 4 Neon, `gemini-4-neon` | Measured performance work and independent review |
 
-Chat has its own picker. GPT-6.2 rolls out for Instant and Thinking, with GPT-6 Pro still offered where eligible.
-Codex defaults to 500K context for GPT-6.2 Sol and 272K for GPT-6.2 Astra. Verify the executing route's limit.
-GPT-6.1 Sol defaults to 500K in Work/Codex. GPT-6 Astra remains an option where visible.
-Codex CLI minimums are 0.166.0 for both GPT-6.2 models and 0.159.0 for Terra.
+Chat has its own picker. Free and Go default to GPT-6 Luna. GPT-6.2 offers Instant and Thinking where available. Eligible Chat users can choose GPT-6 Pro.
+Codex defaults to 272K context for GPT-6.3 Astra and 500K for GPT-6.2 Sol. Verify the executing route's limit and recheck Astra selections after a Work rollout.
+With ChatGPT sign-in, GPT-6.3 Astra needs Codex CLI 0.177.1+. Use 0.166.0+ for GPT-6.2 Sol and Astra and 0.159.0+ for Terra.
 Claude Code minimums are v2.1.293 for Haiku 5.5, v2.1.284 for Sonnet 5.5, v2.1.280 for Opus 5.5, and v2.1.321 for Fable 5.2.
-Claude Code v2.1.323+ assumes 1M for unknown IDs. Verify gateway/server limits.
-Claude Code v2.1.334+ can auto-compact native 1M models near 400K. Check the session with `/autocompact`.
+Claude Code v2.1.323+ assumes 1M for unknown IDs. Verify gateway limits and use `/autocompact` to check the threshold, often near 400K on native 1M models from v2.1.334.
 Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Use full IDs for explicit versions.
-Check current catalogs when availability matters and disclose dated guidance when offline. See [Work/Codex](https://learn.chatgpt.com/docs/models), [Chat](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt), [OpenAI API](https://developers.openai.com/api/docs/models),
+Check current catalogs when availability matters and disclose dated guidance when offline. See [Work/Codex](https://learn.chatgpt.com/docs/models), [Chat](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [OpenAI API](https://developers.openai.com/api/docs/models),
 [Claude models](https://platform.claude.com/docs/en/models/overview), and [Claude controls](https://code.claude.com/docs/en/model-config).
 GPT-5.4, GPT-5.4-mini, GPT-5.3-Codex-Spark, and GPT-5.5 (2026-10-14) retired from Codex with ChatGPT sign-in. GPT-5.5 remains available on eligible API-key routes.
 Codex hid GPT-5.6 Sol and Terra for most users on 2026-12-02. Affected threads switch on their next message starting 2026-12-23, to GPT-6.2 Sol or GPT-6.1 Terra respectively.
 Check [OpenAI's release notes](https://help.openai.com/en/articles/9624314-model-release-notes) for Chat and Work retirement plans and exceptions. Check API access separately.
 Sonnet 4.5 retired from the Claude API on 2026-11-30. Opus 4.5 retirement is set for 2027-01-22. Verify other routes, including Bedrock.
 
-Preserve explicit effort; otherwise use the client's default. Raise it for planning or verification.
-OpenAI Light maps to `low`, Extra High to `xhigh`. Max is single-task reasoning; Ultra uses subagents
-and needs supported controls, divisible work, and authorized scope. Luna has Max, not Ultra.
-The GPT-6.2 Sol and Astra APIs support `low` through `max`. Terra's API also supports `none` and defaults to `medium`.
+Preserve explicit effort or start from the route's default. Raise it for planning or verification. Unsupported effort alone does not justify a larger model.
+OpenAI Light maps to `low`, Extra High to `xhigh`. Max is single-task reasoning. Ultra needs available subagents, divisible work, and authorization. Luna tops out at Max.
+The OpenAI API supports `low` through `max` on GPT-6.2 Sol, GPT-6.2 Astra, and GPT-6.3 Astra. Terra's API also supports `none` and defaults to `medium`.
+In T3 Code, use the exposed provider option for effort. Antigravity can expose Neon's `thought_level` from `low` through `xhigh`.
+Check [Antigravity model availability](https://antigravity.google/docs/models/) before recommending Neon on a new route.
+GPT-6.3 Astra can use [Persistent mode](https://learn.chatgpt.com/docs/long-running-work) on supported Codex routes. Persistent mode fixes effort while active. Use it only for authorized long-running work with a stopping condition when the user has no conflicting effort choice. The Responses API's beta persistent reasoning requires omitting fixed effort.
 Claude Code Fable 5.2 and Opus/Sonnet/Haiku 5.5 default to `medium`; Haiku 4.5 has no effort control.
 Haiku 5.5 supports `low` through `max` and has higher API rates for prompts over 100K.
-Claude Code `CLAUDE_CODE_EFFORT_LEVEL=auto`/`unset` requests the API default (Sonnet 5.5: `high`).
+Claude Code `CLAUDE_CODE_EFFORT_LEVEL=auto`/`unset` requests the API default (Sonnet 5.5: `high`), subject to managed effort settings.
 In `/effort status` v2.1.304+, plain `auto` means none sent; `auto (currently <level>)` sends a level.
-API aliases vary; unsupported effort alone does not justify a larger model.
-Claude Ultracode is a workflow toggle in v2.1.284+, not effort or OpenAI Ultra.
+Claude Ultracode is a workflow toggle in v2.1.284+, distinct from effort and OpenAI Ultra.
 
 ## Use benchmark evidence for the actual task
 
-Start with supplied or reviewed evidence. Browse a relevant source when a consequential choice needs fresh evidence.
-Benchmark results inform task fit. Check access in the executing client.
+Start with supplied or reviewed evidence. Browse when a consequential choice needs fresh evidence.
+[Theo's Dec 16 T3 Code experience](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) favors GPT-6.3 Astra for coding, Neon for measured performance and a second pass, and Fable 5.2 when work stalls. Treat this as practitioner evidence. Preserve explicit choices and verify access.
 
 | Remaining task | Relevant evidence |
 | --- | --- |
@@ -110,8 +110,8 @@ If required child effort cannot be set or inherited, prepare a handoff; prose do
 Give one child the goal, necessary evidence/files, constraints, checks already
 run, one question or deliverable, and a stopping condition. Set supported turn,
 time, or token limits; otherwise bound work to one pass and stop at the first
-result or blocker. Reviews default to read-only; edits require authorized file
-scope without overlapping owner writes. Pass only permitted task data across
+result or blocker. Request read-only review findings with evidence, impact, and confidence. Verify findings before making changes.
+Edits require authorized file scope without overlapping owner writes. Pass only permitted task data across
 providers. No recursive delegation, automatic retries, or provider fallback.
 Wait for the result, inspect evidence, verify relevant checks, and integrate it.
 If the tool is absent, blocked, or fails, report that and prepare the handoff;

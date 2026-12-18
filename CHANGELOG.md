@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.0.3] - 2026-12-18
+
+### Changed
+
+- Rewrote the README around the Stay, Delegate, and Switch decisions, with a
+  client-specific quickstart pinned to the release and copy-ready examples.
+- Refreshed all seven catalog sources through December 18. Added GPT-6.3
+  Astra guidance for Work and Codex, including effort and Persistent mode.
+- Documented Theo's T3 Code workflow as practitioner evidence. Consider Astra
+  for substantial coding, Gemini 4 Neon on an available Antigravity route for
+  performance work or independent review, and Fable 5.2 when hard work stalls.
+  Check the executing provider and its effort options, and preserve explicit
+  model and effort choices.
+
+### Fixed
+
+- Keep model IDs from OpenAI model cards in the drift checker when their
+  names disappear from surrounding prose.
+
 ## [6.0.2] - 2026-12-07
 
 ### Changed
@@ -336,7 +355,8 @@ An xhigh review of the v2.0.1 installer found that the hardening pass introduced
 - One-shot installer (`install.sh`) with user and project modes.
 - CI validation of the skill package and public boundary.
 
-[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.2...HEAD
+[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.3...HEAD
+[6.0.3]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.2...v6.0.3
 [6.0.2]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.1...v6.0.2
 [6.0.1]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.0...v6.0.1
 [6.0.0]: https://github.com/nyldn/model-optimizer-lite/compare/v5.0.0...v6.0.0
