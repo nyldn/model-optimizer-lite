@@ -81,6 +81,12 @@ When execution is unavailable or you ask for advice only, a handoff can carry th
 
 ### Model catalog
 
+| Model family | Models covered | Where to check access |
+| --- | --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/dark/openai.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/openai.png" width="22" height="22" alt=""></picture> **OpenAI GPT** | GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna | [Work and Codex model catalog](https://learn.chatgpt.com/docs/models) |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/claude-color.svg" width="22" height="22" alt=""> **Claude** | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | [Claude Code model controls](https://code.claude.com/docs/en/model-config) |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/gemini-color.svg" width="22" height="22" alt=""> **Google Gemini** | Gemini 4 Neon | [Antigravity model catalog](https://antigravity.google/docs/models/) and the configured T3 Code provider |
+
 The December 18 review adds a T3 Code pairing based on Theo's workflow. Use GPT-6.3 Astra for substantial coding and consider Gemini 4 Neon on a configured Antigravity route for a measured performance pass or independent review. Claude Opus 5.5 fits complex coding and review, and Fable 5.2 is an option when a difficult task stalls. Keep a model and effort you've explicitly chosen whenever they remain available. [Theo's model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) · [T3 Code](https://t3.codes/)
 
 The skill records model IDs, effort controls, context defaults, and retirements. Use the executing client's picker and workspace policy to confirm your options. [Skill instructions](skills/model-optimizer-lite/SKILL.md) · [Upstream research](docs/UPSTREAM.md) · [Reviewed catalog snapshot](docs/catalog-snapshot.json)
@@ -122,4 +128,4 @@ Use a virtual environment for the maintainer dependencies. To review upstream ch
 | [Changelog](CHANGELOG.md) | Changes by release. |
 | [Contributing](CONTRIBUTING.md) | Setup and checks for contributors. |
 
-[MIT License](LICENSE)
+[MIT License](LICENSE) · Model family marks from [Lobe Icons](https://github.com/lobehub/lobe-icons)
