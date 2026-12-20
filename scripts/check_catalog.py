@@ -2,10 +2,12 @@
 """Compare public provider documentation with a reviewed maintainer snapshot."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 import hashlib
 from html.parser import HTMLParser
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -17,6 +19,12 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "docs/catalog-snapshot.json"
 MAX_BYTES = 8 * 1024 * 1024
+DEFAULT_TIMEOUT = 15
+MAX_TIMEOUT = 120
+MAX_WORKERS = 7
+MAX_EVIDENCE_LINES = 8
+MAX_DIFF_LINES = 20
+MAX_LINE_CHARS = 200
 # Fixed public sources only. API catalogs and client catalogs remain separate.
 SOURCES = {
     "openai-client": ("https://learn.chatgpt.com/docs/models", "markdown", "Models"),
@@ -27,6 +35,11 @@ SOURCES = {
     "claude-changelog": ("https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md", "markdown", "Changelog"),
     "claude-release": ("https://platform.claude.com/docs/en/release-notes/overview", "html", "Release notes"),
 }
+EXTENDED_SOURCES = {
+    "antigravity-models": ("https://antigravity.google/docs/models", "markdown", "Choose a model"),
+}
+ALL_SOURCES = {**SOURCES, **EXTENDED_SOURCES}
+GEMINI_SOURCES = frozenset({"antigravity-models"})
 CATEGORIES = {
     "retirements": r"retir|deprecat|end.of.life|sunset",
     "effort": r"effort|reasoning|ultracode|extended thinking",
@@ -35,6 +48,17 @@ CATEGORIES = {
 }
 MODEL_ID = re.compile(r"\b(?:gpt-\d{1,2}(?:\.\d+)?(?:-[a-z][a-z0-9]*|-\d{8})*|claude-(?:opus|sonnet|haiku|fable)-\d+(?:-\d+)*)\b", re.I)
 MODEL_NAME = re.compile(r"\b(?:(GPT)[- ]+|(Claude\s+)?(Opus|Sonnet|Haiku|Fable)\s+)(\d{1,2}(?!\d)(?:\.\d+)?)(?:\s+(Sol|Luna|Astra|Terra))?\b(?![\w-]|\.\d)", re.I)
+GEMINI_MODEL_ID = re.compile(
+    r"\b(?:gemini-\d{1,2}(?:[.-]\d+)?(?:-[a-z][a-z0-9]*|-\d{4,8})*"
+    r"|gemini-(?:neon|carbon|helium|hydrogen|argon)(?:-(?:low|medium|high|xhigh|thinking|lite|preview|exp))*"
+    r"|gemini-(?:pro|flash)(?:-(?:orchestrator|lite|thinking|preview|exp|low|medium|high|xhigh))+)\b",
+    re.I,
+)
+GEMINI_MODEL_NAME = re.compile(
+    r"\bGemini\s+(?:(\d{1,2}(?!\d)(?:\.\d+)?)\s+(Neon|Carbon|Helium|Hydrogen|Argon|Pro|Flash|Ultra|Nano)(?:\s+(Lite|Thinking))?"
+    r"|(Neon|Carbon|Helium|Hydrogen|Argon))\b(?![\w-]|\.\d)",
+    re.I,
+)
 
 
 class MainText(HTMLParser):
@@ -76,20 +100,114 @@ class SameHostRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def read_source(source_id, source_dir=None):
-    url, kind, _ = SOURCES[source_id]
+def validate_timeout(value):
+    if isinstance(value, bool):
+        raise ValueError(f"timeout must be > 0 and <= {MAX_TIMEOUT} seconds")
+    timeout = float(value)
+    if not math.isfinite(timeout) or timeout <= 0 or timeout > MAX_TIMEOUT:
+        raise ValueError(f"timeout must be > 0 and <= {MAX_TIMEOUT} seconds")
+    return timeout
+
+
+def source_filename(source_id):
+    _, kind, _ = ALL_SOURCES[source_id]
+    suffix = "md" if kind == "markdown" else "html"
+    return f"{source_id}.{suffix}"
+
+
+def resolve_baseline_sources(requested):
+    if not requested:
+        return list(SOURCES)
+    unknown = [sid for sid in requested if sid not in SOURCES]
+    if unknown:
+        hints = []
+        for sid in unknown:
+            if sid in EXTENDED_SOURCES:
+                hints.append(f"{sid} (extended source; use --probe)")
+            else:
+                hints.append(sid)
+        raise ValueError("unknown baseline source(s): " + ", ".join(hints))
+    selected = set(requested)
+    return [sid for sid in SOURCES if sid in selected]
+
+
+def resolve_probe_sources(requested):
+    if not requested:
+        raise ValueError("at least one source ID is required for --probe")
+    unknown = [sid for sid in requested if sid not in ALL_SOURCES]
+    if unknown:
+        raise ValueError("unknown probe source(s): " + ", ".join(unknown))
+    selected = set(requested)
+    return [sid for sid in ALL_SOURCES if sid in selected]
+
+
+def read_source(source_id, source_dir=None, timeout=DEFAULT_TIMEOUT):
+    timeout = validate_timeout(timeout)
+    if source_id not in ALL_SOURCES:
+        raise ValueError(f"unknown source: {source_id}")
+    url, kind, _ = ALL_SOURCES[source_id]
     if source_dir is not None:
-        suffix = "md" if kind == "markdown" else "html"
-        with (source_dir / f"{source_id}.{suffix}").open("rb") as saved:
+        with (source_dir / source_filename(source_id)).open("rb") as saved:
             data = saved.read(MAX_BYTES + 1)
     else:
         fetch_url = url + ".md" if kind == "markdown" and not url.endswith(".md") else url
         request = Request(fetch_url, headers={"User-Agent": "Mozilla/5.0 ModelOptimizerCatalogCheck/1", "Accept": "text/html" if kind == "html" else "text/markdown, text/plain"})
-        with build_opener(SameHostRedirect()).open(request, timeout=15) as response:
+        with build_opener(SameHostRedirect()).open(request, timeout=timeout) as response:
             data = response.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError("source exceeds 8 MiB limit")
     return data.decode("utf-8")
+
+
+def _fetch_sources(source_ids, source_dir=None, timeout=DEFAULT_TIMEOUT):
+    results = {}
+    if source_dir is None and source_ids:
+        workers = min(len(source_ids), MAX_WORKERS)
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = {sid: executor.submit(read_source, sid, None, timeout) for sid in source_ids}
+            for sid in source_ids:
+                try:
+                    results[sid] = (futures[sid].result(), None)
+                except (OSError, URLError, ValueError) as error:
+                    results[sid] = (None, error)
+    else:
+        for sid in source_ids:
+            try:
+                results[sid] = (read_source(sid, source_dir, timeout), None)
+            except (OSError, URLError, ValueError) as error:
+                results[sid] = (None, error)
+    return results
+
+
+def validate_save_dir(save_dir, source_ids=()):
+    if save_dir.is_symlink():
+        raise ValueError("save-sources directory cannot be a symlink")
+    resolved = save_dir.resolve()
+    repo_root = ROOT.resolve()
+    skills_root = (ROOT / "skills").resolve()
+    if resolved == repo_root or resolved.is_relative_to(repo_root) or resolved.is_relative_to(skills_root):
+        raise ValueError("save-sources directory must be outside the repository and installed skill")
+    if save_dir.exists() and not save_dir.is_dir():
+        raise ValueError("save-sources path exists and is not a directory")
+    if save_dir.exists():
+        for sid in source_ids:
+            dest = save_dir / source_filename(sid)
+            if dest.is_symlink() or dest.exists():
+                raise FileExistsError(f"refusing to overwrite existing saved source: {dest}")
+    return resolved
+
+
+def save_fetched_sources(save_dir, raw_sources):
+    resolved = validate_save_dir(save_dir, raw_sources.keys())
+    if not raw_sources:
+        return
+    save_dir.mkdir(parents=True, exist_ok=True)
+    for sid, text in raw_sources.items():
+        dest = save_dir / source_filename(sid)
+        if dest.is_symlink() or dest.resolve().parent != resolved:
+            raise ValueError(f"unsafe save-sources destination: {dest}")
+        with dest.open("x", encoding="utf-8", newline="") as output:
+            output.write(text)
 
 
 def normalize(text, kind):
@@ -124,8 +242,30 @@ def markdown_link(match):
     return label + (" " + slug.group(1).removesuffix(".md") if slug else "")
 
 
-def fingerprint(source_id, text):
-    _, kind, sentinel = SOURCES[source_id]
+def _clip_line(line, max_chars=MAX_LINE_CHARS):
+    if len(line) <= max_chars:
+        return line
+    return line[: max_chars - 3] + "..."
+
+
+def _extract_gemini_mentions(joined):
+    mentions = {match.group(0).lower().rstrip(".-") for match in GEMINI_MODEL_ID.finditer(joined)}
+    for match in GEMINI_MODEL_NAME.finditer(joined):
+        version, tier, variant, element = match.groups()
+        if version and tier:
+            name = f"gemini-{version}-{tier.lower()}"
+            if variant:
+                name += f"-{variant.lower()}"
+            mentions.add(name)
+        elif element:
+            mentions.add(f"gemini-{element.lower()}")
+    return mentions
+
+
+def _analyze_source(source_id, text):
+    if source_id not in ALL_SOURCES:
+        raise ValueError(f"unknown source: {source_id}")
+    _, kind, sentinel = ALL_SOURCES[source_id]
     blocks = normalize(text, kind)
     joined = "\n".join(blocks)
     if len(joined) < 100 or sentinel.casefold() not in joined.casefold():
@@ -137,13 +277,69 @@ def fingerprint(source_id, text):
             mentions.add("claude-" + family.lower() + "-" + version.replace(".", "-"))
         elif provider:
             mentions.add("gpt-" + version + ("-" + tier.lower() if tier else ""))
+    if source_id in GEMINI_SOURCES:
+        mentions.update(_extract_gemini_mentions(joined))
     if not mentions:
         raise ValueError("no model mentions found; extraction needs review")
+    category_matches = {}
     digests = {}
     for category, pattern in CATEGORIES.items():
         selected = [block for block in blocks if re.search(pattern, block, re.I)]
+        category_matches[category] = selected
         digests[category] = hashlib.sha256("\n".join(selected).encode()).hexdigest()
-    return {"model_mentions": sorted(mentions), "categories": digests, "content_sha256": hashlib.sha256(joined.encode()).hexdigest()}
+    fp = {"model_mentions": sorted(mentions), "categories": digests, "content_sha256": hashlib.sha256(joined.encode()).hexdigest()}
+    return blocks, category_matches, fp
+
+
+def fingerprint(source_id, text):
+    _, _, fp = _analyze_source(source_id, text)
+    return fp
+
+
+def _build_evidence(category_matches, categories):
+    evidence = {}
+    truncated = {}
+    for category in categories:
+        matched = category_matches[category]
+        evidence[category] = [_clip_line(line) for line in matched[:MAX_EVIDENCE_LINES]]
+        if len(matched) > MAX_EVIDENCE_LINES:
+            truncated[category] = len(matched) - MAX_EVIDENCE_LINES
+    return evidence, truncated
+
+
+def _compute_diff(source_id, current_blocks, diff_dir):
+    _, kind, _ = ALL_SOURCES[source_id]
+    prev_path = diff_dir / source_filename(source_id)
+    if not prev_path.exists() and not prev_path.is_symlink():
+        return {
+            "diff_status": "missing_previous",
+            "added_lines": [],
+            "removed_lines": [],
+            "diff_truncated": {"added": 0, "removed": 0},
+        }
+    try:
+        prev_text = read_source(source_id, diff_dir)
+        prev_blocks = normalize(prev_text, kind)
+    except (OSError, ValueError) as error:
+        return {
+            "diff_status": "previous_error",
+            "diff_error": str(error),
+            "added_lines": [],
+            "removed_lines": [],
+            "diff_truncated": {"added": 0, "removed": 0},
+        }
+    cur_set, prev_set = set(current_blocks), set(prev_blocks)
+    all_added = sorted(cur_set - prev_set)
+    all_removed = sorted(prev_set - cur_set)
+    return {
+        "diff_status": "compared",
+        "added_lines": [_clip_line(line) for line in all_added[:MAX_DIFF_LINES]],
+        "removed_lines": [_clip_line(line) for line in all_removed[:MAX_DIFF_LINES]],
+        "diff_truncated": {
+            "added": max(0, len(all_added) - MAX_DIFF_LINES),
+            "removed": max(0, len(all_removed) - MAX_DIFF_LINES),
+        },
+    }
 
 
 def load_baseline(path):
@@ -164,25 +360,150 @@ def load_baseline(path):
     return value
 
 
-def compare(baseline, source_dir=None):
+def compare(baseline, source_dir=None, *, sources=None, timeout=DEFAULT_TIMEOUT, show_evidence=False, diff_dir=None, save_sources=None):
+    timeout = validate_timeout(timeout)
+    selected = resolve_baseline_sources(sources)
+    if diff_dir is not None and not diff_dir.is_dir():
+        raise ValueError(f"diff-dir does not exist or is not a directory: {diff_dir}")
+    if save_sources is not None:
+        validate_save_dir(save_sources, selected)
+    fetched = _fetch_sources(selected, source_dir=source_dir, timeout=timeout)
+    if save_sources is not None:
+        save_fetched_sources(save_sources, {sid: fetched[sid][0] for sid in selected if fetched[sid][0] is not None})
     findings, observed = [], {}
-    for source_id, (url, _, _) in SOURCES.items():
+    for source_id in selected:
+        url = SOURCES[source_id][0]
         finding = {"source": source_id, "url": url}
+        raw_text, fetch_error = fetched[source_id]
         try:
-            current = fingerprint(source_id, read_source(source_id, source_dir))
+            if fetch_error is not None:
+                raise fetch_error
+            blocks, category_matches, current = _analyze_source(source_id, raw_text)
             observed[source_id] = {"url": url, **current}
             previous = baseline["sources"][source_id]
             added = sorted(set(current["model_mentions"]) - set(previous["model_mentions"]))
             removed = sorted(set(previous["model_mentions"]) - set(current["model_mentions"]))
             changed = [key for key in CATEGORIES if current["categories"][key] != previous["categories"][key]]
             content_changed = current["content_sha256"] != previous["content_sha256"]
-            finding.update(status="review" if added or removed or changed or content_changed else "unchanged", added_mentions=added, removed_mentions=removed, changed_categories=changed, content_changed=content_changed)
+            status = "review" if added or removed or changed or content_changed else "unchanged"
+            finding.update(status=status, added_mentions=added, removed_mentions=removed, changed_categories=changed, content_changed=content_changed)
+            if show_evidence and status == "review":
+                evidence, truncated = _build_evidence(category_matches, changed)
+                finding["category_evidence"] = evidence
+                if truncated:
+                    finding["category_evidence_truncated"] = truncated
+            if diff_dir is not None:
+                finding.update(_compute_diff(source_id, blocks, diff_dir))
         except (OSError, URLError, ValueError) as error:
             finding.update(status="error", error=str(error))
         findings.append(finding)
     exit_code = 2 if any(item["status"] == "error" for item in findings) else int(any(item["status"] == "review" for item in findings))
     report = {"checked_at": datetime.now(timezone.utc).isoformat(), "reviewed_on": baseline["reviewed_on"], "exit_code": exit_code, "sources": findings}
     return report, observed
+
+
+def probe_sources(source_ids, source_dir=None, *, timeout=DEFAULT_TIMEOUT, show_evidence=False, diff_dir=None, save_sources=None):
+    timeout = validate_timeout(timeout)
+    selected = resolve_probe_sources(source_ids)
+    if diff_dir is not None and not diff_dir.is_dir():
+        raise ValueError(f"diff-dir does not exist or is not a directory: {diff_dir}")
+    if save_sources is not None:
+        validate_save_dir(save_sources, selected)
+    fetched = _fetch_sources(selected, source_dir=source_dir, timeout=timeout)
+    if save_sources is not None:
+        save_fetched_sources(save_sources, {sid: fetched[sid][0] for sid in selected if fetched[sid][0] is not None})
+    findings = []
+    for source_id in selected:
+        url = ALL_SOURCES[source_id][0]
+        group = "baseline" if source_id in SOURCES else "extended"
+        finding = {"source": source_id, "group": group, "url": url}
+        raw_text, fetch_error = fetched[source_id]
+        try:
+            if fetch_error is not None:
+                raise fetch_error
+            blocks, category_matches, current = _analyze_source(source_id, raw_text)
+            finding.update(
+                status="ok",
+                model_mentions=current["model_mentions"],
+                category_counts={cat: len(category_matches[cat]) for cat in CATEGORIES},
+                categories=current["categories"],
+                content_sha256=current["content_sha256"],
+            )
+            if show_evidence:
+                active = [cat for cat in CATEGORIES if category_matches[cat]]
+                evidence, truncated = _build_evidence(category_matches, active)
+                finding["category_evidence"] = evidence
+                if truncated:
+                    finding["category_evidence_truncated"] = truncated
+            if diff_dir is not None:
+                finding.update(_compute_diff(source_id, blocks, diff_dir))
+        except (OSError, URLError, ValueError) as error:
+            finding.update(status="error", error=str(error))
+        findings.append(finding)
+    exit_code = 2 if any(item["status"] == "error" for item in findings) else 0
+    return {"checked_at": datetime.now(timezone.utc).isoformat(), "mode": "probe", "exit_code": exit_code, "sources": findings}
+
+
+def list_sources_payload():
+    items = []
+    for group, table in (("baseline", SOURCES), ("extended", EXTENDED_SOURCES)):
+        for source_id, (url, kind, _) in table.items():
+            items.append({"source": source_id, "group": group, "kind": kind, "url": url})
+    return {"sources": items}
+
+
+def markdown_sources_list():
+    lines = ["# Configured catalog sources", "", "## Baseline sources", ""]
+    for source_id, (url, kind, _) in SOURCES.items():
+        lines.append(f"- `{source_id}` ({kind}): {url}")
+    lines.extend(["", "## Extended sources (probe only)", ""])
+    for source_id, (url, kind, _) in EXTENDED_SOURCES.items():
+        lines.append(f"- `{source_id}` ({kind}): {url}")
+    return "\n".join(lines) + "\n"
+
+
+def _append_evidence_markdown(lines, item):
+    evidence = item.get("category_evidence")
+    if not evidence:
+        return
+    truncated = item.get("category_evidence_truncated", {})
+    for category, matched in evidence.items():
+        if matched:
+            lines.append(f"  Evidence ({category}):")
+            for line in matched:
+                lines.append(f"    - {line}")
+            extra = truncated.get(category, 0)
+            if extra:
+                lines.append(f"    - ... (+{extra} more matched lines)")
+        else:
+            lines.append(f"  Evidence ({category}): no current matching lines (previous matches removed).")
+
+
+def _append_diff_markdown(lines, item):
+    diff_status = item.get("diff_status")
+    if not diff_status:
+        return
+    if diff_status == "missing_previous":
+        lines.append("  Diff: previous saved source not found.")
+        return
+    if diff_status == "previous_error":
+        lines.append("  Diff: previous saved source failed extraction; see JSON output.")
+        return
+    added = item.get("added_lines", [])
+    removed = item.get("removed_lines", [])
+    truncated = item.get("diff_truncated", {})
+    if added or removed:
+        lines.append("  Normalized line diff:")
+        for line in added:
+            lines.append(f"    + {line}")
+        if truncated.get("added"):
+            lines.append(f"    + ... ({truncated['added']} more added lines)")
+        for line in removed:
+            lines.append(f"    - {line}")
+        if truncated.get("removed"):
+            lines.append(f"    - ... ({truncated['removed']} more removed lines)")
+    elif item.get("status") == "review":
+        lines.append("  Normalized line diff: no differences vs previous saved source.")
 
 
 def markdown_report(report):
@@ -197,10 +518,36 @@ def markdown_report(report):
                     lines.append(f"  {label}: " + ", ".join(item[field]) + ".")
             if item["content_changed"] and not item["changed_categories"]:
                 lines.append("  Other documentation text changed; inspect the source.")
+            _append_evidence_markdown(lines, item)
+            _append_diff_markdown(lines, item)
+    return "\n".join(lines) + "\n"
+
+
+def markdown_probe_report(report):
+    lines = [
+        "# Catalog source probe",
+        "",
+        f"Checked {report['checked_at']}. Probe output is informational and does not alter the baseline schema.",
+        "",
+    ]
+    for item in report["sources"]:
+        lines.append(f"- [{item['source']}]({item['url']}): {item['status']}.")
+        if item["status"] == "error":
+            lines.append("  Fetch/extraction failed. See JSON output for the error; this source is unknown.")
+        else:
+            mentions = item["model_mentions"]
+            lines.append(f"  Model mentions ({len(mentions)}): " + ", ".join(mentions) + ".")
+            counts = ", ".join(f"{cat}={count}" for cat, count in item["category_counts"].items())
+            lines.append(f"  Category matches: {counts}.")
+            lines.append(f"  Content SHA-256: {item['content_sha256']}.")
+            _append_evidence_markdown(lines, item)
+            _append_diff_markdown(lines, item)
     return "\n".join(lines) + "\n"
 
 
 def write_candidate(path, baseline_path, sources):
+    if sources.keys() != SOURCES.keys():
+        raise ValueError("candidate requires all baseline sources")
     target = path.resolve()
     if target == baseline_path.resolve() or target.is_relative_to(ROOT / "skills"):
         raise ValueError("candidate must be separate from the baseline and installed skill")
@@ -216,9 +563,49 @@ def main(argv=None):
     parser.add_argument("--source-dir", type=Path, help="read saved source-id.md/html files without network access")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     parser.add_argument("--write-candidate", type=Path, help="write a NEW candidate file after all sources succeed; review before adopting")
+    parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"per-source HTTP timeout in seconds (> 0 and <= {MAX_TIMEOUT}; default {DEFAULT_TIMEOUT})")
+    parser.add_argument("--list-sources", action="store_true", help="list all configured baseline and extended sources and exit")
+    parser.add_argument("--source", dest="sources", action="append", metavar="SOURCE_ID", help="check only the named baseline source ID (repeatable)")
+    parser.add_argument("--probe", dest="probes", action="append", metavar="SOURCE_ID", help="probe a baseline or extended source ID (e.g. antigravity-models) without baseline comparison (repeatable)")
+    parser.add_argument("--save-sources", type=Path, help="save fetched raw source documents to a directory outside the repository without overwriting")
+    parser.add_argument("--show-evidence", action="store_true", help="include bounded matched category lines for sources needing review (or probed sources)")
+    parser.add_argument("--diff-dir", type=Path, help="compare current normalized lines against previously saved source files in this directory")
     args = parser.parse_args(argv)
     try:
-        report, sources = compare(load_baseline(args.baseline), args.source_dir)
+        if args.list_sources:
+            if args.format == "json":
+                print(json.dumps(list_sources_payload(), indent=2))
+            else:
+                print(markdown_sources_list(), end="")
+            return 0
+        timeout = validate_timeout(args.timeout)
+        if args.probes:
+            if args.sources:
+                raise ValueError("--source cannot be combined with --probe")
+            if args.write_candidate:
+                raise ValueError("candidate withheld: --write-candidate cannot be combined with --probe")
+            report = probe_sources(
+                args.probes,
+                args.source_dir,
+                timeout=timeout,
+                show_evidence=args.show_evidence,
+                diff_dir=args.diff_dir,
+                save_sources=args.save_sources,
+            )
+            print(json.dumps(report, indent=2) if args.format == "json" else markdown_probe_report(report), end="\n" if args.format == "json" else "")
+            return report["exit_code"]
+        selected = resolve_baseline_sources(args.sources)
+        if args.write_candidate and set(selected) != set(SOURCES):
+            raise ValueError("candidate withheld: --write-candidate requires all baseline sources")
+        report, sources = compare(
+            load_baseline(args.baseline),
+            args.source_dir,
+            sources=selected,
+            timeout=timeout,
+            show_evidence=args.show_evidence,
+            diff_dir=args.diff_dir,
+            save_sources=args.save_sources,
+        )
         if args.write_candidate:
             if report["exit_code"] == 2:
                 print("ERROR: candidate withheld because at least one source failed", file=sys.stderr)

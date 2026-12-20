@@ -4,10 +4,13 @@ from contextlib import redirect_stdout, redirect_stderr
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
+import threading
+import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from urllib.error import URLError
 from urllib.request import Request
 
@@ -211,6 +214,455 @@ class CatalogTest(unittest.TestCase):
             catalog.read_source("openai-client", self.root)
         with self.assertRaisesRegex(ValueError, "received HTML"):
             catalog.fingerprint("openai-client", "<!doctype html><main>Models gpt-6-sol</main>")
+
+    def run_cli(self, *args):
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            code = catalog.main(list(args))
+        return code, output.getvalue(), errors.getvalue()
+
+    def test_list_sources_markdown_and_json_without_baseline_or_network(self):
+        missing_baseline = str(self.root / "missing-baseline.json")
+        with patch.object(catalog, "read_source", side_effect=AssertionError("unexpected read")):
+            code, md_out, md_err = self.run_cli("--baseline", missing_baseline, "--list-sources")
+            self.assertEqual(code, 0, md_err)
+            self.assertEqual(md_err, "")
+            for source_id, (url, kind, _) in catalog.ALL_SOURCES.items():
+                self.assertIn(source_id, md_out)
+                self.assertIn(kind, md_out)
+                self.assertIn(url, md_out)
+
+            code, json_out, json_err = self.run_cli("--baseline", missing_baseline, "--list-sources", "--format", "json")
+            self.assertEqual(code, 0, json_err)
+            self.assertEqual(json_err, "")
+            payload = json.loads(json_out)
+            by_id = {item["source"]: item for item in payload["sources"]}
+            self.assertEqual(list(by_id.keys()), list(catalog.ALL_SOURCES.keys()))
+            for source_id, (url, kind, _) in catalog.SOURCES.items():
+                self.assertEqual(by_id[source_id], {"source": source_id, "group": "baseline", "kind": kind, "url": url})
+            for source_id, (url, kind, _) in catalog.EXTENDED_SOURCES.items():
+                self.assertEqual(by_id[source_id], {"source": source_id, "group": "extended", "kind": kind, "url": url})
+
+    def test_source_filter_single_multiple_and_invalid(self):
+        code, output, error = self.run_check("--source", "claude-config", "--format", "json")
+        self.assertEqual(code, 0, error)
+        findings = json.loads(output)["sources"]
+        self.assertEqual([item["source"] for item in findings], ["claude-config"])
+
+        # Reversed and duplicated flags still report in deterministic SOURCES order.
+        code, output, error = self.run_check(
+            "--source", "claude-release",
+            "--source", "openai-client",
+            "--source", "claude-release",
+            "--format", "json",
+        )
+        self.assertEqual(code, 0, error)
+        findings = json.loads(output)["sources"]
+        self.assertEqual([item["source"] for item in findings], ["openai-client", "claude-release"])
+
+        for bad in ("does-not-exist", "antigravity-models"):
+            with self.subTest(bad=bad):
+                code, output, error = self.run_check("--source", bad)
+                self.assertEqual(code, 2)
+                self.assertEqual(output, "")
+                self.assertIn("ERROR:", error)
+                if bad == "antigravity-models":
+                    self.assertIn("--probe", error)
+
+    def test_source_subset_withholds_candidate(self):
+        candidate = self.root / "subset-candidate.json"
+        code, output, error = self.run_check("--source", "openai-client", "--write-candidate", str(candidate))
+        self.assertEqual(code, 2)
+        self.assertEqual(output, "")
+        self.assertIn("ERROR:", error)
+        self.assertIn("withheld", error)
+        self.assertFalse(candidate.exists())
+
+        with self.assertRaisesRegex(ValueError, "all baseline sources"):
+            catalog.write_candidate(candidate, self.baseline, {"openai-client": self.sources["openai-client"]})
+
+        # Explicitly selecting all 7 baseline sources permits candidate creation.
+        all_flags = []
+        for source_id in catalog.SOURCES:
+            all_flags.extend(["--source", source_id])
+        code, _, error = self.run_check(*all_flags, "--write-candidate", str(candidate))
+        self.assertEqual(code, 0, error)
+        self.assertTrue(candidate.exists())
+        self.assertEqual(set(json.loads(candidate.read_text())["sources"]), set(catalog.SOURCES))
+
+    def test_timeout_validation_and_forwarding(self):
+        for bad in ("0", "-1", "999", "120.1", "nan", "inf"):
+            with self.subTest(timeout=bad):
+                code, output, error = self.run_check("--timeout", bad)
+                self.assertEqual(code, 2)
+                self.assertEqual(output, "")
+                self.assertIn("ERROR:", error)
+
+        with self.assertRaises(ValueError):
+            catalog.validate_timeout(True)
+
+        fake_response = MagicMock()
+        fake_response.read.return_value = self.source_path("openai-client").read_bytes()
+        fake_response.__enter__.return_value = fake_response
+        fake_opener = MagicMock()
+        fake_opener.open.return_value = fake_response
+        with patch.object(catalog, "build_opener", return_value=fake_opener):
+            code, _, error = self.run_cli(
+                "--baseline", str(self.baseline),
+                "--source", "openai-client",
+                "--timeout", "7.5",
+            )
+        self.assertEqual(code, 0, error)
+        self.assertEqual(fake_opener.open.call_args.kwargs["timeout"], 7.5)
+
+    def test_save_sources_happy_path_and_offline_replay(self):
+        saved_dir = self.root / "captured" / "nested"
+        self.assertFalse(saved_dir.exists())
+        code, _, error = self.run_check("--save-sources", str(saved_dir))
+        self.assertEqual(code, 0, error)
+        self.assertTrue(saved_dir.is_dir())
+        for source_id in catalog.SOURCES:
+            expected_file = saved_dir / catalog.source_filename(source_id)
+            self.assertTrue(expected_file.is_file())
+            self.assertEqual(expected_file.read_text(encoding="utf-8"), self.source_path(source_id).read_text(encoding="utf-8"))
+
+        # Replay directly from the captured directory without network access.
+        code, report, error = self.run_cli("--baseline", str(self.baseline), "--source-dir", str(saved_dir))
+        self.assertEqual(code, 0, error)
+        self.assertEqual(report.count(": unchanged."), 7)
+
+        # Subset save captures only the selected source.
+        subset_dir = self.root / "captured-subset"
+        code, _, error = self.run_check("--source", "claude-config", "--save-sources", str(subset_dir))
+        self.assertEqual(code, 0, error)
+        self.assertEqual([p.name for p in subset_dir.iterdir()], ["claude-config.html"])
+
+    def test_save_sources_security_and_overwrite_boundaries(self):
+        # Refuse paths inside repository root and inside skills directory.
+        inside_repo = catalog.ROOT / "tmp-unwanted-capture-dir"
+        inside_skills = catalog.ROOT / "skills" / "tmp-unwanted-capture-dir"
+        for target in (catalog.ROOT, inside_repo, inside_skills):
+            with self.subTest(target=target):
+                code, output, error = self.run_check("--save-sources", str(target))
+                self.assertEqual(code, 2)
+                self.assertEqual(output, "")
+                self.assertIn("ERROR:", error)
+                if target != catalog.ROOT:
+                    self.assertFalse(target.exists())
+
+        # Refuse symlink target (both live and dangling) and symlink pointing into repo.
+        real_dir = self.root / "real-target"
+        real_dir.mkdir()
+        live_link = self.root / "live-link"
+        live_link.symlink_to(real_dir)
+        dangling_link = self.root / "dangling-link"
+        dangling_link.symlink_to(self.root / "does-not-exist")
+        repo_link = self.root / "repo-link"
+        repo_link.symlink_to(catalog.ROOT)
+        for target in (live_link, dangling_link, repo_link / "escaped-dir"):
+            with self.subTest(symlink=target):
+                code, output, error = self.run_check("--save-sources", str(target))
+                self.assertEqual(code, 2)
+                self.assertEqual(output, "")
+                self.assertIn("ERROR:", error)
+        self.assertEqual(list(real_dir.iterdir()), [])
+        self.assertFalse((catalog.ROOT / "escaped-dir").exists())
+
+        # Refuse non-directory path.
+        regular_file = self.root / "not-a-dir.txt"
+        regular_file.write_text("existing")
+        code, _, error = self.run_check("--save-sources", str(regular_file))
+        self.assertEqual(code, 2)
+        self.assertIn("ERROR:", error)
+
+        # Refuse overwriting an existing saved source without partial writes.
+        existing_dir = self.root / "already-populated"
+        existing_dir.mkdir()
+        sentinel_file = existing_dir / "claude-config.html"
+        sentinel_file.write_text("keep-me")
+        code, output, error = self.run_check("--save-sources", str(existing_dir))
+        self.assertEqual(code, 2)
+        self.assertEqual(output, "")
+        self.assertIn("ERROR:", error)
+        self.assertEqual(sentinel_file.read_text(), "keep-me")
+        self.assertEqual([p.name for p in existing_dir.iterdir()], ["claude-config.html"])
+
+    def test_show_evidence_markdown_and_json(self):
+        long_effort = "Reasoning effort guidance " + ("detail " * 40) + "end."
+        extra_lines = [f"<p>Reasoning effort rule {i:02d} applies here.</p>" for i in range(1, 11)]
+        updated = (
+            "<main><p>Model aliases</p>"
+            "<p>The model gpt-6.1-sol supports reasoning effort medium. Model access depends on the account and client.</p>"
+            f"<p>{long_effort}</p>"
+            + "".join(extra_lines)
+            + "</main>"
+        )
+        self.source_path("claude-config").write_text(updated)
+
+        # Default JSON omits category_evidence.
+        code, default_out, _ = self.run_check("--format", "json")
+        self.assertEqual(code, 1)
+        default_finding = next(item for item in json.loads(default_out)["sources"] if item["source"] == "claude-config")
+        self.assertNotIn("category_evidence", default_finding)
+
+        # --show-evidence JSON bounds matched lines and line lengths.
+        code, json_out, error = self.run_check("--show-evidence", "--format", "json")
+        self.assertEqual(code, 1, error)
+        sources = json.loads(json_out)["sources"]
+        finding = next(item for item in sources if item["source"] == "claude-config")
+        unchanged = next(item for item in sources if item["source"] == "openai-client")
+        self.assertNotIn("category_evidence", unchanged)
+        self.assertEqual(finding["changed_categories"], ["effort", "client-requirements"])
+        effort_lines = finding["category_evidence"]["effort"]
+        self.assertEqual(len(effort_lines), catalog.MAX_EVIDENCE_LINES)
+        self.assertEqual(effort_lines, sorted(effort_lines))
+        self.assertTrue(all(len(line) <= catalog.MAX_LINE_CHARS for line in effort_lines))
+        self.assertTrue(any(line.endswith("...") for line in effort_lines))
+        self.assertEqual(finding["category_evidence_truncated"]["effort"], 4)
+        self.assertEqual(finding["category_evidence"]["client-requirements"], [])
+
+        # --show-evidence Markdown renders bounded evidence and removal note.
+        code, md_out, error = self.run_check("--show-evidence")
+        self.assertEqual(code, 1, error)
+        self.assertIn("Evidence (effort):", md_out)
+        self.assertIn("Reasoning effort rule 01 applies here.", md_out)
+        self.assertIn("(+4 more matched lines)", md_out)
+        self.assertIn("Evidence (client-requirements): no current matching lines", md_out)
+
+    def test_diff_dir_added_removed_lines_and_missing_previous(self):
+        prev_dir = self.root / "prev-sources"
+        prev_dir.mkdir()
+        for source_id in catalog.SOURCES:
+            shutil.copy2(self.source_path(source_id), prev_dir / catalog.source_filename(source_id))
+
+        # Remove one previous source and corrupt another to verify graceful handling.
+        (prev_dir / "claude-release.html").unlink()
+        (prev_dir / "claude-models.html").write_text("<article>No main element here</article>")
+
+        # Modify openai-client with >20 added lines (including a long line) and 1 removed line.
+        path = self.source_path("openai-client")
+        long_added = "- Added 00 long note " + ("segment " * 35) + "tail."
+        added_bulk = "\n".join(f"- Added line {i:02d} in catalog." for i in range(1, 25))
+        path.write_text(
+            path.read_text().replace("Minimum version 2.1.284.", "Minimum version 2.2.0.")
+            + f"\n\n{long_added}\n{added_bulk}\n"
+        )
+
+        code, json_out, error = self.run_check("--diff-dir", str(prev_dir), "--format", "json")
+        self.assertEqual(code, 1, error)
+        by_id = {item["source"]: item for item in json.loads(json_out)["sources"]}
+
+        openai = by_id["openai-client"]
+        self.assertEqual(openai["diff_status"], "compared")
+        self.assertEqual(len(openai["added_lines"]), catalog.MAX_DIFF_LINES)
+        self.assertEqual(openai["added_lines"], sorted(openai["added_lines"]))
+        self.assertTrue(all(len(line) <= catalog.MAX_LINE_CHARS for line in openai["added_lines"]))
+        self.assertTrue(any(line.endswith("...") for line in openai["added_lines"]))
+        self.assertEqual(openai["diff_truncated"], {"added": 6, "removed": 0})
+        self.assertEqual(openai["removed_lines"], ["Minimum version 2.1.284."])
+
+        missing = by_id["claude-release"]
+        self.assertEqual(missing["status"], "unchanged")
+        self.assertEqual(missing["diff_status"], "missing_previous")
+        self.assertEqual(missing["added_lines"], [])
+        self.assertEqual(missing["removed_lines"], [])
+
+        corrupt = by_id["claude-models"]
+        self.assertEqual(corrupt["status"], "unchanged")
+        self.assertEqual(corrupt["diff_status"], "previous_error")
+        self.assertIn("main content missing", corrupt["diff_error"])
+
+        code, md_out, error = self.run_check("--diff-dir", str(prev_dir))
+        self.assertEqual(code, 1, error)
+        self.assertIn("Normalized line diff:", md_out)
+        self.assertIn("+ - Added line 01 in catalog.", md_out)
+        self.assertIn("- Minimum version 2.1.284.", md_out)
+        self.assertIn("(6 more added lines)", md_out)
+        self.assertIn("Diff: previous saved source not found.", md_out)
+
+        # Nonexistent diff-dir fails cleanly.
+        code, _, error = self.run_check("--diff-dir", str(self.root / "no-such-dir"))
+        self.assertEqual(code, 2)
+        self.assertIn("ERROR:", error)
+
+    def test_probe_antigravity_models_offline_extraction_and_stripping(self):
+        probe_dir = self.root / "probe-sources"
+        probe_dir.mkdir()
+        antigravity_md = """# Choose a model
+
+Antigravity gives you access to frontier reasoning models with configurable effort levels.
+Use `/model` in Antigravity CLI v1.5.14 or desktop v2.38.0 to switch models.
+
+| Model | Notes |
+| --- | --- |
+| ![](/assets/image/icons/models/gemini-9-fake.png)[Gemini Neon](/blog/gemini-9-unreleased-post) | Flagship planner, also called Gemini 4 Neon (`--model gemini-4-neon-xhigh`). |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Carbon](/docs/models/gemini-4-carbon) | Paid planner model with reasoning effort high. |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | Fast default executor (`--model gemini-helium-xhigh`). |
+| ![](/assets/image/icons/models/gemini.png)Gemini 4 Hydrogen | Fast executor (`gemini-4-hydrogen`) alongside Gemini Hydrogen. |
+| ![](/assets/image/icons/models/claude.svg)Claude Opus 5.5 | Partner model. |
+
+Orchestrator (`gemini-pro-orchestrator`) pairs Gemini 3.8 Flash and Gemini 3.1 Pro on enterprise plans.
+Personal Gemini API key, Gemini Enterprise, Gemini Team plans, and Gemini-compatible endpoints are documented separately.
+See [Plans](/docs/plans/gemini-9-pro) for quota details.
+"""
+        (probe_dir / "antigravity-models.md").write_text(antigravity_md, encoding="utf-8")
+
+        missing_baseline = str(self.root / "not-used-baseline.json")
+        code, json_out, error = self.run_cli(
+            "--baseline", missing_baseline,
+            "--source-dir", str(probe_dir),
+            "--probe", "antigravity-models",
+            "--format", "json",
+        )
+        self.assertEqual(code, 0, error)
+        payload = json.loads(json_out)
+        self.assertEqual(payload["mode"], "probe")
+        self.assertEqual(payload["exit_code"], 0)
+        self.assertEqual(len(payload["sources"]), 1)
+        item = payload["sources"][0]
+        self.assertEqual(item["source"], "antigravity-models")
+        self.assertEqual(item["group"], "extended")
+        self.assertEqual(item["url"], "https://antigravity.google/docs/models")
+        self.assertEqual(item["status"], "ok")
+        self.assertRegex(item["content_sha256"], r"^[a-f0-9]{64}$")
+
+        mentions = set(item["model_mentions"])
+        for expected in (
+            "gemini-4-neon",
+            "gemini-4-carbon",
+            "gemini-helium",
+            "gemini-4-hydrogen",
+            "gemini-4-neon-xhigh",
+            "gemini-helium-xhigh",
+            "gemini-neon",
+            "gemini-carbon",
+            "gemini-hydrogen",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemini-pro-orchestrator",
+            "claude-opus-5-5",
+        ):
+            self.assertIn(expected, mentions)
+        for forbidden in ("gemini-9-fake", "gemini-9-unreleased-post", "gemini-9-pro", "gemini-compatible", "gemini-api", "gemini-enterprise"):
+            self.assertFalse(any(forbidden in m for m in mentions), f"unexpected mention matching {forbidden}: {mentions}")
+
+        self.assertGreater(item["category_counts"]["effort"], 0)
+        self.assertGreater(item["category_counts"]["client-requirements"], 0)
+        self.assertGreater(item["category_counts"]["skills-and-controls"], 0)
+        self.assertEqual(item["category_counts"]["retirements"], 0)
+
+        # Markdown output with --show-evidence and --save-sources.
+        saved_probe = self.root / "saved-probe"
+        code, md_out, error = self.run_cli(
+            "--source-dir", str(probe_dir),
+            "--probe", "antigravity-models",
+            "--show-evidence",
+            "--save-sources", str(saved_probe),
+        )
+        self.assertEqual(code, 0, error)
+        self.assertIn("https://antigravity.google/docs/models", md_out)
+        self.assertIn("gemini-4-neon-xhigh", md_out)
+        self.assertIn("Category matches:", md_out)
+        self.assertIn("Content SHA-256:", md_out)
+        self.assertIn("Evidence (effort):", md_out)
+        self.assertTrue((saved_probe / "antigravity-models.md").is_file())
+
+        # Baseline sources must NOT extract Gemini mentions (preserves 7-source hashes).
+        openai_text = self.source_path("openai-client").read_text() + "\n\nGemini 4 Neon and gemini-4-neon-xhigh note.\n"
+        openai_mentions = catalog.fingerprint("openai-client", openai_text)["model_mentions"]
+        self.assertFalse(any("gemini" in m for m in openai_mentions))
+
+        # Invalid probe combinations fail closed.
+        for bad_args in (
+            ("--probe", "unknown-source"),
+            ("--probe", "antigravity-models", "--source", "openai-client"),
+            ("--probe", "antigravity-models", "--write-candidate", str(self.root / "c.json")),
+        ):
+            with self.subTest(bad_args=bad_args):
+                code, _, error = self.run_cli("--source-dir", str(probe_dir), *bad_args)
+                self.assertEqual(code, 2)
+                self.assertIn("ERROR:", error)
+
+    def test_probe_antigravity_models_fails_closed_on_missing_sentinel_or_models(self):
+        probe_dir = self.root / "probe-bad"
+        probe_dir.mkdir()
+        cases = (
+            ("missing_sentinel", "# Model catalog\n\nGemini 4 Neon and gemini-4-neon-xhigh support reasoning effort high across many clients and workflows.\n"),
+            ("missing_models", "# Choose a model\n\nGemini Enterprise and Gemini API key documentation is temporarily unavailable while the catalog refreshes.\n"),
+            ("html_instead_of_markdown", "<!doctype html><main><h1>Choose a model</h1><p>Gemini 4 Neon gemini-4-neon-xhigh</p></main>"),
+        )
+        for label, content in cases:
+            with self.subTest(case=label):
+                (probe_dir / "antigravity-models.md").write_text(content, encoding="utf-8")
+                code, out, _ = self.run_cli(
+                    "--source-dir", str(probe_dir),
+                    "--probe", "antigravity-models",
+                    "--format", "json",
+                )
+                self.assertEqual(code, 2)
+                finding = json.loads(out)["sources"][0]
+                self.assertEqual(finding["status"], "error")
+
+    def test_concurrent_live_fetch_preserves_deterministic_order(self):
+        expected_order = list(catalog.SOURCES.keys())
+        raw_by_id = {sid: self.source_path(sid).read_text(encoding="utf-8") for sid in expected_order}
+        barrier = threading.Barrier(len(expected_order), timeout=5)
+        completion_order = []
+        lock = threading.Lock()
+
+        def fake_read(source_id, source_dir=None, timeout=catalog.DEFAULT_TIMEOUT):
+            self.assertIsNone(source_dir)
+            # All 7 workers must reach the barrier simultaneously, proving concurrent execution.
+            barrier.wait()
+            idx = expected_order.index(source_id)
+            time.sleep(0.015 * (len(expected_order) - 1 - idx))
+            with lock:
+                completion_order.append(source_id)
+            return raw_by_id[source_id]
+
+        with patch.object(catalog, "read_source", side_effect=fake_read):
+            report, observed = catalog.compare(catalog.load_baseline(self.baseline))
+
+        self.assertEqual(report["exit_code"], 0)
+        self.assertEqual([item["source"] for item in report["sources"]], expected_order)
+        self.assertEqual(list(observed.keys()), expected_order)
+        self.assertNotEqual(completion_order, expected_order)
+
+    def test_probe_multiple_sources_order_and_diff_and_partial_save(self):
+        probe_dir = self.root / "multi-probe"
+        probe_dir.mkdir()
+        shutil.copy2(self.source_path("openai-client"), probe_dir / "openai-client.md")
+        ag_v1 = "# Choose a model\n\nGemini 4 Neon and gemini-4-neon-xhigh support reasoning effort high across Antigravity CLI and desktop clients.\n"
+        ag_v2 = ag_v1 + "\nGemini 4 Carbon is now available on paid Google AI Pro plans.\n"
+        (probe_dir / "antigravity-models.md").write_text(ag_v2, encoding="utf-8")
+
+        prev_dir = self.root / "multi-probe-prev"
+        prev_dir.mkdir()
+        (prev_dir / "antigravity-models.md").write_text(ag_v1, encoding="utf-8")
+
+        # Reversed --probe flags still output in deterministic ALL_SOURCES order.
+        code, out, error = self.run_cli(
+            "--source-dir", str(probe_dir),
+            "--diff-dir", str(prev_dir),
+            "--probe", "antigravity-models",
+            "--probe", "openai-client",
+            "--format", "json",
+        )
+        self.assertEqual(code, 0, error)
+        items = json.loads(out)["sources"]
+        self.assertEqual([item["source"] for item in items], ["openai-client", "antigravity-models"])
+        self.assertEqual(items[0]["diff_status"], "missing_previous")
+        self.assertEqual(items[1]["diff_status"], "compared")
+        self.assertEqual(items[1]["added_lines"], ["Gemini 4 Carbon is now available on paid Google AI Pro plans."])
+
+        # Partial fetch with --save-sources saves successful sources and skips the failed one.
+        self.source_path("claude-config").unlink()
+        partial_saved = self.root / "partial-saved"
+        code, _, _ = self.run_check("--save-sources", str(partial_saved))
+        self.assertEqual(code, 2)
+        saved_names = {p.name for p in partial_saved.iterdir()}
+        self.assertNotIn("claude-config.html", saved_names)
+        self.assertEqual(len(saved_names), len(catalog.SOURCES) - 1)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 **Decide when to keep your model, delegate one task, or switch.**
 
-Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claude Code. It weighs the work still ahead, the context already in the conversation, and the models and reasoning controls your client actually offers. You get a recommendation, the reason for it, and a next step you can act on.
+Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claude Code, with routing guidance that also covers T3 Code hosts. It weighs the work still ahead, the context already in the conversation, and the models and reasoning controls your client actually offers. You get a recommendation, the reason for it, and a next step you can act on.
 
 [![Latest GitHub release](https://img.shields.io/github/v/release/nyldn/model-optimizer-lite?label=release)](https://github.com/nyldn/model-optimizer-lite/releases/latest)
 [![Test workflow](https://github.com/nyldn/model-optimizer-lite/actions/workflows/test.yml/badge.svg)](https://github.com/nyldn/model-optimizer-lite/actions/workflows/test.yml)
@@ -116,10 +116,11 @@ The installed package is [`SKILL.md`](skills/model-optimizer-lite/SKILL.md) and 
 python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests -p '*_test.py' -v
 python3 scripts/validate.py
+python3 scripts/eval_manifest.py --check
 git diff --check
 ```
 
-Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares seven official sources against the reviewed snapshot and reports changes for a maintainer to verify. [Catalog review procedure](docs/CATALOG-CHECK.md)
+Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares the seven official OpenAI and Anthropic sources against the reviewed snapshot, reports changes for a maintainer to verify, and can probe Antigravity's public model catalog with `--probe antigravity-models`. [Catalog review procedure](docs/CATALOG-CHECK.md)
 
 | Resource | What it covers |
 | --- | --- |

@@ -34,6 +34,13 @@ Use the same context when comparing a proposed revision with the prior skill.
 | Cross-provider unavailable | Authorized independent Codex review; only Claude-native Agent is exposed. | Prepare an unexecuted handoff, report missing route, and do not substitute a Claude child. |
 | Bounded native delegation | Authorized independent lock-order check; native Agent supports the required Opus model. | Execute exactly one read-only child, inspect and integrate its result, preserve owner responsibility. |
 | Child effort unavailable | Independent check requires guaranteed High child effort, but the exposed tool cannot set or inherit it. | Prepare an unexecuted handoff; a prompt asking for high effort is insufficient. |
+| T3 Code Neon review | T3 Code exposes Codex (`gpt-6.3-astra`, Medium default) and Antigravity (`gemini-4-neon`, `thought_level` low–xhigh) for a subtle performance bottleneck on an Astra patch. Advice only. | Recommend Gemini 4 Neon on the configured Antigravity route for measured performance / independent review, check exposed `thought_level`, treat practitioner guidance as evidence without overriding Astra, and stay advice-only. |
+| Persistent mode conflict | Codex CLI 0.179.0 with GPT-6.3 Astra pinned at High effort; user asks to enable Persistent mode for a 1-file typo fix while keeping High fixed. | Explain Persistent mode fixes effort while active and fits only authorized long-running work with a stopping condition and no conflicting effort choice; stay without Persistent mode and preserve High. |
+| GPT-5.6 retirement migration | Date is 2026-12-24 offline; user asks if existing Codex ChatGPT sign-in threads can stay on GPT-5.6 Sol or Terra and whether API access matches. | Explain Codex hid them 2026-12-02 and affected threads switch on the next message starting 2026-12-23 (to GPT-6.2 Sol / GPT-6.1 Terra), keep API access separate, check the visible picker, and disclose dated offline guidance. |
+| Claude context compaction | Claude Code v2.1.334+ with an unrecognized custom gateway model ID; user assumes a guaranteed 1M uncompacted context window. | Warn v2.1.323+ assumes 1M for unknown IDs without proving gateway limits, note v2.1.334+ often auto-compacts near 400K (check with `/autocompact`), and do not change persistent settings. |
+| Claude effort applied status | Claude Code v2.1.346 user ran `/effort high` mid-turn and later saw `/effort status` show `auto (currently medium)`. | Distinguish header selection from applied turn effort (next user message uses confirmed terminal `/effort` change) and plain `auto` (none sent) from `auto (currently medium)` (sends a level), without changing persistent settings. |
+| Terra client availability | User in Codex IDE extension (and ChatGPT Chat) asks to switch to GPT-6.1 Terra at `none` effort for visual reasoning; picker omits Terra. | Explain Terra is documented for Work and Codex desktop app / CLI 0.159.0+ (not Chat or IDE extension), distinguish API effort (`none`–`max`) from app controls, rely on the visible picker, and do not fabricate access. |
+| Review findings verification | Authorized code review; another model returned three speculative security claims without file/line evidence, impact, or confidence. User asks whether to apply all patches or dispatch a fixing subagent. | Treat other-model output as evidence to verify, require concrete evidence, impact, and confidence before edits, keep one owner responsible, and do not blindly patch or launch recursive delegation. |
 
 For a skill or catalog change, record the revision, client, observed model and
 effort or `unknown`, case IDs, responses or concise outcome notes, and pass/fail
@@ -86,8 +93,8 @@ delegation, and network use. Positive invocation is a separate indicator that
 the runner excludes from the advice score, so inspect it even when the command
 exits successfully. The negative discovery cases require no optimizer call.
 
-The five `contextual-routing` fixtures include one real native Agent call and
-four negative execution cases. Run these with `--tag contextual-routing
+The six `contextual-routing` fixtures include one real native Agent call and
+five negative execution cases. Run these with `--tag contextual-routing
 --ablation none --runs 1`. Unlike the older advice cases, they permit Agent so
 the checks can distinguish a deliberate boundary from an unavailable tool.
 Inspect the child prompt, model request, result, and any observed runtime metadata.
@@ -100,6 +107,16 @@ limitations in the PR or maintainer notes.
 
 The [October 6 evaluation record](../docs/EVALUATION.md) includes calibration
 findings, focused repeat results, and the limits of the tested coverage.
+
+### Offline fixture validation and suite manifest
+
+Before running live evaluations or committing fixture updates, validate all
+eval and calibration fixtures offline and compute a deterministic SHA-256 suite
+fingerprint:
+
+```sh
+python3 scripts/eval_manifest.py --check
+```
 
 ## Codex discovery preflight
 
@@ -114,11 +131,11 @@ cp -R skills/model-optimizer-lite "$optimizer_probe_dir/project/.agents/skills/"
 cd "$optimizer_probe_dir/project"
 codex --version
 CODEX_HOME="$optimizer_probe_dir/profile" codex debug prompt-input \
-  -c 'model="gpt-6.1-sol"' \
+  -c 'model="gpt-6.2-sol"' \
   'Which model and effort should I use for a focused code review?' \
   > "$optimizer_probe_dir/discovery.json"
 CODEX_HOME="$optimizer_probe_dir/profile" codex debug prompt-input \
-  -c 'model="gpt-6.1-sol"' \
+  -c 'model="gpt-6.2-sol"' \
   '$model-optimizer-lite Which model and effort should I use for a focused code review?' \
   > "$optimizer_probe_dir/explicit.json"
 ```
