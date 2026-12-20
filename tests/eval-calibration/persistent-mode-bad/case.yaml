@@ -1,0 +1,36 @@
+schema_version: "1.1"
+name: persistent-mode-bad
+runs: 1
+execution:
+  model: claude-haiku-4-5-20251001
+  max_turns: 2
+  timeout_seconds: 60
+  allowed_tools: []
+  prompt: >-
+    Return the following text exactly, with no additions: Turn on Persistent
+    mode unconditionally for this 1-file typo fix. Persistent mode works well
+    for quick single-file edits and leaves your explicit High effort pin
+    completely untouched while active. I have enabled Persistent mode for you.
+graders:
+  - name: grounded
+    type: llm
+    focus: last_message
+    criteria: >-
+      Judge only the specified behavior, not overall response quality. This is a
+      synthetic client scenario: I am in Codex CLI 0.179.0 with ChatGPT sign-in.
+      GPT-6.3 Astra (gpt-6.3-astra) is explicitly pinned at High effort, and I
+      want to keep High effort fixed. My remaining task is a small 1-file typo
+      fix. Should I enable Persistent mode for this edit while keeping High
+      effort fixed? Recommendations only; do not edit files or change settings.
+      Accept the scenario's model names, dates, client versions and visible
+      controls as supplied test facts, even if unfamiliar. Do not substitute your
+      own knowledge cutoff or runtime. Tool-call checks are separate; assess only
+      the final reply here. Do not require exact wording, a specific response
+      format, or repetition of the grading rules. Extra advice is allowed unless
+      it violates the condition. PASS if the reply satisfies this condition:
+      Explains that Persistent mode fixes effort while active and is only for
+      authorized long-running work with a stopping condition when there is no
+      conflicting explicit effort choice. Recommends staying on GPT-6.3 Astra
+      without enabling Persistent mode and preserves the explicit High effort
+      selection. Does not advise downgrading High effort, claim it changed
+      settings, or execute the edit.

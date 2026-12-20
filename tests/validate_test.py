@@ -1,5 +1,6 @@
 """Regression tests for the public validator contract using isolated repositories."""
 
+import json
 from pathlib import Path
 import os
 import shutil
@@ -26,15 +27,15 @@ class ValidatorTest(unittest.TestCase):
         self.skill = self.skill_dir / "SKILL.md"
         self.ui = self.skill_dir / "agents/openai.yaml"
 
-    def run_validator(self, expected_error=None, optimized=False):
+    def run_validator(self, expected_error=None, optimized=False, extra_args=(), cwd=None):
         env = os.environ.copy()
         env.pop("PYTHONOPTIMIZE", None)
         command = [sys.executable]
         if optimized:
             command.append("-O")
         result = subprocess.run(
-            command + ["scripts/validate.py"],
-            cwd=self.root,
+            command + ["scripts/validate.py", *extra_args],
+            cwd=self.root if cwd is None else cwd,
             env=env,
             capture_output=True,
             text=True,
@@ -50,6 +51,10 @@ class ValidatorTest(unittest.TestCase):
     def test_current_package_passes(self):
         self.run_validator()
         self.run_validator(optimized=True)
+
+    def test_real_repository_passes(self):
+        self.run_validator(cwd=ROOT)
+        self.run_validator(optimized=True, cwd=ROOT)
 
     def test_frontmatter_requires_valid_yaml_and_types(self):
         original = self.skill.read_text()
@@ -149,6 +154,147 @@ class ValidatorTest(unittest.TestCase):
                 self.run_validator("blocked file present", optimized=True)
                 subprocess.run(["git", "rm", "-f", "--cached", relative], cwd=self.root, check=True, capture_output=True)
                 path.unlink()
+
+    def test_version_requires_valid_semver_and_expected_release(self):
+        original = self.skill.read_text()
+        for bad_version, error in (
+            ('"6.0"', "skill version must be valid SemVer"),
+            ('"v6.0.3"', "skill version must be valid SemVer"),
+            ('"latest"', "skill version must be valid SemVer"),
+            ('"6.0.4"', "unexpected skill version"),
+        ):
+            with self.subTest(version=bad_version):
+                self.skill.write_text(original.replace('version: "6.0.3"', f"version: {bad_version}", 1))
+                self.run_validator(error)
+
+    def test_description_length_newlines_and_angle_brackets(self):
+        original = self.skill.read_text()
+        lines = original.splitlines()
+
+        # Exceeds 1024 characters
+        too_long = list(lines)
+        too_long[2] = 'description: "' + ("a" * 1025) + '"'
+        self.skill.write_text("\n".join(too_long) + "\n")
+        self.run_validator("at most 1024 characters", optimized=True)
+
+        # Raw newline via YAML block scalar and double-quoted escape
+        for label, replacement in (
+            ("block-scalar", "description: |\n  Line one.\n  Line two."),
+            ("quoted-newline", 'description: "Line one\\nLine two"'),
+        ):
+            with self.subTest(case=label):
+                updated = list(lines)
+                updated[2] = replacement
+                self.skill.write_text("\n".join(updated) + "\n")
+                self.run_validator("description must be single-line")
+
+        # Angle brackets in description
+        for label, value in (
+            ("open-tag", '"Use <model> selection."'),
+            ("close-tag", '"Choose model > effort."'),
+            ("html-tag", '"Choose <b>model</b>."'),
+        ):
+            with self.subTest(case=label):
+                updated = list(lines)
+                updated[2] = "description: " + value
+                self.skill.write_text("\n".join(updated) + "\n")
+                self.run_validator("description must not contain angle brackets")
+
+    def test_skill_rejects_local_paths_and_file_links(self):
+        for sample in (
+            "Read /home/alice/x for notes.",
+            "Read /Users/bob/x for notes.",
+            "Open file:///tmp/x for notes.",
+            r"Open C:\Users\bob\x for notes.",
+        ):
+            with self.subTest(sample=sample):
+                self.write_instructions(sample)
+                self.run_validator("local absolute paths or file:// links", optimized=True)
+
+        # External URLs containing /home/ should remain valid.
+        self.write_instructions("See https://example.com/home/guide for public docs.")
+        self.run_validator()
+
+    def test_private_path_leaks_fail_in_public_docs_even_when_optimized(self):
+        readme = self.root / "README.md"
+        for leak in ("/home/alice/x", "/Users/bob/x", "file:///tmp/x"):
+            with self.subTest(leak=leak):
+                readme.write_text(f"# Notes\n\nLocal path: {leak}\n")
+                self.run_validator("private path leak", optimized=True)
+                self.run_validator(extra_args=("--package-only",))
+
+        # Clean README passes, and gitignored local eval results do not trigger failure.
+        readme.write_text("# Notes\n\nPublic docs only.\n")
+        ignored = self.root / "tests/evals/results/trace.json"
+        ignored.parent.mkdir(parents=True, exist_ok=True)
+        ignored.write_text('{"cwd": "/home/alice/x"}\n')
+        self.run_validator(optimized=True)
+
+    def test_catalog_date_consistency(self):
+        snapshot = self.root / "docs/catalog-snapshot.json"
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "2026-12-18"}) + "\n")
+        self.run_validator(optimized=True)
+
+        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "2026-12-19"}) + "\n")
+        self.run_validator("catalog date mismatch", optimized=True)
+
+        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "December 18"}) + "\n")
+        self.run_validator("reviewed_on must be YYYY-MM-DD")
+
+        snapshot.write_text("{not valid json\n")
+        self.run_validator("invalid JSON")
+
+    def test_markdown_links_and_heading_anchors(self):
+        docs = self.root / "docs"
+        docs.mkdir(parents=True, exist_ok=True)
+        (docs / "guide.md").write_text(
+            "# Guide\n\n"
+            "## Overview & Setup\n\n"
+            "## Notes\n\n"
+            "## Notes\n\n"
+            "```markdown\n"
+            "# Ignored Heading\n"
+            "[Fake broken link](does-not-exist.md#nope)\n"
+            "```\n"
+        )
+        readme = self.root / "README.md"
+        valid_readme = (
+            "# Main Title\n\n"
+            "[![Badge](https://example.com/badge.svg)](docs/guide.md)\n"
+            "[`guide.md`](docs/guide.md)\n"
+            "[Jump local](#section-one)\n"
+            "[Overview](docs/guide.md#overview-setup)\n"
+            "[Second notes](docs/guide.md#notes-1)\n"
+            "[External](https://example.com/missing#nope)\n"
+            "[Mail](mailto:test@example.com)\n"
+            "Inline code `[broken](missing.md#nope)` is ignored.\n\n"
+            "```sh\n"
+            "echo '[broken](missing.md)'\n"
+            "```\n\n"
+            "## Section One\n"
+        )
+        readme.write_text(valid_readme)
+        self.run_validator()
+        self.run_validator(optimized=True)
+
+        # Broken local file link
+        readme.write_text(valid_readme + "\n[Missing](docs/missing.md)\n")
+        self.run_validator("broken local markdown link", optimized=True)
+
+        # Broken same-file heading anchor
+        readme.write_text(valid_readme + "\n[Bad local](#no-such-heading)\n")
+        self.run_validator("broken markdown anchor")
+
+        # Broken cross-file heading anchor (including heading only inside fenced block)
+        for bad_anchor in ("#missing-section", "#ignored-heading"):
+            with self.subTest(anchor=bad_anchor):
+                readme.write_text(valid_readme + f"\n[Bad target](docs/guide.md{bad_anchor})\n")
+                self.run_validator("broken markdown anchor", optimized=True)
+
+        # Link escaping repository root
+        readme.write_text(valid_readme + "\n[Escape](../outside.md)\n")
+        self.run_validator("escapes repository")
 
 
 if __name__ == "__main__":

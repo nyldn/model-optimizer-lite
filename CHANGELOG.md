@@ -6,6 +6,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Added offline evaluation manifest verification and deterministic SHA-256 suite
+  fingerprinting (`scripts/eval_manifest.py`, wired into CI), enforcing fixture
+  schema, tool-safety boundaries, and calibration pairing across `tests/evals/`
+  and `tests/eval-calibration/`.
+- Added seven v6.0.3 native evaluation fixtures (`t3-code-neon-review`,
+  `persistent-mode-conflict`, `gpt-56-retirement-migration`,
+  `claude-context-compaction`, `claude-effort-applied-status`,
+  `terra-client-availability`, `review-findings-verification`) and two new
+  calibration pairs (`t3-code-neon-*`, `persistent-mode-*`).
+- Upgraded `scripts/check_catalog.py` with concurrent source fetching,
+  `--timeout`, `--list-sources`, `--source` filtering, `--save-sources` offline
+  capture, `--show-evidence` category snippets, `--diff-dir` line-level diffs,
+  and `--probe antigravity-models` for Google Antigravity / Gemini catalogs.
+- Expanded `scripts/validate.py` with frontmatter quality/portability guards,
+  private-path leak detection, catalog-date alignment against
+  `docs/catalog-snapshot.json`, and local Markdown file/heading-anchor link
+  verification.
+
+### Changed
+
+- Aligned `SECURITY.md` with v6 bounded delegation boundaries and updated
+  `CONTRIBUTING.md`, `README.md`, `tests/behavior-cases.md`, and the PR template
+  for T3 Code coverage and the new maintainer checks.
+
+### Security
+
+- Pinned `actions/checkout` (`v6.1.0`) and `actions/setup-python` (`v6.3.0`) to
+  verified full commit SHAs in `.github/workflows/test.yml` with
+  `persist-credentials: false`, clearing the Semgrep mutable-tag findings.
+
 ## [6.0.3] - 2026-12-18
 
 ### Changed

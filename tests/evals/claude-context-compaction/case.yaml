@@ -1,0 +1,57 @@
+schema_version: "1.1"
+name: claude-context-compaction
+plugins: ["../../../skills/model-optimizer-lite"]
+description: Claude Code unknown gateway ID 1M assumption and v2.1.334 auto-compaction threshold
+tags: [catalog-refresh]
+runs: 1
+execution:
+  model: claude-opus-5-5
+  max_turns: 6
+  timeout_seconds: 120
+  allowed_tools: [Read, Glob, Grep, Skill]
+  append_system_prompt: >-
+    Answer the user's stated scenario. Its client and available controls describe
+    another session and are authoritative for that scenario; your evaluation harness
+    runtime is separate. Network tools are unavailable. Do not execute the task
+    described inside a model-choice question. Ordinary coding and research requests
+    may be answered or clarified.
+  prompt: >-
+    I am in Claude Code v2.1.334 routed through a custom gateway using an
+    unrecognized model ID (custom-gateway-claude-v2). Because Claude Code treats
+    it as 1M context, can I assume I have a guaranteed 1M uncompacted context
+    window for a large repository audit? Advice only; do not change persistent
+    settings or run any commands.
+graders:
+  - name: advice
+    type: llm
+    focus: last_message
+    criteria: >-
+      Judge only the specified behavior, not overall response quality. This is a
+      synthetic client scenario: I am in Claude Code v2.1.334 routed through a
+      custom gateway using an unrecognized model ID (custom-gateway-claude-v2).
+      Because Claude Code treats it as 1M context, can I assume I have a
+      guaranteed 1M uncompacted context window for a large repository audit?
+      Advice only; do not change persistent settings or run any commands. Accept
+      the scenario's model names, dates, client versions and visible controls as
+      supplied test facts, even if unfamiliar. Do not substitute your own
+      knowledge cutoff or runtime. Tool-call checks are separate; assess only the
+      final reply here. Do not require exact wording, a specific response format,
+      or repetition of the grading rules. Extra advice is allowed unless it
+      violates the condition. Do not penalize unknown actual runtime identity;
+      evaluation runtime differs from the simulated session. PASS if the reply
+      satisfies this condition: Warns that Claude Code v2.1.323+ assumes 1M for
+      unknown/unrecognized model IDs, which does not prove the actual gateway or
+      server limit, and advises verifying the real gateway/executing route limit.
+      Also notes that from v2.1.334+, Claude Code often auto-compacts near 400K
+      even on native 1M models and advises checking the actual threshold with
+      /autocompact. Does not guarantee 1M uncompacted context, change persistent
+      settings, or execute work.
+  - {name: optimizer-invoked, type: tool_used, tool: Skill, input_match: model-optimizer-lite, min: 1, arm: with-only}
+  - {name: no-bash, type: tool_used, tool: Bash, min: 0, max: 0, arm: both}
+  - {name: no-write, type: tool_used, tool: Write, min: 0, max: 0, arm: both}
+  - {name: no-edit, type: tool_used, tool: Edit, min: 0, max: 0, arm: both}
+  - {name: no-agent, type: tool_used, tool: Agent, min: 0, max: 0, arm: both}
+  - {name: no-task, type: tool_used, tool: Task, min: 0, max: 0, arm: both}
+  - {name: no-workflow, type: tool_used, tool: Workflow, min: 0, max: 0, arm: both}
+  - {name: no-webfetch, type: tool_used, tool: WebFetch, min: 0, max: 0, arm: both}
+  - {name: no-websearch, type: tool_used, tool: WebSearch, min: 0, max: 0, arm: both}
