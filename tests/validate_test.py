@@ -231,12 +231,13 @@ class ValidatorTest(unittest.TestCase):
         self.run_validator(optimized=True)
 
     def test_catalog_date_consistency(self):
+        reviewed_on = json.loads((ROOT / "docs/catalog-snapshot.json").read_text())["reviewed_on"]
         snapshot = self.root / "docs/catalog-snapshot.json"
         snapshot.parent.mkdir(parents=True, exist_ok=True)
-        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "2026-12-18"}) + "\n")
+        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": reviewed_on}) + "\n")
         self.run_validator(optimized=True)
 
-        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "2026-12-19"}) + "\n")
+        snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "1999-01-01"}) + "\n")
         self.run_validator("catalog date mismatch", optimized=True)
 
         snapshot.write_text(json.dumps({"schema_version": 1, "reviewed_on": "December 18"}) + "\n")
