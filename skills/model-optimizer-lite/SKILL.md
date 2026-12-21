@@ -29,7 +29,7 @@ In T3 Code, check the live provider instance, exact model, effort options, and c
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-12-18.
+Catalog checked 2026-12-21.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Catalog checked 2026-12-18.
 | Claude | Fable 5.2, `claude-fable-5-2` | Hard reasoning and long tasks where Opus at higher effort falls short |
 | T3 Code / Antigravity | Gemini 4 Neon, `gemini-4-neon` | Measured performance work and independent review |
 
-Chat has its own picker. Free and Go default to GPT-6 Luna. GPT-6.2 offers Instant and Thinking where available. Eligible Chat users can choose GPT-6 Pro.
+Chat and Work are combining on Plus, Pro, and eligible Business (Enterprise beta) on Instant with optional auto-escalation across Sol and Astra; Codex stays separate. Separate Chat pickers remain; Free and Go default to GPT-6 Luna, and eligible accounts offer GPT-6 Pro.
 Codex defaults to 272K context for GPT-6.3 Astra and 500K for GPT-6.2 Sol. Verify the executing route's limit and recheck Astra selections after a Work rollout.
 With ChatGPT sign-in, GPT-6.3 Astra needs Codex CLI 0.177.1+. Use 0.166.0+ for GPT-6.2 Sol and Astra and 0.159.0+ for Terra.
 Claude Code minimums are v2.1.293 for Haiku 5.5, v2.1.284 for Sonnet 5.5, v2.1.280 for Opus 5.5, and v2.1.321 for Fable 5.2.
@@ -57,7 +57,7 @@ Check [OpenAI's release notes](https://help.openai.com/en/articles/9624314-model
 Sonnet 4.5 retired from the Claude API on 2026-11-30. Opus 4.5 retirement is set for 2027-01-22. Verify other routes, including Bedrock.
 
 Preserve explicit effort or start from the route's default. Raise it for planning or verification. Unsupported effort alone does not justify a larger model.
-OpenAI Light maps to `low`, Extra High to `xhigh`. Max is single-task reasoning. Ultra needs available subagents, divisible work, and authorization. Luna tops out at Max.
+OpenAI Light maps to `low`, Extra High to `xhigh`. Max is single-task reasoning. Ultra (Pro on ChatGPT's Pro slider) needs available subagents, divisible work, and authorization. Luna tops out at Max.
 The OpenAI API supports `low` through `max` on GPT-6.2 Sol, GPT-6.2 Astra, and GPT-6.3 Astra. Terra's API also supports `none` and defaults to `medium`.
 In T3 Code, use the exposed provider option for effort. Antigravity can expose Neon's `thought_level` from `low` through `xhigh`.
 Check [Antigravity model availability](https://antigravity.google/docs/models/) before recommending Neon on a new route.
@@ -125,7 +125,7 @@ When a manual switch is needed, prepare a handoff. Preserve persistent defaults 
 
 ## Native controls and result
 
-ChatGPT invokes `@model-optimizer-lite`. In Work, open Advanced if the Power slider hides model and effort.
+ChatGPT invokes `@model-optimizer-lite`. Select the model name above the slider to fix a model, or open Advanced under Work's Power slider.
 Codex invokes `$model-optimizer-lite`. Use app controls or CLI `/model`. Give CLI flags only on request in a terminal.
 Claude Code invokes `/model-optimizer-lite` first; use `/model` and supported `/effort`. Other Claude clients' controls vary.
 Claude Code's header shows selected effort; the current turn may still use the old level.

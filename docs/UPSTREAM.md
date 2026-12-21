@@ -1,5 +1,57 @@
 # Upstream research
 
+## December 21 catalog refresh
+
+All seven monitored baseline sources were captured. Four matched the December
+18 snapshot (`openai-client`, `openai-api`, `claude-models`, and
+`claude-changelog`), and three reported drift (`openai-changelog`,
+`claude-config`, and `claude-release`). The recommended OpenAI, Claude, and
+T3 Code / Antigravity model lineups and documented retirement schedules are
+unchanged.
+
+OpenAI's changelog now includes the December 14 update combining Chat and Work
+in one ChatGPT conversation across Plus, Pro, and eligible self-serve Business
+accounts (web, desktop, and mobile), with Enterprise rolling out in beta;
+Codex remains separate in the ChatGPT desktop app. Combined chats start on
+Instant and can switch to higher reasoning automatically across GPT-6.2 Sol
+and GPT-6.3 Astra, with the higher level able to stay selected for follow-up
+turns. Selecting the model name above the slider keeps a specific model fixed.
+On ChatGPT Pro, `Pro` on the combined slider replaces Work's `Ultra` label,
+while Codex still calls that level `Ultra`. Plus, Pro, and Business now share
+a usage allowance across ChatGPT and Codex, with Instant text replies excluded
+from that allowance. Codex CLI remains at stable release 0.179.0 (with
+0.180.0-alpha prereleases on GitHub), and the December 23 GPT-5.6 Sol and
+Terra transition remains scheduled.
+[Chat and Work update](https://learn.chatgpt.com/docs/whats-new/chat-and-work) ·
+[Choosing a model in ChatGPT](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt) ·
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog)
+
+Claude Code remains at v2.1.353 in its changelog. Updated model configuration
+documentation details `modelPicker` (`replaceBuiltInOptions` to hide older
+versions of pinned Amazon Bedrock and Google Cloud Agent Platform models),
+`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` precedence for embedded hosts (while
+managed `availableModels` stays in force unless the host supplies its own),
+`advisorModel` and `--advisor` allowlist behavior, and `/autocompact` saving
+cloud-session auto-compact windows for `claude.ai` subscribers on v2.1.340+
+(excluding project threads, scheduled tasks, and self-hosted sessions).
+December 18 Claude Platform release notes cover beta images from MCP tools
+(`mcp-client-2026-11-21`), TLS migration to P-384 keys (and a future TLS 1.3
+requirement), and staged content scanning for git-synced organization plugins.
+Sonnet 4.5 remains retired on Anthropic-operated platforms (deprecated on
+Bedrock `bedrock-runtime`) and Opus 4.5 remains scheduled to retire on the
+Claude API on January 22, 2027.
+[Claude Code model configuration](https://code.claude.com/docs/en/model-config) ·
+[Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) ·
+[Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+
+Probing Antigravity's public model catalog (`--probe antigravity-models`) and
+inspecting the live T3 Code host catalog matched the December 18 review:
+Codex exposed `gpt-6.3-astra` (default `medium`, with `persistent`), and
+Antigravity exposed `gemini-4-neon` (default `high`, with `thought_level`
+`low`, `medium`, `high`, and `xhigh`). Runtime inference and applied effort
+for those routes remain unverified.
+[Antigravity models](https://antigravity.google/docs/models/)
+
 ## December 18 catalog refresh
 
 Theo's December 16 tier list favors GPT-6.3 Astra for substantive coding and

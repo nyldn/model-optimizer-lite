@@ -1,6 +1,6 @@
 {
-  "captured_on": "2026-12-18",
-  "reviewed_on": "2026-12-18",
+  "captured_on": "2026-12-21",
+  "reviewed_on": "2026-12-21",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
@@ -42,12 +42,12 @@
     },
     "claude-config": {
       "categories": {
-        "client-requirements": "ee9059cecd1de8049714d6c6db0161de24cc93f47450edd4bba42cfce6c372e9",
+        "client-requirements": "70dfa0694105fc936f6903fbb8fde6d552639ae0377afeee8ed6b49d94f62d8d",
         "effort": "c7fea6cf348b3149cf04ef3f8c46e7f9853539dd5a80a488a16189e4839001c6",
         "retirements": "c027db0f0b9d2556011683e4a3e21de292aa86825ae0ac024003dcc0e82548a0",
-        "skills-and-controls": "7794d04c3871f111cc90c4bfcd8c75158272c07643d1d0dd1a10d29cbac432f3"
+        "skills-and-controls": "e9e7a083df448f319c1d7967a56cd17c96c6bb1f587e6cfa407c331ea336fb7b"
       },
-      "content_sha256": "6bf919dab8125ed0e03899c31d9a03eaad1d49cbba3c72b0da6e499e2f14b81c",
+      "content_sha256": "6036f16caf75d02033b226d2a4b26140247118b6719287512122f9c16df35156",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -101,12 +101,12 @@
     },
     "claude-release": {
       "categories": {
-        "client-requirements": "e3b696fad8b57b947109d3ce6ff8a036dd32be8d4291eea5c0ab6d119636369c",
-        "effort": "50acb224ca0bc63d35458e0136790318483b1360c0021b49c7bc28a28ebc6ead",
+        "client-requirements": "3b30083e30315b598e4b5fb086f9a5c6e950472e3a4af6a28ba4be795adb8aa2",
+        "effort": "5fb5227f5f2de42aad6294a91b3f8083e64adc074280cdbcbe1ef15556131bc7",
         "retirements": "f88bec271965c0931674dab141942192e8881121ec0f99beff0097de154a9f2c",
         "skills-and-controls": "719c22dd049f369d2eed978fd3f932680156010d5db76f1d647d3768930efaad"
       },
-      "content_sha256": "e1e07762df56f76cf754beb51eb5ad2d53e8dd6c6998d2baa855c7b52ee0b458",
+      "content_sha256": "15e8e9d9a194ba65f7d0ed8a903e663679ab784e83e40037086eea96c0d18e74",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -179,12 +179,12 @@
     },
     "openai-changelog": {
       "categories": {
-        "client-requirements": "ba12c301e0ccfdce2558f8ea5ecd1cd71219b536aa18d9d9197da1ca3846416a",
+        "client-requirements": "388055762e5262e057105282a25b389134bfe36a73f126257407637f493b086d",
         "effort": "bc59156c511a954a660cb3b30c30fa7f2ab191c4f5919b2df7c419d8f28d4997",
         "retirements": "0eacceb066fb44f0f0b2ef749561652373ed1a2c8f1e71010184e8f891bfefd0",
         "skills-and-controls": "82f4fed82ef0639205c1e55a83a0268144d34ac21762494a4cc0d2c40b4cf3ea"
       },
-      "content_sha256": "44f191c6f9058900ad2870bd51235551b009d76a2d8f2e6c6b8a2e70f196d27e",
+      "content_sha256": "eb29bb89f7349dea3b1450930b912bf25d109b36db2cf35ee0f821be402dde20",
       "model_mentions": [
         "gpt-5",
         "gpt-5-codex",
