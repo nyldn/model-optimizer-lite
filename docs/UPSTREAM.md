@@ -1,5 +1,21 @@
 # Upstream research
 
+## December 22 baseline update
+
+A later check on December 22 found wording changes in two baseline sources. The
+skill's guidance is unchanged. OpenAI's changelog page removed its entries for
+Codex CLI 0.151.0 through 0.153.4, 0.155.0, and 0.155.1, and replaced the 0.154.0
+notes with a link to GitHub. It added no entries. Claude Code 2.1.355 lists only
+"Bug fixes and reliability improvements". The snapshot now matches both pages.
+
+No model was added or retired in the seven sources, and Codex CLI 0.179.0 is still
+the latest stable release. Google's Antigravity page no longer shows the bare
+`gemini-4-neon` ID but still lists Gemini Neon. The live T3 Code catalog offers
+`gemini-4-neon` with the same effort options as before.
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog) ·
+[Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) ·
+[Antigravity models](https://antigravity.google/docs/models/)
+
 ## December 22 catalog refresh
 
 All seven baseline sources were captured. `openai-client` and
