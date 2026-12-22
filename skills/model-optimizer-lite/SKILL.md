@@ -2,7 +2,7 @@
 name: model-optimizer-lite
 description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, Claude, or T3 Code. Use for model-choice, escalation, benchmark-guided routing, or cross-model review decisions. Ordinary coding, research, or review requests do not activate this skill.
 metadata:
-  version: "6.0.3"
+  version: "6.0.4"
   source: "https://github.com/nyldn/model-optimizer-lite"
 ---
 

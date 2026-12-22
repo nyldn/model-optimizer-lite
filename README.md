@@ -20,14 +20,14 @@ Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claud
 
 ## Quickstart
 
-These steps use **v6.0.3**, which includes the December 18 catalog. [Release notes](https://github.com/nyldn/model-optimizer-lite/releases/tag/v6.0.3)
+These steps use **v6.0.4**, which includes the December 22 catalog. [Release notes](https://github.com/nyldn/model-optimizer-lite/releases/tag/v6.0.4)
 
 ### ChatGPT desktop and Codex
 
 In a Codex conversation in the ChatGPT desktop app, CLI, or IDE extension, paste this into the composer.
 
 ```text
-$skill-installer install the skill from https://github.com/nyldn/model-optimizer-lite/tree/v6.0.3/skills/model-optimizer-lite
+$skill-installer install the skill from https://github.com/nyldn/model-optimizer-lite/tree/v6.0.4/skills/model-optimizer-lite
 ```
 
 Start a new conversation. In ChatGPT desktop, type `@` and select **Model Optimizer Lite**. In Codex, type `$model-optimizer-lite`. The desktop app can run this setup through its Codex conversation. For a project-only Codex installation, copy the complete `skills/model-optimizer-lite` directory from the release into the project's `.agents/skills/` directory. [OpenAI skill installation and discovery](https://learn.chatgpt.com/docs/build-skills)
@@ -37,7 +37,7 @@ Start a new conversation. In ChatGPT desktop, type `@` and select **Model Optimi
 Clone the tagged release, or download its source archive from the release page.
 
 ```sh
-git clone --depth 1 --branch v6.0.3 https://github.com/nyldn/model-optimizer-lite.git
+git clone --depth 1 --branch v6.0.4 https://github.com/nyldn/model-optimizer-lite.git
 ```
 
 Copy the complete `skills/model-optimizer-lite` folder into one of these locations. Create the parent directory if needed.
@@ -87,7 +87,7 @@ When execution is unavailable or you ask for advice only, a handoff can carry th
 | <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/claude-color.svg" width="22" height="22" alt=""> **Claude** | Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | [Claude Code model controls](https://code.claude.com/docs/en/model-config) |
 | <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/gemini-color.svg" width="22" height="22" alt=""> **Google Gemini** | Gemini 4 Neon | [Antigravity model catalog](https://antigravity.google/docs/models/) and the configured T3 Code provider |
 
-This table follows the December 22 review on `main`. The v6.0.3 install carries the December 18 catalog, which lists Opus 5.5 and Sonnet 5.5. Those versions remain available, including where 5.6 has not been enabled.
+This table follows the December 22 review. Opus 5.5 and Sonnet 5.5 remain available, including where 5.6 has not been enabled.
 
 The December 18 review added a T3 Code pairing based on Theo's workflow. Use GPT-6.3 Astra for substantial coding and consider Gemini 4 Neon on a configured Antigravity route for a measured performance pass or independent review. Claude Opus 5.6 fits complex coding and review, and Fable 5.2 is an option when a difficult task stalls. Keep a model and effort you've explicitly chosen whenever they remain available. [Theo's model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) · [T3 Code](https://t3.codes/)
 

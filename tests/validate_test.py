@@ -159,12 +159,12 @@ class ValidatorTest(unittest.TestCase):
         original = self.skill.read_text()
         for bad_version, error in (
             ('"6.0"', "skill version must be valid SemVer"),
-            ('"v6.0.3"', "skill version must be valid SemVer"),
+            ('"v6.0.4"', "skill version must be valid SemVer"),
             ('"latest"', "skill version must be valid SemVer"),
-            ('"6.0.4"', "unexpected skill version"),
+            ('"6.0.5"', "unexpected skill version"),
         ):
             with self.subTest(version=bad_version):
-                self.skill.write_text(original.replace('version: "6.0.3"', f"version: {bad_version}", 1))
+                self.skill.write_text(original.replace('version: "6.0.4"', f"version: {bad_version}", 1))
                 self.run_validator(error)
 
     def test_description_length_newlines_and_angle_brackets(self):
