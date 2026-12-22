@@ -21,7 +21,7 @@ source is unknown. Successful sources still appear in a partial report. JSON
 includes the individual error details.
 
 The reviewed baseline is [catalog-snapshot.json](catalog-snapshot.json), captured
-on December 21, 2026, matching the skill's latest catalog review. Historical native
+on December 22, 2026, matching the skill's latest catalog review. Historical native
 evaluations use their recorded skill snapshots. The baseline contains mentions and hashes,
 without storing provider documentation or account data.
 

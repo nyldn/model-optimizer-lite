@@ -1,5 +1,49 @@
 # Upstream research
 
+## December 22 catalog refresh
+
+All seven baseline sources were captured. `openai-client` and
+`openai-changelog` matched the December 21 snapshot. The other five reported
+drift, four of them because Anthropic released Claude Opus 5.6 and Claude
+Sonnet 5.6 on December 21.
+
+Opus 5.6 (`claude-opus-5-6`) replaces Opus 5.5 as Anthropic's suggested starting
+model, and Sonnet 5.6 (`claude-sonnet-5-6`) replaces Sonnet 5.5 in the current
+lineup. Both keep the 5.5 prices and 1M context, support `low` through `max`,
+and default to `medium` in Claude Code and on the API. Sonnet 5.5's API default
+is still `high`. Both need Claude Code v2.1.354. That release moves Opus 5.5 and
+Sonnet 5.5 picks saved to an account to 5.6, leaves model IDs in settings alone,
+and does not carry over effort saved for 5.5. The skill therefore gives a full ID
+for users who want to stay on 5.5.
+
+Availability differs by route. Enterprise plans need an admin to enable the 5.6
+models, and the Enterprise default stays on Opus 5.5. The Claude apps gateway
+refuses them until an admin lists them. Amazon Bedrock's Mantle endpoint lacks
+both, and the EU, Japan, and Australia have no 5.6 profile yet. Opus 5.6 also
+requires 30-day data retention unless the organization is eligible for zero data
+retention, which Opus 5.5 does not require. The skill keeps 5.5 as the choice for
+those cases. Opus 5.5 and Sonnet 5.5 remain active, with retirement no sooner
+than September 22 and September 28, 2027.
+[Claude models](https://platform.claude.com/docs/en/models/overview) ·
+[What's new in Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) ·
+[What's new in Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6) ·
+[Claude Code model configuration](https://code.claude.com/docs/en/model-config) ·
+[Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) ·
+[Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+
+OpenAI's API catalog added GPT-6.2 Cyber (`gpt-6.2-cyber`), a Responses API model
+for authorized security research that requires Daybreak Red and separate
+approval. It is outside the skill's general routing table. The Work and Codex
+lineup is unchanged, Codex CLI 0.179.0 is still the latest stable release, and
+OpenAI still targets December 23 for the GPT-5.6 Sol and Terra retirement.
+[GPT-6.2 Cyber](https://developers.openai.com/api/docs/models/gpt-6.2-cyber) ·
+[OpenAI model release notes](https://help.openai.com/en/articles/9624314-model-release-notes)
+
+The live T3 Code catalog listed Opus 5.6 and Sonnet 5.6 on its Claude routes,
+both defaulting to `medium`. Antigravity still offered Opus 5.5 and Sonnet 5.5,
+and Gemini 4 Neon was unchanged. Practitioner and benchmark evidence reviewed
+earlier predates the 5.6 models and does not establish their performance.
+
 ## December 21 catalog refresh
 
 All seven monitored baseline sources were captured. Four matched the December

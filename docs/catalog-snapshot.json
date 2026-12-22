@@ -1,16 +1,16 @@
 {
-  "captured_on": "2026-12-21",
-  "reviewed_on": "2026-12-21",
+  "captured_on": "2026-12-22",
+  "reviewed_on": "2026-12-22",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
       "categories": {
-        "client-requirements": "05e539225f7eee7f8ba4ceb48b5e873b0c7e8760a18b54ee7cb1ad9069917600",
-        "effort": "c8c1c5e0c27c0921e3fd9458cc85d0b27ed06ee49b71facedb84d021ea009d17",
+        "client-requirements": "55fd25fcef9d2532f74046fafa446255a93e1ce9d4c719d644873e223df913f0",
+        "effort": "224b4a7464ddcd9f36b86b7a65571fa0ae16eff012355bcc0d16c50ed889e4f9",
         "retirements": "6199ffc487632a7bf800222843da284dc7703423045a85bc26db79199918763b",
-        "skills-and-controls": "58ce5cfbbc230ed79c052b29335cf63eb55c8b3446409b2140b994c449d6c322"
+        "skills-and-controls": "0c0aa908d7662caad4ee9efd5c5aaa690ce59063f7ff2db74a5b11770dc28d8f"
       },
-      "content_sha256": "4bd4c931a19b2751a3526462fb37bb70defa0651226b8e619a8df0e7f5a5446b",
+      "content_sha256": "9eaa29d89a0f33c0ac0cf2f0e69f4fb27677450444c7b715a8a99c6deced30f0",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -27,6 +27,7 @@
         "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
+        "claude-opus-5-6",
         "claude-sonnet-3-5",
         "claude-sonnet-3-7",
         "claude-sonnet-4",
@@ -36,18 +37,19 @@
         "claude-sonnet-4-5-20250929",
         "claude-sonnet-4-6",
         "claude-sonnet-5",
-        "claude-sonnet-5-5"
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6"
       ],
       "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
     },
     "claude-config": {
       "categories": {
-        "client-requirements": "70dfa0694105fc936f6903fbb8fde6d552639ae0377afeee8ed6b49d94f62d8d",
-        "effort": "c7fea6cf348b3149cf04ef3f8c46e7f9853539dd5a80a488a16189e4839001c6",
-        "retirements": "c027db0f0b9d2556011683e4a3e21de292aa86825ae0ac024003dcc0e82548a0",
-        "skills-and-controls": "e9e7a083df448f319c1d7967a56cd17c96c6bb1f587e6cfa407c331ea336fb7b"
+        "client-requirements": "fea3457a603491295b4e1f54929f2ec0fee2c1f857fc6c3dd5ead00dac807097",
+        "effort": "081e6f218df633f7999c1cbacaa3543465f90f7ff72b4de1024020be66e29a26",
+        "retirements": "b03308b87adc060052ad14089d51dd35efcf0c8a2bf0289cce5aa8b56154fe8a",
+        "skills-and-controls": "98e81aef6de0ab35337f576d495bebab4b7793fc3a1858e3d28d615a8888ad19"
       },
-      "content_sha256": "6036f16caf75d02033b226d2a4b26140247118b6719287512122f9c16df35156",
+      "content_sha256": "7e2693edcd7253c4651eb20c1ad4e020df42d6797a3683df4998d1cb287bc4e0",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -61,22 +63,24 @@
         "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
+        "claude-opus-5-6",
         "claude-sonnet-4-5",
         "claude-sonnet-4-5-20250929",
         "claude-sonnet-4-6",
         "claude-sonnet-5",
-        "claude-sonnet-5-5"
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6"
       ],
       "url": "https://code.claude.com/docs/en/model-config"
     },
     "claude-models": {
       "categories": {
         "client-requirements": "fb46214bdb7777bf2021862b8d6bbaaa07b3041b30f906318ddadd856f7c1be4",
-        "effort": "0c8ae39652cc729fa874643e6760cf7968cbf89430b8f56d50ff7d41c1dbd942",
-        "retirements": "bb00601d06a654344e8be5e1299574d3fdebbe2ffefe739fc852248b0209d2af",
+        "effort": "d6004250296c653593c55d62456cf8015a272f8b77c98f5e095db08b084b7da8",
+        "retirements": "ab8e54788d44278f3d8a8432e4502f259a1a2662ee178439a8ffd002f0ee97de",
         "skills-and-controls": "356fad79e6bd3bce3cc00e505a76d79a97b4dbc014d8234fc59a66a59eac3524"
       },
-      "content_sha256": "534917c9f907e8ef9b30ad89cd79cd3341d8d45f7b197ea4b5e8dc657976d2c7",
+      "content_sha256": "29f1f043ba66e9e9e18a85aaeb799e24cf8b6110f6463723e02c7555ed59073b",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -91,22 +95,24 @@
         "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
+        "claude-opus-5-6",
         "claude-sonnet-4",
         "claude-sonnet-4-5",
         "claude-sonnet-4-6",
         "claude-sonnet-5",
-        "claude-sonnet-5-5"
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6"
       ],
       "url": "https://platform.claude.com/docs/en/models/overview"
     },
     "claude-release": {
       "categories": {
         "client-requirements": "3b30083e30315b598e4b5fb086f9a5c6e950472e3a4af6a28ba4be795adb8aa2",
-        "effort": "5fb5227f5f2de42aad6294a91b3f8083e64adc074280cdbcbe1ef15556131bc7",
-        "retirements": "f88bec271965c0931674dab141942192e8881121ec0f99beff0097de154a9f2c",
+        "effort": "bce8b23962131f9f55006064da2c23e305470e9c2c6553b8b6f6157e0ef489ae",
+        "retirements": "5cb795135259b5fb728d49f9026635bc1eedb0d2b25754e86f3d4de8c865f2c6",
         "skills-and-controls": "719c22dd049f369d2eed978fd3f932680156010d5db76f1d647d3768930efaad"
       },
-      "content_sha256": "15e8e9d9a194ba65f7d0ed8a903e663679ab784e83e40037086eea96c0d18e74",
+      "content_sha256": "34b985e0efe91d81bad0ce6220cf1833ea29464c2e348ef8b86e342d2121b01a",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -127,6 +133,7 @@
         "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
+        "claude-opus-5-6",
         "claude-sonnet-3",
         "claude-sonnet-3-5",
         "claude-sonnet-3-7",
@@ -136,7 +143,8 @@
         "claude-sonnet-4-5-20250929",
         "claude-sonnet-4-6",
         "claude-sonnet-5",
-        "claude-sonnet-5-5"
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6"
       ],
       "url": "https://platform.claude.com/docs/en/release-notes/overview"
     },
@@ -147,7 +155,7 @@
         "retirements": "4b823a867db55b96d0433ff49c7489911aff6e511528abf4dda24c5ccc8845c8",
         "skills-and-controls": "1efeab075cac4babf27c8ccc4e5c9c21f072bb1c257cab58ae9a515ae21b913f"
       },
-      "content_sha256": "122cd515fe6266134183076d386208c1632a1f2e1f5963110066e771527e3908",
+      "content_sha256": "26923d62db5a71989238c0a48e9a7ecfed07d256ab37c348fe338a12c1a877c2",
       "model_mentions": [
         "gpt-5.2",
         "gpt-5.2-pro",
@@ -171,6 +179,7 @@
         "gpt-6.1-terra",
         "gpt-6.2",
         "gpt-6.2-astra",
+        "gpt-6.2-cyber",
         "gpt-6.2-sol",
         "gpt-6.3",
         "gpt-6.3-astra"
