@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-22
+
 ### Added
 
 - Swarm guidance: when several parallel agents are worth running and which model
@@ -14,6 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Five native evaluation fixtures (`swarm-model-mix`, `swarm-coupled-work`,
   `swarm-needs-request`, `swarm-on-request`, `swarm-pinned-model`) and one
   calibration pair.
+
+### Changed
+
+- Refreshed the reviewed catalog baseline. Only upstream wording changed, so the
+  model and routing guidance is the same.
 
 ## [6.0.5] - 2026-12-22
 
@@ -421,7 +428,8 @@ An xhigh review of the v2.0.1 installer found that the hardening pass introduced
 - One-shot installer (`install.sh`) with user and project modes.
 - CI validation of the skill package and public boundary.
 
-[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.5...HEAD
+[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.1.0...HEAD
+[6.1.0]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.5...v6.1.0
 [6.0.5]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.4...v6.0.5
 [6.0.4]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.3...v6.0.4
 [6.0.3]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.2...v6.0.3
