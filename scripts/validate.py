@@ -100,7 +100,7 @@ def validate_skill(path):
     require(isinstance(metadata, dict), "skill metadata must be a mapping")
     version = metadata.get("version")
     require(isinstance(version, str) and bool(SEMVER_RE.fullmatch(version)), "skill version must be valid SemVer")
-    require(version == "6.0.4", "unexpected skill version")
+    require(version == "6.0.5", "unexpected skill version")
     require(metadata.get("source") == "https://github.com/nyldn/model-optimizer-lite", "unexpected skill source")
     require(bool(text[match.end():].strip()), "SKILL.md instructions must not be empty")
     require(len(text.splitlines()) <= 140, "SKILL.md should remain compact")
