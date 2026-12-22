@@ -12,7 +12,9 @@ user's request:
 - During an active authorized task, the skill may use an already-exposed host
   tool for one bounded subagent delegation: read-only by default, or within an
   explicit non-overlapping file scope for authorized edits, with no recursive
-  delegation, automatic retries, or silent provider fallback.
+  delegation, automatic retries, or silent provider fallback. It runs several at
+  once only when the user asks for parallel agents or turns on OpenAI Ultra or
+  Claude Ultracode, and each one keeps these limits.
 - Cross-provider execution requires an already-configured, verified route
   exposed by the host, passing only permitted task data. The skill does not
   install bridges, run provider CLIs implicitly, copy credentials or agent

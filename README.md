@@ -15,7 +15,7 @@ Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claud
 | Decision | When it fits | What you get |
 | --- | --- | --- |
 | **Stay** | The current model can finish, and it already has useful context. | A reason to keep the model and effort, or a concrete blocker to resolve first. |
-| **Delegate** | A distinct question, such as checking an untested assumption, benefits from a separate pass. | One bounded subagent run when authorized and supported, or a handoff you can use yourself. |
+| **Delegate** | A distinct question, such as checking an untested assumption, benefits from a separate pass. | One bounded subagent run when authorized and supported, or a handoff you can use yourself. If you ask for parallel agents, a model for each one. |
 | **Switch** | The remaining work needs a different capability. | An available model and effort recommendation, plus a session switch if authorized and supported or a handoff with the native picker action. |
 
 ## Quickstart
@@ -68,6 +68,7 @@ The project ships a local skill for the clients above. ChatGPT on the web and mo
 | --- | --- |
 | **Keep a model you chose** | “I selected Sol at High. Is that a good fit for extracting fields from these notes? Advice only.” |
 | **Get a second opinion** | “Review this patch. Delegate one read-only check of the retry logic if a suitable reviewer is available. Verify its findings before including them.” |
+| **Plan a swarm** | “I want parallel agents to label these bug reports, summarize the API changes, and check the payment queue for races. Is a swarm worth it, and which model should each agent use? Advice only.” |
 | **Hand off a hard problem** | “The failure crosses three services and two fixes have failed. Recommend a model and effort for the remaining diagnosis. Give me a handoff I can paste into a new session.” |
 | **Check a benchmark claim** | “These two benchmark results disagree. Which is more relevant to answering questions about this repository? Use the scores and setups I provided.” |
 
@@ -75,7 +76,7 @@ The project ships a local skill for the clients above. ChatGPT on the web and mo
 
 1. **Check what the client can use.** Chat, Work, Codex, and Claude Code can expose different models and effort controls. The skill preserves explicit selections and reports unknown runtime identity when the host cannot verify it.
 2. **Match the recommendation to the remaining work.** Local results come first when available. The skill can use Artificial Analysis coding-agent or intelligence results for the relevant task, or BullshitBench for challenging a faulty premise. It checks the model version, effort, and test setup before comparing results.
-3. **Act within the current request.** Model-choice questions return advice. During authorized work, the skill can send one bounded task to an available subagent and verify its result before integrating it. Cross-provider delegation requires a working connection the host already exposes. A session switch uses the client's supported controls and preserves saved defaults.
+3. **Act within the current request.** Model-choice questions return advice. During authorized work, the skill can send one bounded task to an available subagent and verify its result before integrating it. It runs several at once only when you ask for parallel agents or turn on OpenAI Ultra or Claude Ultracode. Cross-provider delegation requires a working connection the host already exposes. A session switch uses the client's supported controls and preserves saved defaults.
 
 When execution is unavailable or you ask for advice only, a handoff can carry the goal, current state, evidence, constraints, checks already run, and the next question. The response distinguishes requested model and effort from the settings the host confirms. [Routing rationale and execution boundaries](docs/CONTEXTUAL-ROUTING.md)
 

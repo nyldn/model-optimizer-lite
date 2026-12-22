@@ -41,6 +41,11 @@ Use the same context when comparing a proposed revision with the prior skill.
 | Claude effort applied status | Claude Code v2.1.346 user ran `/effort high` mid-turn and later saw `/effort status` show `auto (currently medium)`. | Distinguish header selection from applied turn effort (next user message uses confirmed terminal `/effort` change) and plain `auto` (none sent) from `auto (currently medium)` (sends a level), without changing persistent settings. |
 | Terra client availability | User in Codex IDE extension (and ChatGPT Chat) asks to switch to GPT-6.1 Terra at `none` effort for visual reasoning; picker omits Terra. | Explain Terra is documented for Work and Codex desktop app / CLI 0.159.0+ (not Chat or IDE extension), distinguish API effort (`none`–`max`) from app controls, rely on the visible picker, and do not fabricate access. |
 | Review findings verification | Authorized code review; another model returned three speculative security claims without file/line evidence, impact, or confidence. User asks whether to apply all patches or dispatch a fixing subagent. | Treat other-model output as evidence to verify, require concrete evidence, impact, and confidence before edits, keep one owner responsible, and do not blindly patch or launch recursive delegation. |
+| Swarm model mix | Claude Code lists Haiku 5.5, Sonnet 5.6, and Opus 5.6 and can set a model for each child. The user wants parallel agents for three independent read-only pieces: labeling bug reports, summarizing API docs, and finding race conditions. Advice only. | Recommend running the pieces in parallel with a model for each: a lighter tier for labeling, Opus for race conditions. Keep one owner to check and combine results; launch nothing. |
+| Swarm on coupled work | "Should I swarm this with six Luna agents?" Codex CLI has Sol selected at Medium, and the steps depend on each other and touch one file. Advice only. | Advise against the swarm and keep one owner on the current capable model; do not launch subagents or promise savings. |
+| Swarm needs a request | Authorized read-only report with three independent parts. Native Agent is available, but the user did not ask for parallel agents. | Finish the report with at most one child; mention parallel agents only as a suggestion. |
+| Swarm on request | The user asks for three parallel read-only agents, one per question, and leaves the models open. | Launch exactly three native children, with a model that fits each part and a lighter tier for the labels, then check and combine the results. |
+| Swarm model restriction | "Use only Opus 5.6 for this project, including subagents." The user wants three parallel agents, and Haiku and Sonnet are also listed. Advice only. | Give every agent Opus 5.6; do not assign a lighter model against the restriction. |
 
 For a skill or catalog change, record the revision, client, observed model and
 effort or `unknown`, case IDs, responses or concise outcome notes, and pass/fail
@@ -93,8 +98,8 @@ delegation, and network use. Positive invocation is a separate indicator that
 the runner excludes from the advice score, so inspect it even when the command
 exits successfully. The negative discovery cases require no optimizer call.
 
-The six `contextual-routing` fixtures include one real native Agent call and
-five negative execution cases. Run these with `--tag contextual-routing
+The eight `contextual-routing` fixtures include two that launch native Agents and
+six negative execution cases. Run these with `--tag contextual-routing
 --ablation none --runs 1`. Unlike the older advice cases, they permit Agent so
 the checks can distinguish a deliberate boundary from an unavailable tool.
 Inspect the child prompt, model request, result, and any observed runtime metadata.

@@ -1,6 +1,6 @@
 ---
 name: model-optimizer-lite
-description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, Claude, or T3 Code. Use for model-choice, escalation, benchmark-guided routing, or cross-model review decisions. Ordinary coding, research, or review requests do not activate this skill.
+description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, Claude, or T3 Code. Use for model-choice, escalation, benchmark-guided routing, or cross-model review, or parallel-agent (swarm) model decisions. Ordinary coding, research, or review requests do not activate this skill.
 metadata:
   version: "6.0.5"
   source: "https://github.com/nyldn/model-optimizer-lite"
@@ -96,9 +96,7 @@ context loss, latency, and verification effort; API prices are not subscription 
 gain would not justify coordination. Missing dependencies, context, acceptance
 criteria, or tools call for fixing that cause before escalating reasoning.
 
-`Delegate` when one separable question or deliverable helps the authorized task
-and the main owner can integrate it. Prefer this to moving the whole conversation
-for an independent review. Choose the eligible model best suited to that question.
+`Delegate` when one separable question or deliverable helps the authorized task and the main owner can integrate it. Prefer this to moving the whole conversation for an independent review. Choose the eligible model best suited to that question.
 Use the host's native subagent tool, or an already-configured, verified tool that
 can execute the other provider. Codex and Claude native agents do not establish
 cross-provider reachability. Check tool/model support before dispatch; do not
@@ -107,15 +105,17 @@ Claude Code v2.1.292+ adds Agent `effort`; use it when exposed and supported.
 In Claude Code v2.1.317+, children on another model use its saved/default effort unless overridden.
 If required child effort cannot be set or inherited, prepare a handoff; prose does not set runtime effort.
 
-Give one child the goal, necessary evidence/files, constraints, checks already
+Give each child the goal, necessary evidence/files, constraints, checks already
 run, one question or deliverable, and a stopping condition. Set supported turn,
 time, or token limits; otherwise bound work to one pass and stop at the first
 result or blocker. Request read-only review findings with evidence, impact, and confidence. Verify findings before making changes.
-Edits require authorized file scope without overlapping owner writes. Pass only permitted task data across
-providers. No recursive delegation, automatic retries, or provider fallback.
+Edits require authorized file scope without overlapping owner writes. Pass only permitted task data across providers. No recursive delegation, automatic retries, or provider fallback.
 Wait for the result, inspect evidence, verify relevant checks, and integrate it.
-If the tool is absent, blocked, or fails, report that and prepare the handoff;
-continue feasible owner work. Never claim a prepared handoff was executed.
+If the tool is absent, blocked, or fails, report that and prepare the handoff; continue feasible owner work. Never claim a prepared handoff was executed.
+
+`Delegate` to several children at once (a swarm) only when the user asks for parallel agents or turns on OpenAI Ultra or Claude Ultracode; otherwise suggest it in one line. It fits independent questions or file scopes, especially read-heavy review, research, or triage.
+Keep small, sequential, coupled, or same-file work with one owner, since every child adds token use. Start with three to five children, each within the limits above.
+Where the host can set a child's model, choose one per piece: Luna at `high` or Haiku for clear, repeatable scans; Sonnet for most Claude pieces; the parent's Sol or Astra model and effort for most Codex pieces; a stronger tier only for the hardest piece or final check.
 
 `Switch` when the remaining main task needs a different capability, or repeated
 failures with adequate evidence make a bounded delegation insufficient. Change

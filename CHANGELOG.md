@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Swarm guidance: when several parallel agents are worth running and which model
+  to give each one. The skill runs more than one only when the user asks for
+  parallel agents or turns on OpenAI Ultra or Claude Ultracode.
+- Five native evaluation fixtures (`swarm-model-mix`, `swarm-coupled-work`,
+  `swarm-needs-request`, `swarm-on-request`, `swarm-pinned-model`) and one
+  calibration pair.
+
 ## [6.0.5] - 2026-12-22
 
 ### Fixed

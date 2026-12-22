@@ -44,6 +44,18 @@ advice. Reviews default to read-only, have one question and a stopping condition
 and permit no recursive delegation or automatic retry. Authorized edits require
 a file scope that avoids concurrent owner writes. The owner verifies the result.
 
+Several children at once, a swarm, need the user's request or a mode they turned
+on that delegates by itself, such as OpenAI Ultra or Claude Ultracode. Each child
+keeps the limits above, and the skill picks a model for each piece of work.
+[OpenAI's subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+favors parallel agents for read-heavy work, starts children on the parent's Sol or
+Astra model and effort, and starts Luna at High.
+[Claude Code's team guide](https://code.claude.com/docs/en/agent-teams) suggests
+three to five workers, and one session for sequential or same-file work. Its
+[cost guide](https://code.claude.com/docs/en/costs) suggests Sonnet for teammates
+and Haiku for simple subagent tasks. These pages were reviewed on December 22 and
+are not among the sources `scripts/check_catalog.py` monitors.
+
 [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 and [Claude subagents](https://code.claude.com/docs/en/sub-agents) expose model
 selection within their hosts. Neither establishes native access to the other
