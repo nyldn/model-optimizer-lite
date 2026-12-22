@@ -29,7 +29,7 @@ In T3 Code, check the live provider instance, exact model, effort options, and c
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-12-21.
+Catalog checked 2026-12-22.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |
@@ -38,17 +38,18 @@ Catalog checked 2026-12-21.
 | Work / Codex app, CLI | GPT-6.1 Terra, `gpt-6.1-terra` | Writing, visual reasoning, precise computer use |
 | Work / Codex | GPT-6.3 Astra, `gpt-6.3-astra` | Substantial implementation, hard debugging, architecture |
 | Claude | Haiku 5.5, `claude-haiku-5-5` | Classification, extraction, routing, latency-sensitive work |
-| Claude | Sonnet 5.5, `claude-sonnet-5-5` | Everyday coding and analysis, speed priority |
-| Claude | Opus 5.5, `claude-opus-5-5` | Complex coding, review, long-running work |
+| Claude | Sonnet 5.6, `claude-sonnet-5-6` | Everyday coding and analysis, speed priority |
+| Claude | Opus 5.6, `claude-opus-5-6` | Complex coding, review, long-running work |
 | Claude | Fable 5.2, `claude-fable-5-2` | Hard reasoning and long tasks where Opus at higher effort falls short |
 | T3 Code / Antigravity | Gemini 4 Neon, `gemini-4-neon` | Measured performance work and independent review |
 
 Chat and Work are combining on Plus, Pro, and eligible Business (Enterprise beta) on Instant with optional auto-escalation across Sol and Astra; Codex stays separate. Separate Chat pickers remain; Free and Go default to GPT-6 Luna, and eligible accounts offer GPT-6 Pro.
 Codex defaults to 272K context for GPT-6.3 Astra and 500K for GPT-6.2 Sol. Verify the executing route's limit and recheck Astra selections after a Work rollout.
 With ChatGPT sign-in, GPT-6.3 Astra needs Codex CLI 0.177.1+. Use 0.166.0+ for GPT-6.2 Sol and Astra and 0.159.0+ for Terra.
-Claude Code minimums are v2.1.293 for Haiku 5.5, v2.1.284 for Sonnet 5.5, v2.1.280 for Opus 5.5, and v2.1.321 for Fable 5.2.
+Claude Code minimums are v2.1.354 for Opus and Sonnet 5.6, v2.1.321 for Fable 5.2, v2.1.293 for Haiku 5.5, v2.1.284 for Sonnet 5.5, and v2.1.280 for Opus 5.5.
+Use Opus or Sonnet 5.5 where 5.6 is not offered: Enterprise and Claude apps gateways need an admin to enable it, and Bedrock Mantle and some regions lack it. Opus 5.6 requires 30-day data retention unless the organization is eligible for zero retention; Opus 5.5 does not.
 Claude Code v2.1.323+ assumes 1M for unknown IDs. Verify gateway limits and use `/autocompact` to check the threshold, often near 400K on native 1M models from v2.1.334.
-Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Use full IDs for explicit versions.
+Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Upgrading to v2.1.354 can move an account-saved 5.5 pick to 5.6; model IDs in settings stay. Use full IDs, such as `/model claude-opus-5-5`, to keep an explicit version.
 Check current catalogs when availability matters and disclose dated guidance when offline. See [Work/Codex](https://learn.chatgpt.com/docs/models), [Chat](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [OpenAI API](https://developers.openai.com/api/docs/models),
 [Claude models](https://platform.claude.com/docs/en/models/overview), and [Claude controls](https://code.claude.com/docs/en/model-config).
 GPT-5.4, GPT-5.4-mini, GPT-5.3-Codex-Spark, and GPT-5.5 (2026-10-14) retired from Codex with ChatGPT sign-in. GPT-5.5 remains available on eligible API-key routes.
@@ -62,9 +63,8 @@ The OpenAI API supports `low` through `max` on GPT-6.2 Sol, GPT-6.2 Astra, and G
 In T3 Code, use the exposed provider option for effort. Antigravity can expose Neon's `thought_level` from `low` through `xhigh`.
 Check [Antigravity model availability](https://antigravity.google/docs/models/) before recommending Neon on a new route.
 GPT-6.3 Astra can use [Persistent mode](https://learn.chatgpt.com/docs/long-running-work) on supported Codex routes. Persistent mode fixes effort while active. Use it only for authorized long-running work with a stopping condition when the user has no conflicting effort choice. The Responses API's beta persistent reasoning requires omitting fixed effort.
-Claude Code Fable 5.2 and Opus/Sonnet/Haiku 5.5 default to `medium`; Haiku 4.5 has no effort control.
-Haiku 5.5 supports `low` through `max` and has higher API rates for prompts over 100K.
-Claude Code `CLAUDE_CODE_EFFORT_LEVEL=auto`/`unset` requests the API default (Sonnet 5.5: `high`), subject to managed effort settings.
+Claude Code Fable 5.2, Opus/Sonnet 5.5 and 5.6, and Haiku 5.5 default to `medium`; effort saved for 5.5 does not carry to 5.6. Haiku 4.5 has no effort control. Haiku 5.5 supports `low` through `max` and has higher API rates for prompts over 100K.
+Claude Code `CLAUDE_CODE_EFFORT_LEVEL=auto`/`unset` requests the API default (Fable 5.2 and Sonnet 5.5: `high`; Opus and Sonnet 5.6: `medium`), subject to managed effort settings.
 In `/effort status` v2.1.304+, plain `auto` means none sent; `auto (currently <level>)` sends a level.
 Claude Ultracode is a workflow toggle in v2.1.284+, distinct from effort and OpenAI Ultra.
 

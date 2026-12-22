@@ -28,9 +28,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Refreshed all seven catalog sources through December 22. Claude Opus 5.6 and
+  Sonnet 5.6 replace the 5.5 versions in the routing table, with 5.5 kept for
+  routes that do not offer 5.6 or cannot meet Opus 5.6's data retention
+  requirement. Added the Claude Code v2.1.354 minimum, effort defaults, and how
+  to keep an explicit 5.5 choice.
+- Updated ChatGPT guidance for the combined Chat and Work picker.
 - Aligned `SECURITY.md` with v6 bounded delegation boundaries and updated
   `CONTRIBUTING.md`, `README.md`, `tests/behavior-cases.md`, and the PR template
   for T3 Code coverage and the new maintainer checks.
+
+### Fixed
+
+- `scripts/check_catalog.py` now reports a truncated HTTP response as a source
+  error (exit `2`) instead of crashing with the exit code that means drift.
 
 ### Security
 
