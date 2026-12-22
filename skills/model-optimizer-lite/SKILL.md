@@ -20,7 +20,7 @@ In T3 Code, check the live provider instance, exact model, effort options, and c
   model selection stays fixed; an instruction to use only that model also binds
   children. Do not evade a provider restriction through delegation.
 - Confirm models and effort in the active client's visible catalog and policy caps.
-  For children, use the host's live provider/model catalog; API IDs do not prove access.
+  For children, use the host's live provider/model catalog; API IDs do not prove access. Unless the user or host has shown that a model is listed, make each recommendation of it conditional on that client's picker offering it. This covers the main pick, fallbacks, and suggestions to use another client.
 - If runtime identity is not visible, report it as unknown. Do not infer it from
   the app, prose, configuration, or requested model. Claude Code `/status` or a
   status line can show selection. Recheck model and effort after resuming, host fallback, or client upgrades.
@@ -49,7 +49,7 @@ With ChatGPT sign-in, GPT-6.3 Astra needs Codex CLI 0.177.1+. Use 0.166.0+ for G
 Claude Code minimums are v2.1.354 for Opus and Sonnet 5.6, v2.1.321 for Fable 5.2, v2.1.293 for Haiku 5.5, v2.1.284 for Sonnet 5.5, and v2.1.280 for Opus 5.5.
 Use Opus or Sonnet 5.5 where 5.6 is not offered: Enterprise and Claude apps gateways need an admin to enable it, and Bedrock Mantle and some regions lack it. Opus 5.6 requires 30-day data retention unless the organization is eligible for zero retention; Opus 5.5 does not.
 Claude Code v2.1.323+ assumes 1M for unknown IDs. Verify gateway limits and use `/autocompact` to check the threshold, often near 400K on native 1M models from v2.1.334.
-Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Upgrading to v2.1.354 can move an account-saved 5.5 pick to 5.6; model IDs in settings stay. Use full IDs, such as `/model claude-opus-5-5`, to keep an explicit version.
+Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Upgrading to v2.1.354 can move an account-saved 5.5 pick to 5.6; model IDs in settings stay. To keep an explicit version as the saved default, use its full ID, such as `/model claude-opus-5-5`. Typed `/model` names save a default, so do not suggest them for session-only changes.
 Check current catalogs when availability matters and disclose dated guidance when offline. See [Work/Codex](https://learn.chatgpt.com/docs/models), [Chat](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [OpenAI API](https://developers.openai.com/api/docs/models),
 [Claude models](https://platform.claude.com/docs/en/models/overview), and [Claude controls](https://code.claude.com/docs/en/model-config).
 GPT-5.4, GPT-5.4-mini, GPT-5.3-Codex-Spark, and GPT-5.5 (2026-10-14) retired from Codex with ChatGPT sign-in. GPT-5.5 remains available on eligible API-key routes.
