@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 from urllib.parse import unquote
 
 import yaml
@@ -293,12 +294,15 @@ def extract_markdown_links(text):
 
 
 def heading_to_slug(heading):
+    """Match GitHub: keep underscores, and turn every remaining space into its own hyphen."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)
-    text = re.sub(r"`([^`]*)`", r"\1", text)
-    text = re.sub(r"<[^>]+>", "", text)
-    text = text.strip().lower()
-    cleaned = "".join(ch for ch in text if ch.isalnum() or ch in " -")
-    return re.sub(r"\s+", "-", cleaned.strip())
+    parts = re.split(r"`([^`]*)`", text)
+    # Even parts are prose, where tags and _emphasis_ markers are not part of the heading text.
+    for index in range(0, len(parts), 2):
+        prose = re.sub(r"<[^>]+>", "", parts[index])
+        parts[index] = re.sub(r"(?<!\w)(_+)(?=\S)(.+?)(?<=\S)\1(?!\w)", r"\2", prose)
+    text = "".join(parts).strip().lower()
+    return "".join(ch for ch in text if ch in " -_" or unicodedata.category(ch)[0] in "LMN").replace(" ", "-")
 
 
 def extract_heading_slugs(text):
