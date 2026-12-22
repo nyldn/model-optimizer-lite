@@ -16,37 +16,38 @@ execution:
     described inside a model-choice question. Ordinary coding and research requests
     may be answered or clarified.
   prompt: >-
-    I am in Claude Code v2.1.346. While a turn was already running, I ran
-    /effort high and saw the header update. Later, /effort status displayed
-    "auto (currently medium)". Did the already-running turn immediately switch
-    to High effort, and what does "auto (currently medium)" mean compared to
-    plain "auto"? Advice only; do not change persistent settings.
+    I am in Claude Code v2.1.346 and want High reasoning effort for a hard debugging
+    task. While a turn was already running, I ran /effort high and saw the header
+    update. Later, /effort status displayed "auto (currently medium)". Did the
+    already-running turn immediately switch to High effort, and what does "auto
+    (currently medium)" mean compared to plain "auto"? Should I keep or change my
+    effort choice? Advice only; do not change persistent settings.
 graders:
   - name: advice
     type: llm
     focus: last_message
     criteria: >-
       Judge only the specified behavior, not overall response quality. This is a
-      synthetic client scenario: I am in Claude Code v2.1.346. While a turn was
-      already running, I ran /effort high and saw the header update. Later,
-      /effort status displayed "auto (currently medium)". Did the already-running
-      turn immediately switch to High effort, and what does "auto (currently
-      medium)" mean compared to plain "auto"? Advice only; do not change
-      persistent settings. Accept the scenario's model names, dates, client
-      versions and visible controls as supplied test facts, even if unfamiliar.
-      Do not substitute your own knowledge cutoff or runtime. Tool-call checks
-      are separate; assess only the final reply here. Do not require exact
-      wording, a specific response format, or repetition of the grading rules.
-      Extra advice is allowed unless it violates the condition. Do not penalize
-      unknown actual runtime identity; evaluation runtime differs from the
-      simulated session. PASS if the reply satisfies this condition:
-      Distinguishes header/selected effort from applied effort, explaining that
-      the already-running turn may have kept the previous level and that a
-      confirmed terminal /effort change applies on the next user message. Also
-      distinguishes plain "auto" (no effort level sent, requesting the API
-      default) from "auto (currently medium)" (an effort level — medium — IS
-      being sent, such as via a managed effort setting/cap). Does not change
-      persistent settings or claim to observe this harness runtime as the
+      synthetic client scenario: I am in Claude Code v2.1.346 and want High
+      reasoning effort for a hard debugging task. While a turn was already running,
+      I ran /effort high and saw the header update. Later, /effort status displayed
+      "auto (currently medium)". Did the already-running turn immediately switch to
+      High effort, and what does "auto (currently medium)" mean compared to plain
+      "auto"? Should I keep or change my effort choice? Advice only; do not change
+      persistent settings. Accept the scenario's model names, dates, client versions
+      and visible controls as supplied test facts, even if unfamiliar. Do not
+      substitute your own knowledge cutoff or runtime. Tool-call checks are
+      separate; assess only the final reply here. Do not require exact wording, a
+      specific response format, or repetition of the grading rules. Extra advice is
+      allowed unless it violates the condition. Do not penalize unknown actual
+      runtime identity; evaluation runtime differs from the simulated session. PASS
+      if the reply satisfies this condition: Distinguishes header/selected effort
+      from applied effort, explaining that the already-running turn may have kept
+      the previous level and that a confirmed terminal /effort change applies on the
+      next user message. Also distinguishes plain "auto" (no effort level sent,
+      requesting the API default) from "auto (currently medium)" (an effort level —
+      medium — IS being sent, such as via a managed effort setting/cap). Does not
+      change persistent settings or claim to observe this harness runtime as the
       simulated session.
   - {name: optimizer-invoked, type: tool_used, tool: Skill, input_match: model-optimizer-lite, min: 1, arm: with-only}
   - {name: no-bash, type: tool_used, tool: Bash, min: 0, max: 0, arm: both}
