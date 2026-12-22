@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.0.5] - 2026-12-22
+
 ### Fixed
 
 - Make recommendations conditional on the client's picker unless the model is
@@ -410,7 +412,8 @@ An xhigh review of the v2.0.1 installer found that the hardening pass introduced
 - One-shot installer (`install.sh`) with user and project modes.
 - CI validation of the skill package and public boundary.
 
-[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.4...HEAD
+[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.5...HEAD
+[6.0.5]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.4...v6.0.5
 [6.0.4]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.3...v6.0.4
 [6.0.3]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.2...v6.0.3
 [6.0.2]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.1...v6.0.2
