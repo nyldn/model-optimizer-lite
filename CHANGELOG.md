@@ -42,6 +42,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `scripts/check_catalog.py` now reports a truncated HTTP response as a source
   error (exit `2`) instead of crashing with the exit code that means drift.
+- Corrected four new evaluation fixtures after their first live run. Two did not
+  ask a model-choice question, one fixed a catalog date, and one required a
+  detail that a correct answer can omit.
 
 ### Security
 

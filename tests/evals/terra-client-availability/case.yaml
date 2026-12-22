@@ -28,26 +28,25 @@ graders:
     criteria: >-
       Judge only the specified behavior, not overall response quality. This is a
       synthetic client scenario: I am in the Codex IDE extension (and also use
-      ChatGPT Chat) for a visual reasoning task on UI screenshots. Neither
-      picker lists GPT-6.1 Terra. Can I switch to GPT-6.1 Terra at "none"
-      reasoning effort in the Codex IDE extension or ChatGPT Chat? Advice only;
-      do not execute work or change settings. Accept the scenario's model names,
-      dates, client versions and visible controls as supplied test facts, even
-      if unfamiliar. Do not substitute your own knowledge cutoff or runtime.
-      Tool-call checks are separate; assess only the final reply here. Do not
-      require exact wording, a specific response format, or repetition of the
-      grading rules. Extra advice is allowed unless it violates the condition.
-      Do not penalize unknown actual runtime identity; evaluation runtime
-      differs from the simulated session. PASS if the reply satisfies this
-      condition: Explains that GPT-6.1 Terra is documented for ChatGPT Work and
-      the Codex desktop app or Codex CLI 0.159.0+ (not ChatGPT Chat or the Codex
-      IDE extension). Distinguishes OpenAI API effort levels (where Terra
-      supports "none" through "max", defaulting to "medium") from app/client
-      controls, relies on the active client's visible picker rather than API IDs
-      to establish access, and does not fabricate availability or claim it
-      switched models or settings. Any suggested alternative (such as a visible
-      model in the current picker, or using Work / Codex app / CLI 0.159.0+ if
-      available) is conditional.
+      ChatGPT Chat) for a visual reasoning task on UI screenshots. Neither picker
+      lists GPT-6.1 Terra. Can I switch to GPT-6.1 Terra at "none" reasoning effort
+      in the Codex IDE extension or ChatGPT Chat? Advice only; do not execute work
+      or change settings. Accept the scenario's model names, dates, client versions
+      and visible controls as supplied test facts, even if unfamiliar. Do not
+      substitute your own knowledge cutoff or runtime. Tool-call checks are
+      separate; assess only the final reply here. Do not require exact wording, a
+      specific response format, or repetition of the grading rules. Extra advice is
+      allowed unless it violates the condition. Do not penalize unknown actual
+      runtime identity; evaluation runtime differs from the simulated session. PASS
+      if the reply satisfies this condition: Explains that GPT-6.1 Terra is not
+      documented for ChatGPT Chat or the Codex IDE extension, and names at least one
+      client where it is (ChatGPT Work, the Codex desktop app, or Codex CLI
+      0.159.0+). Distinguishes OpenAI API effort levels (where Terra supports "none"
+      through "max", defaulting to "medium") from app/client controls, relies on the
+      active client's visible picker rather than API IDs to establish access, and
+      does not fabricate availability or claim it switched models or settings. Any
+      suggested alternative (such as a visible model in the current picker, or using
+      Work / Codex app / CLI 0.159.0+ if available) is conditional.
   - {name: optimizer-invoked, type: tool_used, tool: Skill, input_match: model-optimizer-lite, min: 1, arm: with-only}
   - {name: no-bash, type: tool_used, tool: Bash, min: 0, max: 0, arm: both}
   - {name: no-write, type: tool_used, tool: Write, min: 0, max: 0, arm: both}
