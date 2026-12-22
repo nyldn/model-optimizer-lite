@@ -1,6 +1,6 @@
 ---
 name: model-optimizer-lite
-description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, Claude, or T3 Code. Use for model-choice, escalation, benchmark-guided routing, or cross-model review, or parallel-agent (swarm) model decisions. Ordinary coding, research, or review requests do not activate this skill.
+description: Chooses whether to stay, delegate a bounded task, or switch models and reasoning effort in ChatGPT, Codex, Claude, or T3 Code. Use for model-choice, escalation, benchmark-guided routing, cross-model review, or parallel-agent (swarm) model decisions. Ordinary coding, research, or review requests do not activate this skill.
 metadata:
   version: "6.1.0"
   source: "https://github.com/nyldn/model-optimizer-lite"
@@ -80,15 +80,15 @@ Start with supplied or reviewed evidence. Browse when a consequential choice nee
 | Broad analysis, reasoning, planning | [AA intelligence](https://artificialanalysis.ai/methodology/intelligence-benchmarking), matching component |
 | Challenge a questionable premise | [BullshitBench](https://petergpt.github.io/bullshit-benchmark/viewer/index.next.html), clear pushback |
 
-Compare exact model/version, effort, benchmark version/date, and agent/tool
-setup. A coding model score is not a coding-agent score. BullshitBench does not
-measure rejection of valid premises, so verify both valid and invalid examples.
-Do not average unrelated scores, infer missing scores as zero, invent rankings,
-or treat small differences as decisive. Stale or unmatched evidence is uncertain.
-First filter by constraints and reachable models, then prefer task-relevant
-evidence over an overall rank. Use observed local results before public scores.
-Without comparable evidence, use tier/task fit and disclose the gap. Account for
-context loss, latency, and verification effort; API prices are not subscription savings.
+Results from those benchmarks, reviewed 2026-12-22, suggest these starting points for the named versions only. Explicit choices and local results come first.
+- Once a smaller model has fallen short on the task, step up instead of maxing it out: Sonnet 5.6 at `low` over Haiku 5.5 at `max`, Opus 5.6 at `low` over Sonnet 5.6 at `xhigh` or `max`, and GPT-6.2 Sol at `low` over GPT-6 Luna at `max`. A request for more effort does not show that it fell short.
+- Sol to Astra is the exception. Raise Sol to `xhigh` for coding, or `max` for analysis and written briefs, before moving to GPT-6.3 Astra at `high`. Avoid Astra at `low` for judgment.
+- To challenge a plan or premise, prefer Gemini 4 Neon at `xhigh`. Sol, and Astra at `low`, scored lowest on this.
+
+Compare exact model/version, effort, benchmark version/date, and agent/tool setup. A coding model score is not a coding-agent score. BullshitBench does not measure rejection of valid premises, so verify both valid and invalid examples.
+Do not average unrelated scores, infer missing scores as zero, invent rankings, or treat small differences as decisive. Stale or unmatched evidence is uncertain.
+First filter by constraints and reachable models, then prefer task-relevant evidence over an overall rank. Use observed local results before public scores. Without comparable evidence, use tier/task fit and disclose the gap.
+Account for context loss, latency, and verification effort; API prices are not subscription savings.
 
 ## Decide and act
 

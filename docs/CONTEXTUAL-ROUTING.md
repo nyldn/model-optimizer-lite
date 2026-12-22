@@ -32,9 +32,13 @@ invalid examples before being treated as reliable.
 
 The skill consumes supplied or previously reviewed evidence, or browses a
 relevant source when a consequential choice needs freshness. It ships no score
-database or API client. Missing data stays uncertain; newer model versions do
-not inherit older scores. Local accepted results take precedence over public
-scores. No benchmark proves account access or subscription savings.
+database or API client. It carries a few dated starting points from these
+benchmarks as conclusions without scores, reviewed as described in the
+[catalog check](CATALOG-CHECK.md#reviewing-benchmark-evidence). The
+[README](../README.md#why-these-recommendations) shows published results that
+support them, including CursorBench and FrontierCode. Missing data stays uncertain; newer model versions do not inherit older scores. Local accepted
+results take precedence over public scores. No benchmark proves account access or
+subscription savings.
 
 ## Execution boundaries
 

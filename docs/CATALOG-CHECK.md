@@ -102,6 +102,49 @@ Probe output reports extracted `model_mentions`, `category_counts`,
 and `2` if any probed source fails fetch or extraction. `--probe` cannot be
 combined with `--source` or `--write-candidate`.
 
+## Reviewing benchmark evidence
+
+The skill carries a few dated starting points drawn from public benchmarks.
+Review them when a recommended model changes or BullshitBench publishes new
+results for one. This probe covers both:
+
+```sh
+python3 scripts/check_catalog.py --probe bullshitbench-v2
+```
+
+It reads the original BullshitBench V2 results and lists each model in the
+skill's routing table by effort, or says that it has no results yet. If the
+content hash matches the last one recorded in [UPSTREAM.md](UPSTREAM.md),
+nothing needs review. Otherwise:
+
+1. Match the exact model version and effort. A new version does not inherit an
+   older version's results.
+2. Ignore small gaps. BullshitBench asks 100 questions, so treat a gap under
+   about 14 points as a tie. No error margin was found for Artificial Analysis's
+   overall scores, so treat a gap under about 3 points as a tie and check the
+   component that matches the task.
+3. Ask the repository owner to open Artificial Analysis's
+   [Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index)
+   and [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents)
+   and supply the figures for the affected models. Its
+   [website terms](https://artificialanalysis.ai/terms-of-use)
+   bar scripts and automated agents from collecting data, so the checker, agents,
+   and scheduled runs must not fetch those pages.
+4. Write any conclusion in the skill as a short dated rule, without scores. Record
+   the decision and the probe's content hash in UPSTREAM.md.
+5. Update the README's "Why these recommendations" section and its date in the same
+   change. Read [CursorBench](https://cursor.com/cursorbench) and
+   [FrontierCode](https://cognition.com/frontiercode) by hand, because Cursor's
+   terms bar scraping. Quote only the figures that support a rule, with credit and
+   a link. Never copy Artificial
+   Analysis scores there; its terms bar republishing them. If the figures no longer
+   support a rule, propose changing the rule.
+6. Get the owner's approval. A benchmark-based routing change is not part of an
+   automatic catalog release.
+
+BenchLM republishes the BullshitBench table without effort levels, so use the
+original results.
+
 ## Reviewing and replacing the baseline
 
 To capture a candidate without replacing the reviewed baseline:
