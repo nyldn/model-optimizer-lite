@@ -35,8 +35,9 @@ beat the smaller model for less per task, while Sol at `low` scores higher than 
 at `max` for more. Both support raising Sol first. Sol at `max` is level with Astra
 at `medium` on CursorBench and with Astra at `max` on FrontierCode, at a lower cost.
 They differ from Artificial Analysis on one point: CursorBench shows a 3.5-point
-gain for Sol coding at `max` over `xhigh`. The skill keeps `xhigh` for coding until
-that is settled. The README quotes the figures that support each rule.
+gain for Sol coding at `max` over `xhigh`. v6.2.0 kept `xhigh` for
+coding. After seeing both results, the maintainer chose `max` for coding too, from
+v6.2.1. The README quotes the figures that support each rule.
 
 `bullshitbench-v2` content hash:
 `e5f980ede5035971e3b1d0bbfe8807e8012cc2c70c5a665c3d841b193f7d2aa1`.
