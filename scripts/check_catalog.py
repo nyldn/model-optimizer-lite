@@ -3,6 +3,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import csv
 from datetime import date, datetime, timezone
 import hashlib
 from html.parser import HTMLParser
@@ -38,9 +39,10 @@ SOURCES = {
 }
 EXTENDED_SOURCES = {
     "antigravity-models": ("https://antigravity.google/docs/models", "markdown", "Choose a model"),
+    "bullshitbench-v2": ("https://raw.githubusercontent.com/petergpt/bullshit-benchmark/main/data/v2/latest/leaderboard.csv", "csv", "pushback"),
 }
 ALL_SOURCES = {**SOURCES, **EXTENDED_SOURCES}
-GEMINI_SOURCES = frozenset({"antigravity-models"})
+GEMINI_SOURCES = frozenset({"antigravity-models", "bullshitbench-v2"})
 CATEGORIES = {
     "retirements": r"retir|deprecat|end.of.life|sunset",
     "effort": r"effort|reasoning|ultracode|extended thinking",
@@ -112,7 +114,7 @@ def validate_timeout(value):
 
 def source_filename(source_id):
     _, kind, _ = ALL_SOURCES[source_id]
-    suffix = "md" if kind == "markdown" else "html"
+    suffix = "md" if kind == "markdown" else kind
     return f"{source_id}.{suffix}"
 
 
@@ -215,6 +217,29 @@ def save_fetched_sources(save_dir, raw_sources):
             output.write(text)
 
 
+def skill_models():
+    """Model IDs in the skill's routing table."""
+    text = (ROOT / "skills/model-optimizer-lite/SKILL.md").read_text(encoding="utf-8")
+    return re.findall(r"^\|.*?`((?:gpt|claude|gemini)-[\w.-]+)` \|", text, re.M)
+
+
+def benchmark_results(text):
+    """List recommended models only, so results for other models need no review."""
+    rows = list(csv.DictReader(text.splitlines()))
+    lines = []
+    for model in skill_models():
+        # Upstream writes anthropic/claude-opus-5.6@reasoning=low for claude-opus-5-6.
+        found = [
+            row for row in rows
+            if (row.get("model") or "").partition("@")[0].rpartition("/")[2].replace(".", "-") == model.replace(".", "-")
+        ]
+        lines += [
+            f"{model} {row['reasoning']}: pushback {float(row['green_rate']):.0%}, accepted nonsense {float(row['red_rate']):.0%}"
+            for row in found
+        ] or [f"{model}: no results yet"]
+    return "\n".join(lines)
+
+
 def normalize(text, kind):
     if kind == "html":
         parser = MainText()
@@ -222,6 +247,8 @@ def normalize(text, kind):
         if not parser.found_main:
             raise ValueError("HTML main content missing; extraction needs review")
         text = "".join(parser.parts)
+    elif kind == "csv":
+        text = benchmark_results(text)
     else:
         if re.search(r"<!doctype html|<html\b", text, re.I):
             raise ValueError("expected Markdown, received HTML")
@@ -434,6 +461,8 @@ def probe_sources(source_ids, source_dir=None, *, timeout=DEFAULT_TIMEOUT, show_
                 categories=current["categories"],
                 content_sha256=current["content_sha256"],
             )
+            if ALL_SOURCES[source_id][1] == "csv":
+                finding["results"] = blocks
             if show_evidence:
                 active = [cat for cat in CATEGORIES if category_matches[cat]]
                 evidence, truncated = _build_evidence(category_matches, active)
@@ -545,6 +574,7 @@ def markdown_probe_report(report):
             counts = ", ".join(f"{cat}={count}" for cat, count in item["category_counts"].items())
             lines.append(f"  Category matches: {counts}.")
             lines.append(f"  Content SHA-256: {item['content_sha256']}.")
+            lines.extend(f"  - {result}" for result in item.get("results", []))
             _append_evidence_markdown(lines, item)
             _append_diff_markdown(lines, item)
     return "\n".join(lines) + "\n"
@@ -565,7 +595,7 @@ def write_candidate(path, baseline_path, sources):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=BASELINE)
-    parser.add_argument("--source-dir", type=Path, help="read saved source-id.md/html files without network access")
+    parser.add_argument("--source-dir", type=Path, help="read saved source-id.md/html/csv files without network access")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     parser.add_argument("--write-candidate", type=Path, help="write a NEW candidate file after all sources succeed; review before adopting")
     parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"per-source HTTP timeout in seconds (> 0 and <= {MAX_TIMEOUT}; default {DEFAULT_TIMEOUT})")

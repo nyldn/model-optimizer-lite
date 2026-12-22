@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Dated starting points from benchmark results: when to step up a model instead of
+  raising effort, how far to raise GPT-6.2 Sol before moving to GPT-6.3 Astra, and
+  which model to use to challenge a plan.
+- A README section with the published benchmark results and costs behind each
+  starting point, and the limits of that evidence.
+- A `bullshitbench-v2` probe in the catalog checker and a benchmark review step in
+  the maintainer procedure.
+- Three native evaluation fixtures (`effort-step-up`, `sol-before-astra`,
+  `plan-challenge`).
+
+### Fixed
+
+- Remove a stray "or" from the skill description.
+
 ## [6.1.0] - 2026-12-22
 
 ### Added

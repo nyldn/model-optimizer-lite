@@ -637,6 +637,51 @@ See [Plans](/docs/plans/gemini-9-pro) for quota details.
         self.assertEqual(list(observed.keys()), expected_order)
         self.assertNotEqual(completion_order, expected_order)
 
+    def test_probe_bullshitbench_lists_recommended_models_by_effort(self):
+        probe_dir = self.root / "probe-benchmark"
+        probe_dir.mkdir()
+        results = (
+            "rank,model,org,reasoning,avg_score,green_rate,red_rate\n"
+            "1,google/gemini-4-neon@reasoning=xhigh,google,xhigh,1.7,0.84,0.03\n"
+            "2,openai/gpt-6.3-astra@reasoning=low,openai,low,1.0,0.32,0.27\n"
+            "3,anthropic/claude-opus-5.5@reasoning=max,anthropic,max,1.6,0.62,0.02\n"
+        )
+
+        def probe(text, *args):
+            (probe_dir / "bullshitbench-v2.csv").write_text(text, encoding="utf-8")
+            with patch.object(catalog, "skill_models", return_value=["gemini-4-neon", "gpt-6.3-astra", "claude-opus-5-6"]):
+                code, output, error = self.run_cli("--source-dir", str(probe_dir), "--probe", "bullshitbench-v2", *args)
+            self.assertEqual(error, "")
+            return code, output
+
+        def probe_json(text):
+            code, output = probe(text, "--format", "json")
+            return code, json.loads(output)["sources"][0]
+
+        code, item = probe_json(results)
+        self.assertEqual(code, 0)
+        # Opus 5.5 results must not stand in for Opus 5.6.
+        self.assertEqual(item["results"], [
+            "claude-opus-5-6: no results yet",
+            "gemini-4-neon xhigh: pushback 84%, accepted nonsense 3%",
+            "gpt-6.3-astra low: pushback 32%, accepted nonsense 27%",
+        ])
+        self.assertIn("  - gpt-6.3-astra low: pushback 32%, accepted nonsense 27%", probe(results)[1])
+
+        # The hash moves with recommended models only.
+        self.assertEqual(probe_json(results.replace("0.62", "0.70"))[1]["content_sha256"], item["content_sha256"])
+        _, added = probe_json(results + "4,anthropic/claude-opus-5.6@reasoning=low,anthropic,low,1.6,0.60,0.05\n")
+        self.assertIn("claude-opus-5-6 low: pushback 60%, accepted nonsense 5%", added["results"])
+        self.assertNotEqual(added["content_sha256"], item["content_sha256"])
+
+        # An error page or renamed IDs must not read as "no results yet".
+        for bad in ("<!doctype html><html></html>\n", results.replace("gemini-4-neon", "neon").replace("gpt-6.3-astra", "astra")):
+            with self.subTest(bad=bad[:20]):
+                code, item = probe_json(bad)
+                self.assertEqual((code, item["status"]), (2, "error"))
+
+        self.assertEqual({model.partition("-")[0] for model in catalog.skill_models()}, {"claude", "gemini", "gpt"})
+
     def test_probe_multiple_sources_order_and_diff_and_partial_save(self):
         probe_dir = self.root / "multi-probe"
         probe_dir.mkdir()

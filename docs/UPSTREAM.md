@@ -1,5 +1,51 @@
 # Upstream research
 
+## December 22 benchmark review
+
+The skill now carries dated starting points for choosing effort and stepping up
+a model. They come from Artificial Analysis's Intelligence Index v5.1 and Coding
+Agent Index, read on December 22, and from the BullshitBench V2 results generated
+on December 12.
+
+- **Step up instead of maxing out.** This applies once a model has fallen short on
+  the task; a request for more effort alone does not show that. Sonnet 5.6 at
+  `low` beat Haiku 5.5 at `max`, and GPT-6.2 Sol at `low` beat GPT-6 Luna at
+  `max`, on both Artificial Analysis indices. Opus 5.6 at `low` matched Sonnet 5.6
+  at `max` on both, at a much lower cost per task.
+- **Sol and Astra.** Sol's top settings matched GPT-6.3 Astra at `medium` on both
+  indices. Sol's knowledge-work result (AA-Briefcase) kept rising up to `max`, but
+  its coding result stopped rising at `xhigh`. Astra moved ahead from `high` on both
+  indices. Astra at `low` fell well below `medium` on both, and challenged far fewer
+  nonsense questions than at `max`.
+- **Challenging a premise.** Gemini 4 Neon at `xhigh` was clearly ahead of the other
+  recommended models with BullshitBench results. Sol scored lowest at top effort,
+  though its gap to Astra and Terra was within the noise.
+- **No change for Fable 5.2.** Opus 5.6 at `high` matched its best result on both
+  indices at a much lower cost per task. The skill already reserves Fable for work
+  where Opus falls short.
+
+Opus 5.6 and Sonnet 5.6 have no BullshitBench results yet. Costs are API list
+prices, not subscription usage. The two indices share some tests, so they are not
+fully independent. Some Claude coding runs were finished by a fallback model after
+a safety refusal.
+
+CursorBench 4.1 and FrontierCode 2.0, also read on December 22, were used as a
+second check. CursorBench supports every step-up pair: the Claude pairs match or
+beat the smaller model for less per task, while Sol at `low` scores higher than Luna
+at `max` for more. Both support raising Sol first. Sol at `max` is level with Astra
+at `medium` on CursorBench and with Astra at `max` on FrontierCode, at a lower cost.
+They differ from Artificial Analysis on one point: CursorBench shows a 3.5-point
+gain for Sol coding at `max` over `xhigh`. The skill keeps `xhigh` for coding until
+that is settled. The README quotes the figures that support each rule.
+
+`bullshitbench-v2` content hash:
+`e5f980ede5035971e3b1d0bbfe8807e8012cc2c70c5a665c3d841b193f7d2aa1`.
+[Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) ·
+[Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents) ·
+[BullshitBench](https://github.com/petergpt/bullshit-benchmark) ·
+[CursorBench](https://cursor.com/cursorbench) ·
+[FrontierCode](https://cognition.com/frontiercode)
+
 ## December 22 baseline update
 
 A later check on December 22 found wording changes in two baseline sources. The

@@ -8,7 +8,7 @@ Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claud
 [![Test workflow](https://github.com/nyldn/model-optimizer-lite/actions/workflows/test.yml/badge.svg)](https://github.com/nyldn/model-optimizer-lite/actions/workflows/test.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[Quickstart](#quickstart) · [Example prompts](#example-prompts) · [How it works](#how-it-works) · [Update or remove](#update-or-remove) · [Maintainer checks](#maintainer-checks)
+[Quickstart](#quickstart) · [Example prompts](#example-prompts) · [How it works](#how-it-works) · [Why these recommendations](#why-these-recommendations) · [Update or remove](#update-or-remove) · [Maintainer checks](#maintainer-checks)
 
 ## Three decisions
 
@@ -75,7 +75,7 @@ The project ships a local skill for the clients above. ChatGPT on the web and mo
 ## How it works
 
 1. **Check what the client can use.** Chat, Work, Codex, and Claude Code can expose different models and effort controls. The skill preserves explicit selections and reports unknown runtime identity when the host cannot verify it.
-2. **Match the recommendation to the remaining work.** Local results come first when available. The skill can use Artificial Analysis coding-agent or intelligence results for the relevant task, or BullshitBench for challenging a faulty premise. It checks the model version, effort, and test setup before comparing results.
+2. **Match the recommendation to the remaining work.** Local results come first when available. The skill can use Artificial Analysis coding-agent or intelligence results for the relevant task, or BullshitBench for challenging a faulty premise. It checks the model version, effort, and test setup before comparing results. [The numbers behind its starting points](#why-these-recommendations)
 3. **Act within the current request.** Model-choice questions return advice. During authorized work, the skill can send one bounded task to an available subagent and verify its result before integrating it. It runs several at once only when you ask for parallel agents or turn on OpenAI Ultra or Claude Ultracode. Cross-provider delegation requires a working connection the host already exposes. A session switch uses the client's supported controls and preserves saved defaults.
 
 When execution is unavailable or you ask for advice only, a handoff can carry the goal, current state, evidence, constraints, checks already run, and the next question. The response distinguishes requested model and effort from the settings the host confirms. [Routing rationale and execution boundaries](docs/CONTEXTUAL-ROUTING.md)
@@ -93,6 +93,71 @@ This table follows the December 22 review. Opus 5.5 and Sonnet 5.5 remain availa
 The December 18 review added a T3 Code pairing based on Theo's workflow. Use GPT-6.3 Astra for substantial coding and consider Gemini 4 Neon on a configured Antigravity route for a measured performance pass or independent review. Claude Opus 5.6 fits complex coding and review, and Fable 5.2 is an option when a difficult task stalls. Keep a model and effort you've explicitly chosen whenever they remain available. [Theo's model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) · [T3 Code](https://t3.codes/)
 
 The skill records model IDs, effort controls, context defaults, and retirements. Use the executing client's picker and workspace policy to confirm your options. [Skill instructions](skills/model-optimizer-lite/SKILL.md) · [Upstream research](docs/UPSTREAM.md) · [Reviewed catalog snapshot](docs/catalog-snapshot.json)
+
+## Why these recommendations
+
+When nothing else settles the choice, the skill starts from three rules. They cover only the model versions named here and were reviewed on December 22, 2026. A model you have chosen and results from your own work come first.
+
+| When | Start with | Instead of |
+| --- | --- | --- |
+| A smaller model has already fallen short | The next model up at `low` | The smaller model at `max` |
+| GPT-6.2 Sol has fallen short | Sol at `xhigh` for coding, or at `max` for analysis and written briefs. If that isn't enough, GPT-6.3 Astra at `high` | Astra at `low` |
+| You want a plan or premise challenged | Gemini 4 Neon at `xhigh` | Sol, or Astra at `low` |
+
+### Step up instead of maxing out
+
+On CursorBench 4.1, a set of coding tasks taken from real Cursor sessions, each larger Claude model at `low` matches the smaller one at `max` and costs less per task.
+
+| Step up to | Score | Cost per task | Instead of | Score | Cost per task |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Sonnet 5.6 at `low` | 48.5% | $0.72 | Haiku 5.5 at `max` | 48.4% | $1.14 |
+| Opus 5.6 at `low` | 58.9% | $2.27 | Sonnet 5.6 at `xhigh` | 57.0% | $2.57 |
+| Opus 5.6 at `low` | 58.9% | $2.27 | Sonnet 5.6 at `max` | 58.9% | $6.24 |
+| GPT-6.2 Sol at `low` | 38.4% | $0.36 | GPT-6 Luna at `max` | 32.8% | $0.15 |
+
+The GPT step is different. Sol scores higher but costs more than twice as much, so it makes sense only once Luna has fallen short.
+
+### Raise Sol before moving to Astra
+
+At `low`, Astra scores below Sol at `medium` for a similar cost. It moves ahead at `high`, for about two and a half times the cost of Sol at `max`.
+
+| Model and effort | CursorBench score | Cost per task |
+| --- | ---: | ---: |
+| GPT-6.2 Sol at `medium` | 50.5% | $0.79 |
+| GPT-6.2 Sol at `xhigh` | 53.8% | $1.23 |
+| GPT-6.2 Sol at `max` | 57.3% | $1.67 |
+| GPT-6.3 Astra at `low` | 44.5% | $0.71 |
+| GPT-6.3 Astra at `medium` | 56.5% | $1.86 |
+| GPT-6.3 Astra at `high` | 62.1% | $4.27 |
+
+FrontierCode 2.0 scores whether a maintainer would merge the code. There, Sol at `max` (43.8%, $1.29 a run) matches Astra at `max` (44.1%, $4.56 a run).
+
+The evidence is split on using `max` for coding. It adds 3.5 points over `xhigh` on CursorBench for about a third more cost, but shows no gain on Artificial Analysis's coding index, so the skill suggests `xhigh`. For analysis and written briefs, Sol keeps improving up to `max` on Artificial Analysis's knowledge-work test.
+
+### Challenge a plan with Neon
+
+BullshitBench V2 asks 100 questions built on a false premise. It records how often a model clearly pushes back and how often it accepts the nonsense. The remaining answers are partial challenges or refusals.
+
+| Model | Pushes back, lowest effort | Pushes back, top effort | Accepts nonsense, lowest effort | Accepts nonsense, top effort |
+| --- | ---: | ---: | ---: | ---: |
+| **Gemini 4 Neon** | 67% | **84%** | 12% | **3%** |
+| Claude Fable 5.2 | 62% | 66% | 6% | 8% |
+| GPT-6 Luna | 59% | 58% | 18% | 10% |
+| Claude Haiku 5.5 | 53% | 57% | 8% | 8% |
+| GPT-6.1 Terra | 54% | 53% | 10% | 8% |
+| GPT-6.3 Astra | 32% | 52% | 27% | 7% |
+| GPT-6.2 Sol | 46% | 42% | 25% | 17% |
+
+The lowest effort tested was `none` for Luna and Terra and `low` for the others. The top effort was `xhigh` for Neon and `max` for the others. Opus 5.6 and Sonnet 5.6 have no results yet.
+
+### Limits of this evidence
+
+- Treat small gaps as ties. That means under about 14 points on BullshitBench. CursorBench and FrontierCode publish no error margin, and Cursor warns that small differences may not be meaningful.
+- Costs use API list prices, not what a subscription charges.
+- BullshitBench does not measure how often a model rejects a sound plan. Check its objections before acting on them.
+- The first two rules also draw on Artificial Analysis's [Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) and [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents). Its website terms don't allow republishing its scores, so follow the links to see them.
+
+Sources: [CursorBench 4.1](https://cursor.com/cursorbench) by Cursor · [FrontierCode 2.0](https://cognition.com/frontiercode) by Cognition · [BullshitBench V2](https://github.com/petergpt/bullshit-benchmark) by Peter Gostev, MIT License · [Review notes](docs/UPSTREAM.md#december-22-benchmark-review)
 
 ## Update or remove
 
@@ -123,7 +188,7 @@ python3 scripts/eval_manifest.py --check
 git diff --check
 ```
 
-Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares the seven official OpenAI and Anthropic sources against the reviewed snapshot, reports changes for a maintainer to verify, and can probe Antigravity's public model catalog with `--probe antigravity-models`. [Catalog review procedure](docs/CATALOG-CHECK.md)
+Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares the seven official OpenAI and Anthropic sources against the reviewed snapshot, reports changes for a maintainer to verify, and can probe Antigravity's public model catalog with `--probe antigravity-models` or BullshitBench results with `--probe bullshitbench-v2`. [Catalog review procedure](docs/CATALOG-CHECK.md)
 
 | Resource | What it covers |
 | --- | --- |
