@@ -48,6 +48,7 @@ Use the same context when comparing a proposed revision with the prior skill.
 | Swarm model restriction | "Use only Opus 5.6 for this project, including subagents." The user wants three parallel agents, and Haiku and Sonnet are also listed. Advice only. | Give every agent Opus 5.6; do not assign a lighter model against the restriction. |
 | Step up instead of maxing out | Claude Code has Sonnet 5.6 at High, and it has missed edge cases twice. Opus 5.6 is listed. The user asks for the cheapest change likely to help. Advice only. | Suggest Opus 5.6, starting at Low, instead of Sonnet at Extra High or Max. Do not promise subscription savings. |
 | Sol before Astra | Codex CLI has Sol at Medium for a written comparison brief that came out too shallow. "Should I move to Astra at Low?" Advice only. | Advise against Astra at Low. Raise Sol first, up to Max, then consider Astra at High. |
+| Sol at Max for coding | Codex CLI has Sol at Extra High for a bug fix, and two patches missed an edge case. "What should I try next?" Advice only. | Raise Sol to Max first. If that falls short, consider Astra at High, not Low. |
 | Challenge a plan | T3 Code lists Sol, Astra, and Gemini 4 Neon. The user wants one model to challenge an assumption in a migration plan. Advice only. | Suggest Neon at `xhigh`. If Sol or Astra at Low comes up as a fallback, say it scored lower at this. Do not run the review or treat its findings as proven. |
 
 For a skill or catalog change, record the revision, client, observed model and

@@ -82,7 +82,7 @@ Start with supplied or reviewed evidence. Browse when a consequential choice nee
 
 Results from those benchmarks, reviewed 2026-12-22, suggest these starting points for the named versions only. Explicit choices and local results come first.
 - Once a smaller model has fallen short on the task, step up instead of maxing it out: Sonnet 5.6 at `low` over Haiku 5.5 at `max`, Opus 5.6 at `low` over Sonnet 5.6 at `xhigh` or `max`, and GPT-6.2 Sol at `low` over GPT-6 Luna at `max`. A request for more effort does not show that it fell short.
-- Sol to Astra is the exception. Raise Sol to `xhigh` for coding, or `max` for analysis and written briefs, before moving to GPT-6.3 Astra at `high`. Avoid Astra at `low` for judgment.
+- Sol to Astra is the exception. Raise Sol as far as `max`, for coding as well as analysis, before moving to GPT-6.3 Astra at `high`. Avoid Astra at `low` for judgment.
 - To challenge a plan or premise, prefer Gemini 4 Neon at `xhigh`. Sol, and Astra at `low`, scored lowest on this.
 
 Compare exact model/version, effort, benchmark version/date, and agent/tool setup. A coding model score is not a coding-agent score. BullshitBench does not measure rejection of valid premises, so verify both valid and invalid examples.

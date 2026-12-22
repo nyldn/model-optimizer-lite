@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A native evaluation fixture (`sol-max-coding`).
+
+### Changed
+
+- Raise GPT-6.2 Sol as far as `max` for coding too, not only for analysis, before
+  moving to GPT-6.3 Astra.
+
 ## [6.2.0] - 2026-12-22
 
 ### Added

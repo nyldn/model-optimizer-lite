@@ -101,7 +101,7 @@ When nothing else settles the choice, the skill starts from three rules. They co
 | When | Start with | Instead of |
 | --- | --- | --- |
 | A smaller model has already fallen short | The next model up at `low` | The smaller model at `max` |
-| GPT-6.2 Sol has fallen short | Sol at `xhigh` for coding, or at `max` for analysis and written briefs. If that isn't enough, GPT-6.3 Astra at `high` | Astra at `low` |
+| GPT-6.2 Sol has fallen short | Sol at higher effort, up to `max`. If that isn't enough, GPT-6.3 Astra at `high` | Astra at `low` |
 | You want a plan or premise challenged | Gemini 4 Neon at `xhigh` | Sol, or Astra at `low` |
 
 ### Step up instead of maxing out
@@ -132,7 +132,7 @@ At `low`, Astra scores below Sol at `medium` for a similar cost. It moves ahead 
 
 FrontierCode 2.0 scores whether a maintainer would merge the code. There, Sol at `max` (43.8%, $1.29 a run) matches Astra at `max` (44.1%, $4.56 a run).
 
-The evidence is split on using `max` for coding. It adds 3.5 points over `xhigh` on CursorBench for about a third more cost, but shows no gain on Artificial Analysis's coding index, so the skill suggests `xhigh`. For analysis and written briefs, Sol keeps improving up to `max` on Artificial Analysis's knowledge-work test.
+For coding, going from `xhigh` to `max` adds 3.5 points on CursorBench for about a third more cost. Artificial Analysis's coding index shows no gain from that step, so `xhigh` is a reasonable place to stop if cost matters more. For analysis and written briefs, Sol keeps improving up to `max` on Artificial Analysis's knowledge-work test.
 
 ### Challenge a plan with Neon
 
