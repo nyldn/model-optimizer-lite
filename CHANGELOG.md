@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Make recommendations conditional on the client's picker unless the model is
+  known to be listed, including suggestions to use another client.
+- Stop suggesting typed `/model` names for session-only changes in Claude Code.
+  They save a default. The v6.0.4 wording could lead to that advice.
+
 ## [6.0.4] - 2026-12-22
 
 ### Added
