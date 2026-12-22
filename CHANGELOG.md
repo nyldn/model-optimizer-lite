@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-22
+
 ### Added
 
 - Dated starting points from benchmark results: when to step up a model instead of
@@ -444,7 +446,8 @@ An xhigh review of the v2.0.1 installer found that the hardening pass introduced
 - One-shot installer (`install.sh`) with user and project modes.
 - CI validation of the skill package and public boundary.
 
-[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.1.0...HEAD
+[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.2.0...HEAD
+[6.2.0]: https://github.com/nyldn/model-optimizer-lite/compare/v6.1.0...v6.2.0
 [6.1.0]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.5...v6.1.0
 [6.0.5]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.4...v6.0.5
 [6.0.4]: https://github.com/nyldn/model-optimizer-lite/compare/v6.0.3...v6.0.4
