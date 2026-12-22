@@ -254,6 +254,10 @@ class ValidatorTest(unittest.TestCase):
             "## Overview & Setup\n\n"
             "## allowed_tools\n\n"
             "## `__init__` and _emphasis_\n\n"
+            "Setext One\n===\n\n"
+            "Setext Two\n---\n\n"
+            "Plain paragraph\n\n---\n\n"
+            "- List item\n---\n\n"
             "## Notes\n\n"
             "## Notes\n\n"
             "```markdown\n"
@@ -269,6 +273,7 @@ class ValidatorTest(unittest.TestCase):
             "[Jump local](#section-one)\n"
             "[Overview](docs/guide.md#overview--setup)\n"
             "[Underscore](docs/guide.md#allowed_tools)\n"
+            "[Setext](docs/guide.md#setext-one) and [another](docs/guide.md#setext-two)\n"
             "[Code and emphasis](docs/guide.md#__init__-and-emphasis)\n"
             "[Second notes](docs/guide.md#notes-1)\n"
             "[External](https://example.com/missing#nope)\n"
@@ -292,7 +297,7 @@ class ValidatorTest(unittest.TestCase):
         self.run_validator("broken markdown anchor")
 
         # Broken cross-file heading anchor (including heading only inside fenced block)
-        for bad_anchor in ("#missing-section", "#ignored-heading", "#overview-setup", "#allowedtools"):
+        for bad_anchor in ("#missing-section", "#ignored-heading", "#overview-setup", "#allowedtools", "#plain-paragraph", "#list-item"):
             with self.subTest(anchor=bad_anchor):
                 readme.write_text(valid_readme + f"\n[Bad target](docs/guide.md{bad_anchor})\n")
                 self.run_validator("broken markdown anchor", optimized=True)

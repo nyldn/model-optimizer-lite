@@ -24,6 +24,9 @@ PRIVATE_PATH_RE = re.compile(
     r"(?:(?<![A-Za-z0-9:/._-])/(?:home|Users)/[A-Za-z0-9._-]+/|file:///)",
     re.IGNORECASE,
 )
+SETEXT_UNDERLINE_RE = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
+# A list item, quote, table row, or rule above dashes is not a heading.
+SETEXT_TEXT_RE = re.compile(r"^ {0,3}(?!(?:[-*+]|\d+[.)])[ \t]|[>|]|(?:-+|=+|\*{3,}|_{3,})[ \t]*$)(\S.*?)[ \t]*$")
 EXTERNAL_LINK_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:")
 PRIVATE_PATH_FILES = {
     "README.md",
@@ -308,8 +311,12 @@ def heading_to_slug(heading):
 def extract_heading_slugs(text):
     seen = set()
     counts = {}
-    for line in strip_fenced_code_blocks(text).splitlines():
+    lines = strip_fenced_code_blocks(text).splitlines()
+    for line, following in zip(lines, lines[1:] + [""]):
         match = re.match(r"^\s{0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$", line)
+        if not match and SETEXT_UNDERLINE_RE.match(following):
+            # shortcut: one-line Setext headings only, extend if a document wraps one across lines.
+            match = SETEXT_TEXT_RE.match(line)
         if not match:
             continue
         base = heading_to_slug(match.group(1))
