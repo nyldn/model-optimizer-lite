@@ -1,6 +1,7 @@
 """Drift, failure, and read-only contracts using synthetic public documents."""
 
 from contextlib import redirect_stdout, redirect_stderr
+from http.client import IncompleteRead
 import io
 import json
 from pathlib import Path
@@ -314,6 +315,14 @@ class CatalogTest(unittest.TestCase):
             )
         self.assertEqual(code, 0, error)
         self.assertEqual(fake_opener.open.call_args.kwargs["timeout"], 7.5)
+
+    def test_truncated_response_is_an_unknown_source_not_drift(self):
+        fake_opener = MagicMock()
+        fake_opener.open.return_value.__enter__.return_value.read.side_effect = IncompleteRead(b"partial")
+        with patch.object(catalog, "build_opener", return_value=fake_opener):
+            code, output, _ = self.run_cli("--baseline", str(self.baseline), "--source", "openai-client", "--format", "json")
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(output)["sources"][0]["status"], "error")
 
     def test_save_sources_happy_path_and_offline_replay(self):
         saved_dir = self.root / "captured" / "nested"

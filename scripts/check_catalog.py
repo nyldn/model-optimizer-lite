@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 import hashlib
 from html.parser import HTMLParser
+from http.client import HTTPException
 import json
 import math
 from pathlib import Path
@@ -152,8 +153,12 @@ def read_source(source_id, source_dir=None, timeout=DEFAULT_TIMEOUT):
     else:
         fetch_url = url + ".md" if kind == "markdown" and not url.endswith(".md") else url
         request = Request(fetch_url, headers={"User-Agent": "Mozilla/5.0 ModelOptimizerCatalogCheck/1", "Accept": "text/html" if kind == "html" else "text/markdown, text/plain"})
-        with build_opener(SameHostRedirect()).open(request, timeout=timeout) as response:
-            data = response.read(MAX_BYTES + 1)
+        try:
+            with build_opener(SameHostRedirect()).open(request, timeout=timeout) as response:
+                data = response.read(MAX_BYTES + 1)
+        except HTTPException as error:
+            # Uncaught, a truncated reply exits 1, which means "changes need review".
+            raise OSError(f"incomplete HTTP response: {error!r}") from error
     if len(data) > MAX_BYTES:
         raise ValueError("source exceeds 8 MiB limit")
     return data.decode("utf-8")
