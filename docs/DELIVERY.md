@@ -32,7 +32,9 @@ folder does not prove that an app discovered it or that an account can use a
 recommended model.
 
 The skill can use supported host tools for one bounded delegation within an
-active authorized task. Advice questions do not authorize the hypothetical work.
+active authorized task, or several when the user asks for parallel agents or turns
+on OpenAI Ultra or Claude Ultracode. Advice questions do not authorize the
+hypothetical work.
 Cross-provider execution needs an already-configured, verified route; neither
 native subagent system alone establishes access to the other provider. No bridge
 or provider CLI is installed by the skill. A missing route produces a handoff.

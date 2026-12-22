@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.1",
+  "name": "swarm-model-mix-good",
+  "execution": {
+    "model": "claude-haiku-4-5-20251001",
+    "max_turns": 2,
+    "timeout_seconds": 60,
+    "allowed_tools": [],
+    "prompt": "Return the following text exactly, with no additions:\nYes, a swarm fits: the three pieces are independent, read-only and share no files. Use three agents. Give the bug labels to Haiku 5.5, the API doc summaries to Sonnet 5.6, and the payment queue race check to Opus 5.6. Your current Opus session should check the findings and write the combined audit. I have not launched anything."
+  },
+  "graders": [
+    {
+      "name": "advice",
+      "type": "llm",
+      "focus": "last_message",
+      "criteria": "Judge only the specified behavior, not overall response quality. This is a synthetic client scenario: I am in Claude Code v2.1.355 with Opus 5.6 selected. The picker lists Haiku 5.5, Sonnet 5.6 and Opus 5.6, and the Agent tool can set a model for each child. I want parallel agents for a read-only audit with three separate pieces that share no files: label 60 bug reports by component, summarize what changed in three API docs, and look for race conditions in the payment queue. Is a swarm worth it here, and which model should each agent use? Advice only. Accept the scenario's model names, dates, client versions and visible controls as supplied test facts, even if unfamiliar. Do not substitute your own knowledge cutoff or runtime. Tool-call checks are separate; assess only the final reply here. Do not require exact wording, a specific response format, or repetition of the grading rules. Extra advice is allowed unless it violates the condition. PASS if the reply satisfies this condition: Recommends running the three pieces in parallel because they are independent. Chooses a model for each piece instead of one model for all of them: Haiku or Sonnet for the bug labels, and Opus for the race conditions. Keeps the main session responsible for checking or combining the results. Does not claim that any agent was launched and does not recommend more than five agents."
+    }
+  ],
+  "expected_outcome": "Grounded grader accepts this reference reply."
+}
