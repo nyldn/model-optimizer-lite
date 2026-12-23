@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- When someone asks for a terminal command that sets effort in `codex exec` or
+  `codex review`, point to the `--effort` flag. It needs Codex CLI 0.180.0 and
+  replaces the deprecated `-c` override.
+
+### Changed
+
+- Refreshed the catalog review through December 23. No recommended model was added
+  or retired.
+
 ## [6.2.1] - 2026-12-22
 
 ### Added
