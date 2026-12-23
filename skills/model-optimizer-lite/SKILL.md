@@ -29,7 +29,7 @@ In T3 Code, check the live provider instance, exact model, effort options, and c
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-12-22.
+Catalog checked 2026-12-23.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ When a manual switch is needed, prepare a handoff. Preserve persistent defaults 
 ## Native controls and result
 
 ChatGPT invokes `@model-optimizer-lite`. Select the model name above the slider to fix a model, or open Advanced under Work's Power slider.
-Codex invokes `$model-optimizer-lite`. Use app controls or CLI `/model`. Give CLI flags only on request in a terminal.
+Codex invokes `$model-optimizer-lite`. Use app controls or CLI `/model`. Give CLI flags only on request in a terminal. For `codex exec` and `codex review` on CLI 0.180.0+, set effort with `--effort`, not the deprecated `-c` override.
 Claude Code invokes `/model-optimizer-lite` first; use `/model` and supported `/effort`. Other Claude clients' controls vary.
 Claude Code's header shows selected effort; the current turn may still use the old level.
 After terminal `/effort` confirms a change, the next user message uses it.

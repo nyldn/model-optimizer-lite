@@ -1,5 +1,43 @@
 # Upstream research
 
+## December 23 catalog refresh
+
+All seven baseline sources were captured. `openai-client`, `openai-api`,
+`claude-models`, and `claude-config` matched the December 22 snapshot. No model was
+added or retired in any of them.
+
+`openai-changelog` has one new entry, Codex CLI 0.180.0. The page also restored the
+notes for 0.150.0 through 0.155.1 that it had dropped by December 22. Version
+0.180.0 adds `--effort` to `codex exec` and `codex review`, for local and cloud runs.
+Codex had deprecated `-c` and `--config` in 0.175.0, and `codex exec --cloud` rejects
+`-c model_reasoning_effort`. The skill now names `--effort` for these two commands.
+The `--help` output of an installed 0.180.0 CLI shows the flag on both; the
+interactive `codex` command does not have it. The bundled model catalog is the same
+as in 0.179.0.
+[Codex CLI 0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0) ·
+[The `--effort` change](https://github.com/openai/codex/pull/68370) ·
+[The `-c` deprecation](https://github.com/openai/codex/pull/65357) ·
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog)
+
+`claude-changelog` added Claude Code 2.1.356 and 2.1.357, which list only "Bug fixes
+and reliability improvements". `claude-release` added December 22 notes on resumable
+messages, the Claude Tag API, and Enterprise cost reports. None of them affects the
+choice of model or effort.
+[Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) ·
+[Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+
+OpenAI still targets December 23 at 10 AM PT for retiring GPT-5.6 Sol and Terra. This
+check ran before then, so the switch itself is unconfirmed. The skill's date and
+replacement models match OpenAI's pages.
+[OpenAI model release notes](https://help.openai.com/en/articles/9624314-model-release-notes)
+
+Google's Antigravity page now lists High as Gemini Neon's default thinking level. It
+listed Medium before. The live T3 Code route already used High, and the skill starts
+from the route's own default, so its guidance is unchanged. The models and effort
+options T3 Code offers for the skill's recommendations also match the December 22
+review. Antigravity still offers Opus 5.5 and Sonnet 5.5 rather than 5.6.
+[Antigravity models](https://antigravity.google/docs/models/)
+
 ## December 22 benchmark review
 
 The skill now carries dated starting points for choosing effort and stepping up

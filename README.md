@@ -88,7 +88,7 @@ When execution is unavailable or you ask for advice only, a handoff can carry th
 | <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/claude-color.svg" width="22" height="22" alt=""> **Claude** | Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | [Claude Code model controls](https://code.claude.com/docs/en/model-config) |
 | <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/gemini-color.svg" width="22" height="22" alt=""> **Google Gemini** | Gemini 4 Neon | [Antigravity model catalog](https://antigravity.google/docs/models/) and the configured T3 Code provider |
 
-This table follows the December 22 review. Opus 5.5 and Sonnet 5.5 remain available, including where 5.6 has not been enabled.
+This table follows the December 23 review. Opus 5.5 and Sonnet 5.5 remain available, including where 5.6 has not been enabled.
 
 The December 18 review added a T3 Code pairing based on Theo's workflow. Use GPT-6.3 Astra for substantial coding and consider Gemini 4 Neon on a configured Antigravity route for a measured performance pass or independent review. Claude Opus 5.6 fits complex coding and review, and Fable 5.2 is an option when a difficult task stalls. Keep a model and effort you've explicitly chosen whenever they remain available. [Theo's model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE&t=250s) · [T3 Code](https://t3.codes/)
 

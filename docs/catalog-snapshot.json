@@ -1,16 +1,16 @@
 {
-  "captured_on": "2026-12-22",
-  "reviewed_on": "2026-12-22",
+  "captured_on": "2026-12-23",
+  "reviewed_on": "2026-12-23",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
       "categories": {
-        "client-requirements": "2a20203d29cc038d885cb34e2d57813581b863cd418d1e870fb7d8795c5a0d72",
+        "client-requirements": "04bc4996cffb6006d0656f125316ac8fb470c8cffde3d7454e43c250da15759c",
         "effort": "224b4a7464ddcd9f36b86b7a65571fa0ae16eff012355bcc0d16c50ed889e4f9",
         "retirements": "6199ffc487632a7bf800222843da284dc7703423045a85bc26db79199918763b",
         "skills-and-controls": "0c0aa908d7662caad4ee9efd5c5aaa690ce59063f7ff2db74a5b11770dc28d8f"
       },
-      "content_sha256": "3127f1bdee78900400a1074321bcaf0e29d8403161007be6b7d85d4bcd79a607",
+      "content_sha256": "dd7aac5045f3b31f358014eabaa945d886c4886cde586f80ce1ff6e592ce8edd",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -112,7 +112,7 @@
         "retirements": "5cb795135259b5fb728d49f9026635bc1eedb0d2b25754e86f3d4de8c865f2c6",
         "skills-and-controls": "719c22dd049f369d2eed978fd3f932680156010d5db76f1d647d3768930efaad"
       },
-      "content_sha256": "34b985e0efe91d81bad0ce6220cf1833ea29464c2e348ef8b86e342d2121b01a",
+      "content_sha256": "25dbd4442ad1f7be0c4e2d5256f9bc5058897296f6265524c0e66c796bc970f7",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -188,12 +188,12 @@
     },
     "openai-changelog": {
       "categories": {
-        "client-requirements": "84a5c018b0d834b621d547b958fb1735596d11ca087f0dd74593229d354ceafd",
-        "effort": "48cd224f9f8ea789537fda681fd8434e753c1582b20eb23affeccf0e55695253",
-        "retirements": "cff8a985bf0141df1cd58175591e6f82f0545497a19866a2e1dd2449513f6872",
-        "skills-and-controls": "1280efde05a1d7ed9aca5d80792e49bbb7ea8dfc010c8a1845dc16f1442b1a55"
+        "client-requirements": "a974fc2247e479530759b69023bd644849abe6e70f49f8536af85d50058b90ea",
+        "effort": "1d50ec762af8cb510ca1cc6c905bf797191867c1ad3ebd420bdc4587e3dec6a5",
+        "retirements": "c8a14681a11047a368787a8fc853b7d4dad6a627b19f981798e8e94c896d50a2",
+        "skills-and-controls": "08e4f61daa4690457e9016c80fbd1a37c4c819c834d6cde4f2fd28d6aeae091b"
       },
-      "content_sha256": "5309e21030aaf823bdfcd9a1f143aa2233de4ffbe6fac12c7ae63f258250aa04",
+      "content_sha256": "698c01b74463b6d3f8b799c47b730c475f16ba7051fab77ca97731e374fe2f7a",
       "model_mentions": [
         "gpt-5",
         "gpt-5-codex",
