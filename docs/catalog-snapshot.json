@@ -1,16 +1,16 @@
 {
-  "captured_on": "2026-12-23",
-  "reviewed_on": "2026-12-23",
+  "captured_on": "2026-12-24",
+  "reviewed_on": "2026-12-24",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
       "categories": {
-        "client-requirements": "04bc4996cffb6006d0656f125316ac8fb470c8cffde3d7454e43c250da15759c",
+        "client-requirements": "d91fe5db65361290009a28988f77cfd69391b834976aeb5456df18b427db80ef",
         "effort": "224b4a7464ddcd9f36b86b7a65571fa0ae16eff012355bcc0d16c50ed889e4f9",
         "retirements": "6199ffc487632a7bf800222843da284dc7703423045a85bc26db79199918763b",
         "skills-and-controls": "0c0aa908d7662caad4ee9efd5c5aaa690ce59063f7ff2db74a5b11770dc28d8f"
       },
-      "content_sha256": "dd7aac5045f3b31f358014eabaa945d886c4886cde586f80ce1ff6e592ce8edd",
+      "content_sha256": "25f3abefe27d85ed9ca98548aea4216cd1fca3525d10bedd978013076292198c",
       "model_mentions": [
         "claude-fable-5",
         "claude-fable-5-1",
@@ -188,12 +188,12 @@
     },
     "openai-changelog": {
       "categories": {
-        "client-requirements": "a974fc2247e479530759b69023bd644849abe6e70f49f8536af85d50058b90ea",
-        "effort": "1d50ec762af8cb510ca1cc6c905bf797191867c1ad3ebd420bdc4587e3dec6a5",
+        "client-requirements": "eabe407f4ac71ec035e18cb8e27c0d7fd3774f493ab3704eb16b409011f63f13",
+        "effort": "bf47fd9c7928eb558e6e1df02b536436ff65ed7beb6f1c887d1001e3ac49ca9b",
         "retirements": "c8a14681a11047a368787a8fc853b7d4dad6a627b19f981798e8e94c896d50a2",
-        "skills-and-controls": "08e4f61daa4690457e9016c80fbd1a37c4c819c834d6cde4f2fd28d6aeae091b"
+        "skills-and-controls": "da4dfc212c36ff2dd54150c079770d7c7b80356f91b04f820d1fee2bfe7b9da7"
       },
-      "content_sha256": "698c01b74463b6d3f8b799c47b730c475f16ba7051fab77ca97731e374fe2f7a",
+      "content_sha256": "150969ba80fdbeb421f070ca9e4a5b66823b80a01174e4b2a910d635e73dc210",
       "model_mentions": [
         "gpt-5",
         "gpt-5-codex",

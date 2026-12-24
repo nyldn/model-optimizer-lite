@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- OpenAI retired GPT-5.6 Sol and Terra from ChatGPT, and from Codex with ChatGPT
+  sign-in, on December 23. The skill now treats this as done. It says which product
+  each model left, what affected threads switch to, and who keeps access. The OpenAI
+  API is not affected.
+- Refreshed the catalog review through December 24. No recommended model was added
+  or retired.
+
 ## [6.2.2] - 2026-12-23
 
 ### Added

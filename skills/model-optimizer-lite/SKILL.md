@@ -29,7 +29,7 @@ In T3 Code, check the live provider instance, exact model, effort options, and c
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-12-23.
+Catalog checked 2026-12-24.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |
@@ -53,8 +53,8 @@ Claude Code v2.1.321+ `best` follows `opus`; `fable` varies by provider. Upgradi
 Check current catalogs when availability matters and disclose dated guidance when offline. See [Work/Codex](https://learn.chatgpt.com/docs/models), [Chat](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [OpenAI API](https://developers.openai.com/api/docs/models),
 [Claude models](https://platform.claude.com/docs/en/models/overview), and [Claude controls](https://code.claude.com/docs/en/model-config).
 GPT-5.4, GPT-5.4-mini, GPT-5.3-Codex-Spark, and GPT-5.5 (2026-10-14) retired from Codex with ChatGPT sign-in. GPT-5.5 remains available on eligible API-key routes.
-Codex hid GPT-5.6 Sol and Terra for most users on 2026-12-02. Affected threads switch on their next message starting 2026-12-23, to GPT-6.2 Sol or GPT-6.1 Terra respectively.
-Check [OpenAI's release notes](https://help.openai.com/en/articles/9624314-model-release-notes) for Chat and Work retirement plans and exceptions. Check API access separately.
+On 2026-12-23, GPT-5.6 Sol retired from Chat, and GPT-5.6 Sol and Terra retired from Work and Codex with ChatGPT sign-in, for most users. Affected Codex threads switch on their next message to GPT-6.2 Sol or GPT-6.1 Terra respectively, if the account has access. Affected chats use the latest available model at the same thinking level.
+Daybreak Blue keeps both, workspaces with UAE inference residency keep Terra for now, and GPT-5.6 Luna stays in Work and Codex. Check [OpenAI's release notes](https://help.openai.com/en/articles/9624314-model-release-notes) for exceptions. The OpenAI API is not affected; check access there separately.
 Sonnet 4.5 retired from the Claude API on 2026-11-30. Opus 4.5 retirement is set for 2027-01-22. Verify other routes, including Bedrock.
 
 Preserve explicit effort or start from the route's default. Raise it for planning or verification. Unsupported effort alone does not justify a larger model.
