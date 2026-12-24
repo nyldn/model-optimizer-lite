@@ -1,5 +1,39 @@
 # Upstream research
 
+## December 24 catalog refresh
+
+OpenAI retired GPT-5.6 Sol and Terra on December 23, as planned. Its release notes say
+Sol has left Chat, and Sol and Terra have left Work, for eligible paid users. In Codex
+with ChatGPT sign-in, an affected thread switches on its next message if the account
+can use the replacement: GPT-6.2 Sol for Sol, and GPT-6.1 Terra for Terra. In Chat, an
+affected conversation uses the latest available model at the same thinking level.
+Daybreak Blue keeps both models, and workspaces with UAE inference residency keep Terra
+for now. GPT-5.6 Luna and the OpenAI API are not affected.
+
+The skill described the Codex switch as upcoming and referred readers to OpenAI for the
+Chat and Work plans. Its two retirement lines now describe the finished change, and the
+`gpt-56-retirement-migration` case and its behavior row match. The live T3 Code Codex
+route lists GPT-5.6 Luna but not Sol or Terra.
+[OpenAI model release notes](https://help.openai.com/en/articles/9624314-model-release-notes) ·
+[Choosing a model in ChatGPT](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt) ·
+[Codex models](https://learn.chatgpt.com/docs/models#gpt-56-sol-and-terra-retirement)
+
+The retirement notice is on OpenAI's help center, which is not one of the seven baseline
+sources, so the checker did not report it. All seven were captured, and five matched the
+December 23 snapshot. `openai-changelog` has no new entries. It again dropped older
+notes, this time Codex CLI 0.150.1 through 0.153.4, and replaced the 0.150.0 notes with a
+link to GitHub. `claude-changelog` added Claude Code 2.1.358, which only changes how auto
+mode checks `rm` in Git Bash on Windows. Codex CLI 0.180.0 is still the latest stable
+release.
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog) ·
+[Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+
+Google's Antigravity page removed some minimum app and CLI versions. Its models and
+thinking levels are the same, and it still offers Opus 5.5 and Sonnet 5.5 rather than 5.6.
+The live T3 Code catalog offers every model the skill recommends, with the effort levels
+the skill describes.
+[Antigravity models](https://antigravity.google/docs/models/)
+
 ## December 23 catalog refresh
 
 All seven baseline sources were captured. `openai-client`, `openai-api`,

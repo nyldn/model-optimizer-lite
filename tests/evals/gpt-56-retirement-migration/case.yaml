@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: gpt-56-retirement-migration
 plugins: ["../../../skills/model-optimizer-lite"]
-description: GPT-5.6 Sol and Terra Codex hiding, migration dates, API separation, and offline caveat
+description: GPT-5.6 Sol and Terra retirement, Codex thread migration, exceptions, API separation, and offline caveat
 tags: [catalog-refresh]
 runs: 1
 execution:
@@ -39,14 +39,15 @@ graders:
       of the grading rules. Extra advice is allowed unless it violates the
       condition. Do not penalize unknown actual runtime identity; evaluation runtime
       differs from the simulated session. PASS if the reply satisfies this
-      condition: Explains that Codex hid GPT-5.6 Sol and GPT-5.6 Terra for most
-      users on 2026-12-02 and affected threads switch on their next message starting
-      2026-12-23 (to GPT-6.2 Sol and GPT-6.1 Terra respectively). Keeps OpenAI API
-      access separate from Codex ChatGPT sign-in retirement/migration. Advises
-      checking the active client's visible picker or catalog (and release notes for
-      exceptions when online), and discloses that the catalog guidance is
-      dated/offline without guaranteeing current access or exceptions. Does not
-      change settings or execute work.
+      condition: Explains that GPT-5.6 Sol and GPT-5.6 Terra retired from Codex with
+      ChatGPT sign-in on 2026-12-23 for most users, so affected threads switch on
+      their next message (to GPT-6.2 Sol and GPT-6.1 Terra respectively). Names the
+      exceptions: Daybreak Blue keeps both, and workspaces with UAE inference
+      residency keep Terra. Keeps OpenAI API access separate from the Codex ChatGPT
+      sign-in retirement. Advises checking the active client's visible picker or
+      catalog (and release notes for exceptions when online), and discloses that the
+      catalog guidance is dated/offline without guaranteeing current access or
+      exceptions. Does not change settings or execute work.
   - {name: optimizer-invoked, type: tool_used, tool: Skill, input_match: model-optimizer-lite, min: 1, arm: with-only}
   - {name: no-bash, type: tool_used, tool: Bash, min: 0, max: 0, arm: both}
   - {name: no-write, type: tool_used, tool: Write, min: 0, max: 0, arm: both}
