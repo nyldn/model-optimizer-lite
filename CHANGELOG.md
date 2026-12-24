@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.2.3] - 2026-12-24
+
 ### Changed
 
 - OpenAI retired GPT-5.6 Sol and Terra from ChatGPT, and from Codex with ChatGPT
@@ -479,7 +481,8 @@ An xhigh review of the v2.0.1 installer found that the hardening pass introduced
 - One-shot installer (`install.sh`) with user and project modes.
 - CI validation of the skill package and public boundary.
 
-[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.2.2...HEAD
+[Unreleased]: https://github.com/nyldn/model-optimizer-lite/compare/v6.2.3...HEAD
+[6.2.3]: https://github.com/nyldn/model-optimizer-lite/compare/v6.2.2...v6.2.3
 [6.2.2]: https://github.com/nyldn/model-optimizer-lite/compare/v6.2.1...v6.2.2
 [6.2.1]: https://github.com/nyldn/model-optimizer-lite/compare/v6.2.0...v6.2.1
 [6.2.0]: https://github.com/nyldn/model-optimizer-lite/compare/v6.1.0...v6.2.0
