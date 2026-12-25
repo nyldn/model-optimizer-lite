@@ -260,6 +260,47 @@
         "gpt-6.3-astra"
       ],
       "url": "https://learn.chatgpt.com/docs/models"
+    },
+    "openai-release": {
+      "categories": {
+        "client-requirements": "c9fff3b585cb236ec7ea19c7f5330dcec8e299205d502e71c75ea46117bb5b0e",
+        "effort": "4004f34e8f9406ad591c92b37aaf7b33f2265b3d71ec9e86273fcac08b29b052",
+        "retirements": "e6d43302e1b38e037e2b2b3cb4e3a2bee83aef9f4e7f757acd6200575a56fcf6",
+        "skills-and-controls": "591d82e563a1a4af65d89c3adc25d3252ae68617bb3eecbc154958f06c1947d1"
+      },
+      "content_sha256": "8ab5c570c876788e3d04a0bc85686e1866afc3b3972df12617cc91c60e22e7be",
+      "model_mentions": [
+        "gpt-3.5",
+        "gpt-4.1",
+        "gpt-4.5",
+        "gpt-5",
+        "gpt-5-codex",
+        "gpt-5-codex-max",
+        "gpt-5-codex-mini",
+        "gpt-5.1",
+        "gpt-5.1-codex",
+        "gpt-5.1-codex-max",
+        "gpt-5.2",
+        "gpt-5.3",
+        "gpt-5.3-codex",
+        "gpt-5.4",
+        "gpt-5.5",
+        "gpt-5.6",
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6",
+        "gpt-6-luna",
+        "gpt-6-rosalind",
+        "gpt-6.1",
+        "gpt-6.1-terra",
+        "gpt-6.2",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3",
+        "gpt-6.3-astra"
+      ],
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
     }
   }
 }

@@ -188,7 +188,7 @@ python3 scripts/eval_manifest.py --check
 git diff --check
 ```
 
-Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares the seven official OpenAI and Anthropic sources against the reviewed snapshot, reports changes for a maintainer to verify, and can probe Antigravity's public model catalog with `--probe antigravity-models` or BullshitBench results with `--probe bullshitbench-v2`. [Catalog review procedure](docs/CATALOG-CHECK.md)
+Use a virtual environment for the maintainer dependencies. To review upstream changes, run `python3 scripts/check_catalog.py`. It compares the eight official OpenAI and Anthropic sources against the reviewed snapshot, reports changes for a maintainer to verify, and can probe Antigravity's public model catalog with `--probe antigravity-models` or BullshitBench results with `--probe bullshitbench-v2`. [Catalog review procedure](docs/CATALOG-CHECK.md)
 
 | Resource | What it covers |
 | --- | --- |

@@ -7,13 +7,13 @@ python3 scripts/check_catalog.py
 python3 scripts/check_catalog.py --format json > /tmp/model-optimizer-catalog-report.json
 ```
 
-The checker reads seven public baseline sources: OpenAI's client catalog, API
-catalog, and ChatGPT/Codex changelog; Anthropic's model overview, Claude Code
-model configuration and changelog, and Claude Platform release notes. Live
-fetches run concurrently (up to seven workers) while preserving deterministic
-source order in reports and snapshots. Every finding links to its source. It
-uses Python's standard library, requires no account or API key, and makes no
-inference calls.
+The checker reads eight public baseline sources: OpenAI's client catalog, API
+catalog, ChatGPT/Codex changelog, and model release notes; Anthropic's model
+overview, Claude Code model configuration and changelog, and Claude Platform
+release notes. Live fetches run concurrently (up to eight workers) while
+preserving deterministic source order in reports and snapshots. Every finding
+links to its source. It uses Python's standard library, requires no account or
+API key, and makes no inference calls.
 
 Exit codes are `0` for no detected changes, `1` for changes needing review, and
 `2` for a fetch, extraction, baseline, validation, or output error. A failed
@@ -28,6 +28,8 @@ without storing provider documentation or account data.
 The checker compares normalized document text and four groups of guidance:
 retirements, reasoning effort, client requirements, and skills or controls.
 HTML extraction reads main content and excludes navigation, scripts, and styles.
+It also drops the page age that OpenAI's help center shows, such as "Updated: 3
+hours ago", which would otherwise report a change on every run.
 Markdown extraction discards images and markup, reflows wrapped paragraphs, and
 keeps model slugs from links and OpenAI model cards. Sorting and deduplication
 avoid changes caused solely by block order or repeated text. Other text changes
@@ -40,7 +42,7 @@ mention models outside this skill's scope. Review the linked page to establish
 what changed before editing the skill. A clean report does not prove semantic
 correctness or native client discovery.
 
-The seven baseline sources track OpenAI and Anthropic. When updating T3 Code
+The eight baseline sources track OpenAI and Anthropic. When updating T3 Code
 guidance, check the live host provider and model options and review provider
 docs for any additional route, such as Antigravity (which can be inspected
 directly with `--probe antigravity-models`).
@@ -83,7 +85,7 @@ python3 scripts/check_catalog.py --source openai-changelog --show-evidence --dif
 ## Probing Antigravity and other configured sources
 
 `--probe <id>` (repeatable) inspects any baseline or extended source without
-comparing against or altering the 7-source baseline schema. Extended sources
+comparing against or altering the baseline schema. Extended sources
 include `antigravity-models` (`https://antigravity.google/docs/models`), which
 extracts Gemini model IDs and names (such as `gemini-4-neon`,
 `gemini-4-carbon`, `gemini-helium`, `gemini-4-hydrogen`, and
@@ -153,7 +155,7 @@ To capture a candidate without replacing the reviewed baseline:
 python3 scripts/check_catalog.py --write-candidate /tmp/model-optimizer-catalog-candidate.json
 ```
 
-The candidate requires all seven baseline sources to be selected and succeed.
+The candidate requires all eight baseline sources to be selected and succeed.
 Its `reviewed_on` value is `null`, so it cannot be used as a baseline until a
 maintainer reviews the sources and sets that date. The checker refuses existing
 output files, the active baseline path, and paths inside the installed skill
