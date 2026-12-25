@@ -29,7 +29,7 @@ In T3 Code, check the live provider instance, exact model, effort options, and c
 
 ## Choose a suitable tier and effort
 
-Catalog checked 2026-12-24.
+Catalog checked 2026-12-25.
 
 | Client | Model and ID | Suitable work |
 | --- | --- | --- |

@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   OpenAI confirmed there that it had retired GPT-5.6 Sol and Terra on December 23,
   including in Chat and Work. The other seven sources had only an earlier notice
   for Codex.
+- Refreshed the catalog review through December 25. No recommended model was added
+  or retired.
 
 ## [6.2.3] - 2026-12-24
 

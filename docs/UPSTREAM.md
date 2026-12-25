@@ -1,5 +1,25 @@
 # Upstream research
 
+## December 25 baseline update
+
+A check on December 25 found a wording change in one of the eight baseline sources.
+The skill's guidance is unchanged. OpenAI's changelog page replaced its notes for Codex
+CLI 0.154.0 with a link to GitHub and added no entries. The skill does not use anything
+from that release. This page has removed or restored old Codex CLI notes in each of the
+last four checks. The snapshot now matches it.
+
+No model was added or retired in the eight sources. Codex CLI 0.180.0 is still the
+latest stable release, and its bundled model catalog matches the newest 0.181.0 alpha.
+OpenAI's API changelog, API deprecations, and ChatGPT release notes, and Anthropic's
+deprecations page, are the same as on December 24.
+
+Google's Antigravity page reworded its Orchestrator notes, which the skill does not
+cover. It still offers Opus 5.5 and Sonnet 5.5 rather than 5.6. The live T3 Code catalog
+offers every model the skill recommends, with the effort levels the skill describes.
+[OpenAI changelog](https://learn.chatgpt.com/docs/changelog) ·
+[Codex releases](https://github.com/openai/codex/releases) ·
+[Antigravity models](https://antigravity.google/docs/models/)
+
 ## December 25 checker update
 
 The catalog checker now reads OpenAI's model release notes as an eighth baseline source,

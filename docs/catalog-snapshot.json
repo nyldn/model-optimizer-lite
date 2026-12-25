@@ -1,6 +1,6 @@
 {
-  "captured_on": "2026-12-24",
-  "reviewed_on": "2026-12-24",
+  "captured_on": "2026-12-25",
+  "reviewed_on": "2026-12-25",
   "schema_version": 1,
   "sources": {
     "claude-changelog": {
@@ -188,12 +188,12 @@
     },
     "openai-changelog": {
       "categories": {
-        "client-requirements": "eabe407f4ac71ec035e18cb8e27c0d7fd3774f493ab3704eb16b409011f63f13",
-        "effort": "bf47fd9c7928eb558e6e1df02b536436ff65ed7beb6f1c887d1001e3ac49ca9b",
-        "retirements": "c8a14681a11047a368787a8fc853b7d4dad6a627b19f981798e8e94c896d50a2",
-        "skills-and-controls": "da4dfc212c36ff2dd54150c079770d7c7b80356f91b04f820d1fee2bfe7b9da7"
+        "client-requirements": "68ca6417963b6663f86a20ccb898efb399a01ae78120d9144479a96348223911",
+        "effort": "e2224bf753bc1bf04fa00e223b807b4dbfea9071ab89c04383f1f633757fde24",
+        "retirements": "06daa8bc2c017430b419811413af82a5619940b58f6aea22b0b25ada9f428664",
+        "skills-and-controls": "588444e8fa6e57b42dd4c3a06be426fc8b467051f2116c7f26ebf86cc82cf372"
       },
-      "content_sha256": "150969ba80fdbeb421f070ca9e4a5b66823b80a01174e4b2a910d635e73dc210",
+      "content_sha256": "fdbbee2a71325235f42367684092668685dab8725a4a956802682b510b836861",
       "model_mentions": [
         "gpt-5",
         "gpt-5-codex",
