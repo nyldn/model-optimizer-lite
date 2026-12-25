@@ -23,7 +23,7 @@ BASELINE = ROOT / "docs/catalog-snapshot.json"
 MAX_BYTES = 8 * 1024 * 1024
 DEFAULT_TIMEOUT = 15
 MAX_TIMEOUT = 120
-MAX_WORKERS = 7
+MAX_WORKERS = 8
 MAX_EVIDENCE_LINES = 8
 MAX_DIFF_LINES = 20
 MAX_LINE_CHARS = 200
@@ -32,6 +32,7 @@ SOURCES = {
     "openai-client": ("https://learn.chatgpt.com/docs/models", "markdown", "Models"),
     "openai-api": ("https://developers.openai.com/api/docs/models", "markdown", "Models"),
     "openai-changelog": ("https://learn.chatgpt.com/docs/changelog", "html", "changelog"),
+    "openai-release": ("https://help.openai.com/en/articles/9624314-model-release-notes", "html", "Model Release Notes"),
     "claude-models": ("https://platform.claude.com/docs/en/models/overview", "html", "Claude API ID"),
     "claude-config": ("https://code.claude.com/docs/en/model-config", "html", "Model aliases"),
     "claude-changelog": ("https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md", "markdown", "Changelog"),
@@ -247,6 +248,9 @@ def normalize(text, kind):
         if not parser.found_main:
             raise ValueError("HTML main content missing; extraction needs review")
         text = "".join(parser.parts)
+        # OpenAI's help center shows the page's age, such as "Updated: 3 hours ago".
+        # Match ages only: a looser pattern would hide a one-line "Updated: ..." notice.
+        text = re.sub(r"(?m)^ *Updated: (?:yesterday|last \w+|\d+ \w+ ago) *$", "", text)
     elif kind == "csv":
         text = benchmark_results(text)
     else:

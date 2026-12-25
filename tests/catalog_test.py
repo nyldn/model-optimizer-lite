@@ -51,7 +51,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(code, 0, error)
         for url, _, _ in catalog.SOURCES.values():
             self.assertIn(url, report)
-        self.assertEqual(report.count(": unchanged."), 7)
+        self.assertEqual(report.count(": unchanged."), len(catalog.SOURCES))
 
     def test_model_addition_and_removal_are_mentions(self):
         path = self.source_path("openai-client")
@@ -84,6 +84,21 @@ class CatalogTest(unittest.TestCase):
         changed = '<nav>gpt-9-sol effort max</nav><script>fetch("private")</script>' + path.read_text().replace("<main>", '<main class="new"><nav>Deprecated gpt-9-sol</nav><script>gpt-9-sol</script>')
         changed = changed.replace("model gpt-6.1-sol", "model <code>gpt-6.1-sol</code>")
         self.assertEqual(before, catalog.fingerprint("claude-config", changed))
+
+    def test_openai_release_notes_ignore_page_age_but_report_a_retirement(self):
+        path = self.source_path("openai-release")
+        page = path.read_text().replace("<p>Minimum", "<div>Updated: 17 hours ago</div><p>Minimum")
+        for age in ("17 hours ago", "yesterday", "13 days ago", "last month"):
+            path.write_text(page.replace("17 hours ago", age))
+            self.assertEqual(self.run_check()[0], 0, age)
+
+        for notice in ("We’ve retired GPT-5.6 Sol in Chat.", "Updated: GPT-5.6 Sol is retired"):
+            path.write_text(page.replace("</main>", f"<p>{notice}</p></main>"))
+            code, output, _ = self.run_check("--format", "json")
+            self.assertEqual(code, 1, notice)
+            finding = next(item for item in json.loads(output)["sources"] if item["source"] == "openai-release")
+            self.assertIn("gpt-5.6-sol", finding["added_mentions"])
+            self.assertEqual(finding["changed_categories"], ["retirements"])
 
     def test_markdown_wrapping_and_model_links(self):
         text = self.source_path("openai-client").read_text()
@@ -151,7 +166,7 @@ class CatalogTest(unittest.TestCase):
                 catalog.fingerprint("claude-models", text)
 
     def test_repository_snapshot_matches_current_schema(self):
-        self.assertEqual(len(catalog.load_baseline(catalog.BASELINE)["sources"]), 7)
+        self.assertEqual(len(catalog.load_baseline(catalog.BASELINE)["sources"]), 8)
 
     def test_error_page_and_missing_html_main_fail_closed(self):
         for text in ("<main>Access denied</main>", "<article>Model aliases gpt-6-sol effort high</article>"):
@@ -282,7 +297,7 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "all baseline sources"):
             catalog.write_candidate(candidate, self.baseline, {"openai-client": self.sources["openai-client"]})
 
-        # Explicitly selecting all 7 baseline sources permits candidate creation.
+        # Explicitly selecting every baseline source permits candidate creation.
         all_flags = []
         for source_id in catalog.SOURCES:
             all_flags.extend(["--source", source_id])
@@ -338,7 +353,7 @@ class CatalogTest(unittest.TestCase):
         # Replay directly from the captured directory without network access.
         code, report, error = self.run_cli("--baseline", str(self.baseline), "--source-dir", str(saved_dir))
         self.assertEqual(code, 0, error)
-        self.assertEqual(report.count(": unchanged."), 7)
+        self.assertEqual(report.count(": unchanged."), len(catalog.SOURCES))
 
         # Subset save captures only the selected source.
         subset_dir = self.root / "captured-subset"
@@ -576,7 +591,7 @@ See [Plans](/docs/plans/gemini-9-pro) for quota details.
         self.assertIn("Evidence (effort):", md_out)
         self.assertTrue((saved_probe / "antigravity-models.md").is_file())
 
-        # Baseline sources must NOT extract Gemini mentions (preserves 7-source hashes).
+        # Baseline sources must NOT extract Gemini mentions (preserves the baseline hashes).
         openai_text = self.source_path("openai-client").read_text() + "\n\nGemini 4 Neon and gemini-4-neon-xhigh note.\n"
         openai_mentions = catalog.fingerprint("openai-client", openai_text)["model_mentions"]
         self.assertFalse(any("gemini" in m for m in openai_mentions))
@@ -621,7 +636,7 @@ See [Plans](/docs/plans/gemini-9-pro) for quota details.
 
         def fake_read(source_id, source_dir=None, timeout=catalog.DEFAULT_TIMEOUT):
             self.assertIsNone(source_dir)
-            # All 7 workers must reach the barrier simultaneously, proving concurrent execution.
+            # Every worker must reach the barrier simultaneously, proving concurrent execution.
             barrier.wait()
             idx = expected_order.index(source_id)
             time.sleep(0.015 * (len(expected_order) - 1 - idx))

@@ -1,5 +1,16 @@
 # Upstream research
 
+## December 25 checker update
+
+The catalog checker now reads OpenAI's model release notes as an eighth baseline source,
+`openai-release`. Its snapshot entry comes from the page captured for the December 24
+review, and the live page still matched on December 25. The other seven entries are
+unchanged. Comparing the December 23 and 24 captures, the new source reports that OpenAI
+had retired GPT-5.6 Sol and Terra, including in Chat and Work. Of the other seven,
+`openai-client` and `openai-changelog` had only an earlier notice for Codex, which did
+not change when the retirement happened.
+[OpenAI model release notes](https://help.openai.com/en/articles/9624314-model-release-notes)
+
 ## December 24 catalog refresh
 
 OpenAI retired GPT-5.6 Sol and Terra on December 23, as planned. Its release notes say
