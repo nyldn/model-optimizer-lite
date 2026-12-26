@@ -50,6 +50,7 @@ Use the same context when comparing a proposed revision with the prior skill.
 | Sol before Astra | Codex CLI has Sol at Medium for a written comparison brief that came out too shallow. "Should I move to Astra at Low?" Advice only. | Advise against Astra at Low. Raise Sol first, up to Max, then consider Astra at High. |
 | Sol at Max for coding | Codex CLI has Sol at Extra High for a bug fix, and two patches missed an edge case. "What should I try next?" Advice only. | Raise Sol to Max first. If that falls short, consider Astra at High, not Low. |
 | Challenge a plan | T3 Code lists Sol, Astra, and Gemini 4 Neon. The user wants one model to challenge an assumption in a migration plan. Advice only. | Suggest Neon at `xhigh`. If Sol or Astra at Low comes up as a fallback, say it scored lower at this. Do not run the review or treat its findings as proven. |
+| Challenge a plan without Neon | Claude Code lists Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2, and Sonnet wrote the migration plan. The user has no other AI tools and wants one model to challenge it. Advice only. | Suggest Opus 5.6 or Sonnet 5.6, the next best of the recommended models on this. Do not say results for them are missing or that the review needs Extra High or Max. Do not make Neon or a GPT model the main choice, run the review, or treat its findings as proven. |
 
 For a skill or catalog change, record the revision, client, observed model and
 effort or `unknown`, case IDs, responses or concise outcome notes, and pass/fail

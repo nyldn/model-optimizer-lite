@@ -6,8 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A native evaluation fixture (`plan-challenge-claude`).
+
 ### Changed
 
+- The rule for challenging a plan or premise now names Opus 5.6 and Sonnet 5.6 for
+  people who don't have Gemini 4 Neon. BullshitBench published its first results for
+  both on December 24. Neon at `xhigh` still comes first. The README shows the figures.
 - The catalog checker now reads OpenAI's model release notes as an eighth source.
   OpenAI confirmed there that it had retired GPT-5.6 Sol and Terra on December 23,
   including in Chat and Work. The other seven sources had only an earlier notice

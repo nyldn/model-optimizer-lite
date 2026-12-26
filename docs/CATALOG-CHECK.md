@@ -122,9 +122,11 @@ nothing needs review. Otherwise:
 1. Match the exact model version and effort. A new version does not inherit an
    older version's results.
 2. Ignore small gaps. BullshitBench asks 100 questions, so treat a gap under
-   about 14 points as a tie. No error margin was found for Artificial Analysis's
-   overall scores, so treat a gap under about 3 points as a tie and check the
-   component that matches the task.
+   about 14 points as a tie. If a smaller gap would decide a rule, compare the two
+   models question by question, using the `viewer_rows` file listed in the benchmark's
+   [manifest](https://github.com/petergpt/bullshit-benchmark/blob/main/data/v2/latest/manifest.json).
+   No error margin was found for Artificial Analysis's overall scores, so treat a gap
+   under about 3 points as a tie and check the component that matches the task.
 3. Ask the repository owner to open Artificial Analysis's
    [Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index)
    and [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents)
