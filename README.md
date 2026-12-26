@@ -20,14 +20,14 @@ Model Optimizer Lite is a standalone skill for ChatGPT desktop, Codex, and Claud
 
 ## Quickstart
 
-These steps use **v6.2.3**, which includes the December 24 catalog and the December 22 benchmark review. [Release notes](https://github.com/nyldn/model-optimizer-lite/releases/tag/v6.2.3)
+These steps use **v6.2.4**, which includes the December 25 catalog and the December 22 and 25 benchmark reviews. [Release notes](https://github.com/nyldn/model-optimizer-lite/releases/tag/v6.2.4)
 
 ### ChatGPT desktop and Codex
 
 In a Codex conversation in the ChatGPT desktop app, CLI, or IDE extension, paste this into the composer.
 
 ```text
-$skill-installer install the skill from https://github.com/nyldn/model-optimizer-lite/tree/v6.2.3/skills/model-optimizer-lite
+$skill-installer install the skill from https://github.com/nyldn/model-optimizer-lite/tree/v6.2.4/skills/model-optimizer-lite
 ```
 
 Start a new conversation. In ChatGPT desktop, type `@` and select **Model Optimizer Lite**. In Codex, type `$model-optimizer-lite`. The desktop app can run this setup through its Codex conversation. For a project-only Codex installation, copy the complete `skills/model-optimizer-lite` directory from the release into the project's `.agents/skills/` directory. [OpenAI skill installation and discovery](https://learn.chatgpt.com/docs/build-skills)
@@ -37,7 +37,7 @@ Start a new conversation. In ChatGPT desktop, type `@` and select **Model Optimi
 Clone the tagged release, or download its source archive from the release page.
 
 ```sh
-git clone --depth 1 --branch v6.2.3 https://github.com/nyldn/model-optimizer-lite.git
+git clone --depth 1 --branch v6.2.4 https://github.com/nyldn/model-optimizer-lite.git
 ```
 
 Copy the complete `skills/model-optimizer-lite` folder into one of these locations. Create the parent directory if needed.
