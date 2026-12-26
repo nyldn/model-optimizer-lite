@@ -80,10 +80,10 @@ Start with supplied or reviewed evidence. Browse when a consequential choice nee
 | Broad analysis, reasoning, planning | [AA intelligence](https://artificialanalysis.ai/methodology/intelligence-benchmarking), matching component |
 | Challenge a questionable premise | [BullshitBench](https://petergpt.github.io/bullshit-benchmark/viewer/index.next.html), clear pushback |
 
-Results from those benchmarks, reviewed 2026-12-22, suggest these starting points for the named versions only. Explicit choices and local results come first.
+Results from those benchmarks, reviewed 2026-12-22 unless noted, suggest these starting points for the named versions only. Explicit choices and local results come first.
 - Once a smaller model has fallen short on the task, step up instead of maxing it out: Sonnet 5.6 at `low` over Haiku 5.5 at `max`, Opus 5.6 at `low` over Sonnet 5.6 at `xhigh` or `max`, and GPT-6.2 Sol at `low` over GPT-6 Luna at `max`. A request for more effort does not show that it fell short.
 - Sol to Astra is the exception. Raise Sol as far as `max`, for coding as well as analysis, before moving to GPT-6.3 Astra at `high`. Avoid Astra at `low` for judgment.
-- To challenge a plan or premise, prefer Gemini 4 Neon at `xhigh`. Sol, and Astra at `low`, scored lowest on this.
+- To challenge a plan or premise (reviewed 2026-12-25), prefer Gemini 4 Neon at `xhigh`. If it isn't available, use Opus 5.6 or Sonnet 5.6, which came next among the recommended models; raising their effort made no clear difference. Of those models, Sol, and Astra at `low`, scored lowest on this.
 
 Compare exact model/version, effort, benchmark version/date, and agent/tool setup. A coding model score is not a coding-agent score. BullshitBench does not measure rejection of valid premises, so verify both valid and invalid examples.
 Do not average unrelated scores, infer missing scores as zero, invent rankings, or treat small differences as decisive. Stale or unmatched evidence is uncertain.

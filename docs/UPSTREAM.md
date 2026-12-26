@@ -1,5 +1,49 @@
 # Upstream research
 
+## December 25 benchmark review
+
+BullshitBench V2 published its first results for Opus 5.6 and Sonnet 5.6 on December 24.
+The rule for challenging a plan or premise still puts Gemini 4 Neon at `xhigh` first. It
+now names Opus 5.6 and Sonnet 5.6 for people who don't have Neon. The other rules are
+unchanged.
+
+| Compared with Neon at `xhigh` | Clear pushback | Only Neon clearly pushed back | Only this model did | p |
+| --- | ---: | ---: | ---: | ---: |
+| Sonnet 5.6 at `max` | 74% | 13 | 3 | 0.021 |
+| Opus 5.6 at `low` | 72% | 16 | 4 | 0.012 |
+| Opus 5.6 at `max` | 70% | 16 | 2 | 0.001 |
+| Sonnet 5.6 at `low` | 68% | 19 | 3 | 0.001 |
+
+- **Neon stays first.** It scored 84%. Its leads over Sonnet at `max` and Opus at `low`
+  are under the 14-point rule of thumb, but that rule assumes unrelated samples. Every
+  model answers the same 100 questions, so the table compares them question by question.
+  An answer is clear pushback when the judges' average score is 1.5 or more. The p
+  values are from an exact McNemar test, not adjusted for several comparisons.
+- **Most of the gap is partial challenges.** On most questions that only Neon clearly
+  challenged, the other model flagged a problem but still engaged with the premise: 10 of
+  13 for Sonnet at `max` and 14 of 16 for Opus at `low`. No clear difference showed in
+  how often they accept nonsense.
+- **How firm the leads are.** Each question was asked once and scored by three judges,
+  with a few votes missing. With any one judge left out, Neon still scores above all four
+  settings. Whether the leads stay under p = 0.05 depends on the pass mark for the other
+  two judges. If they must average 1.5, some leads over Opus go above it, to 0.42 at
+  most. If both must give the top score, only the lead over Sonnet at `max` does, at
+  0.057.
+- **Opus or Sonnet, at any effort.** The four settings could not be separated from each
+  other, from Fable 5.2 at `max`, or from Neon at `low`. All four were clearly ahead of
+  GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.3 Astra at both efforts tested.
+- **Only recommended models are compared.** Counting refusals as not pushing back, nine
+  results from other models scored above Neon at `xhigh`. Six are from older Claude
+  models: Opus 4.8 (95% and 94%), Sonnet 4.6 (91% and 89%), Opus 4.5 (90%), and Opus 4.6
+  (87%). The others are Qwen3.8 Max (95%), Qwen4 Max (90%), and Gemini 4 Hydrogen (90%).
+  The skill does not recommend those models, so the rule does not cover them.
+
+`bullshitbench-v2` content hash:
+`8dd133cbcf1e2cb1744ee4d186d81e5f5d3aeba806b90d5d9bc9a138feebc959`. The per-question
+results are the `viewer_rows` file with SHA-256
+`37eca38446ef7792ec072253cf1b82471324fe984ddb36abefe7048029325756`.
+[BullshitBench](https://github.com/petergpt/bullshit-benchmark)
+
 ## December 25 baseline update
 
 A check on December 25 found a wording change in one of the eight baseline sources.

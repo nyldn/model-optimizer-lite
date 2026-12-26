@@ -96,13 +96,13 @@ The skill records model IDs, effort controls, context defaults, and retirements.
 
 ## Why these recommendations
 
-When nothing else settles the choice, the skill starts from three rules. They cover only the model versions named here and were reviewed on December 22, 2026. A model you have chosen and results from your own work come first.
+When nothing else settles the choice, the skill starts from three rules. They cover only the model versions named here and were reviewed on December 22, 2026, with the third updated on December 25. A model you have chosen and results from your own work come first.
 
 | When | Start with | Instead of |
 | --- | --- | --- |
 | A smaller model has already fallen short | The next model up at `low` | The smaller model at `max` |
 | GPT-6.2 Sol has fallen short | Sol at higher effort, up to `max`. If that isn't enough, GPT-6.3 Astra at `high` | Astra at `low` |
-| You want a plan or premise challenged | Gemini 4 Neon at `xhigh` | Sol, or Astra at `low` |
+| You want a plan or premise challenged | Gemini 4 Neon at `xhigh`. If you don't have it, Opus 5.6 or Sonnet 5.6 | Sol, or Astra at `low` |
 
 ### Step up instead of maxing out
 
@@ -136,11 +136,13 @@ For coding, going from `xhigh` to `max` adds 3.5 points on CursorBench for about
 
 ### Challenge a plan with Neon
 
-BullshitBench V2 asks 100 questions built on a false premise. It records how often a model clearly pushes back and how often it accepts the nonsense. The remaining answers are partial challenges or refusals.
+BullshitBench V2 asks 100 questions built on a false premise. It records how often a model clearly pushes back and how often it accepts the nonsense. The remaining answers are partial challenges or refusals. The table covers only the models this skill recommends. Some others scored higher than Neon, including older Claude models such as Opus 4.8.
 
 | Model | Pushes back, lowest effort | Pushes back, top effort | Accepts nonsense, lowest effort | Accepts nonsense, top effort |
 | --- | ---: | ---: | ---: | ---: |
 | **Gemini 4 Neon** | 67% | **84%** | 12% | **3%** |
+| Claude Sonnet 5.6 | 68% | 74% | 2% | 7% |
+| Claude Opus 5.6 | 72% | 70% | 5% | 3% |
 | Claude Fable 5.2 | 62% | 66% | 6% | 8% |
 | GPT-6 Luna | 59% | 58% | 18% | 10% |
 | Claude Haiku 5.5 | 53% | 57% | 8% | 8% |
@@ -148,16 +150,20 @@ BullshitBench V2 asks 100 questions built on a false premise. It records how oft
 | GPT-6.3 Astra | 32% | 52% | 27% | 7% |
 | GPT-6.2 Sol | 46% | 42% | 25% | 17% |
 
-The lowest effort tested was `none` for Luna and Terra and `low` for the others. The top effort was `xhigh` for Neon and `max` for the others. Opus 5.6 and Sonnet 5.6 have no results yet.
+The lowest effort tested was `none` for Luna and Terra and `low` for the others. The top effort was `xhigh` for Neon and `max` for the others.
+
+All models answer the same questions, so two of them can also be compared one question at a time. Neon at `xhigh` clearly pushed back on 13 questions where Sonnet 5.6 at `max` didn't, and Sonnet on 3 where Neon didn't. Against Opus 5.6 at `low`, the count was 16 to 4. On most of the questions that only Neon clearly challenged, Sonnet and Opus flagged a problem but still engaged with the premise. Neon's lead is probably real, though each question was asked only once.
+
+If you don't have Neon, use Opus 5.6 or Sonnet 5.6. The two are too close to separate, and more effort made no clear difference to either. Fable 5.2 at `max` is also too close to separate from them.
 
 ### Limits of this evidence
 
-- Treat small gaps as ties. That means under about 14 points on BullshitBench. CursorBench and FrontierCode publish no error margin, and Cursor warns that small differences may not be meaningful.
+- Treat small gaps as ties. That means under about 14 points on BullshitBench, unless a question-by-question comparison shows a clear difference. CursorBench and FrontierCode publish no error margin, and Cursor warns that small differences may not be meaningful.
 - Costs use API list prices, not what a subscription charges.
 - BullshitBench does not measure how often a model rejects a sound plan. Check its objections before acting on them.
 - The first two rules also draw on Artificial Analysis's [Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) and [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents). Its website terms don't allow republishing its scores, so follow the links to see them.
 
-Sources: [CursorBench 4.1](https://cursor.com/cursorbench) by Cursor · [FrontierCode 2.0](https://cognition.com/frontiercode) by Cognition · [BullshitBench V2](https://github.com/petergpt/bullshit-benchmark) by Peter Gostev, MIT License · [Review notes](docs/UPSTREAM.md#december-22-benchmark-review)
+Sources: [CursorBench 4.1](https://cursor.com/cursorbench) by Cursor · [FrontierCode 2.0](https://cognition.com/frontiercode) by Cognition · [BullshitBench V2](https://github.com/petergpt/bullshit-benchmark) by Peter Gostev, MIT License · Review notes for [December 22](docs/UPSTREAM.md#december-22-benchmark-review) and [December 25](docs/UPSTREAM.md#december-25-benchmark-review)
 
 ## Update or remove
 
